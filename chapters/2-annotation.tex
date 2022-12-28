@@ -1,0 +1,97 @@
+\thispagestyle{empty}
+
+\begin{center}
+{\large \textbf{АНОТАЦІЯ}}
+\end{center}
+
+\textit{Гурбич О.В.} Методи та засоби аналізу хімічних сполук засобами штучного інтелекту. -- Кваліфікаційна наукова праця на правах рукопису. Дисертація на здобуття наукового ступеня кандидата технічних наук (доктора філософії) за спеціальністю 122 "Комп’ютерні науки". -- Національний університет “Львівська політехніка”, Львів, 2022.
+
+\vspace{0.5cm}
+
+\textit{Зміст анотації.} Дисертаційна робота присвячена розробці методів та засобів штучного інтелекту для \textit{in silico} генерації та відбору найбільш перспективних молекул-кандидатів у лікарські речовини. Незважаючи на вдосконалення таких технологій  як високопродуктивний скринінг, біотехнологія та комбінаторна хімія, вартість виведення на ринок нового препарату з поправкою на інфляцію подвоюється кожні дев’ять років \cite{hall2018}. Рентабельність фармацевтичних досліджень падає та в останні роки стала негативною \cite{scannel2012} . Тому гостро постає потреба оптимізації процесу розробки нових ліків, зокрема, методами штучного інтелекту. Запропоновані у роботі методи поєднуються у єдиний замкнутий цикл дизайну лікарських речовин iз заданими фiзико-хiмiчними та бiологiчними властивостями, а також
+синтетичною доступнiстю.
+
+У першому розділі запропоновано технологію мета-навчання для передбачення молекулярної спорідненості між рецептором (велика біомолекула) та лігандами (малі органічні молекули). Мета-моделі вивчають оптимальну комбінацію окремих базових моделей у двох послідовних ансамблях - класифікаційному та регресійному. Кожен із ансамблів містить по шість моделей машинного навчання, які поєднуються методом стекінгу.
+
+У другому розділі розроблено технологію для передбачення відсотку виходу продукту хімічної реакції, у якій синтезується перспективна молекула-кандидат. Хімічний вихід - це відсоток реагентів, перетворених на потрібні продукти. Хіміки використовують прогнозні алгоритми для вибору високопродуктивних реакцій і оцінки шляхів синтезу, заощаджуючи час і реагенти. Запропоновано нову архітектуру графової нейронної мережі для прогнозування виходу продукту хімічної реакції. Мережа поєднує структурну інформацію про учасників трансформації, а також дескриптори рівня молекули та реакції. Ефективність графової нейронної мережі порівнювалася із логістичною регресією, методом опорних векторів, градієнтним бустингом та нейронними мережами-трансформерами. Порівнювалися такі молекулярні представлення як фінгерпринти ECFP Моргана, ембедінги SMILESVec та текстові представлення. Моделі були навчені та оцінені на двох публічних наборах даних із одного класу реакцій та одному пропріетарному наборі даних від компанії Enamine із десяти типів реакцій. Дослідження було доповнено аналізом даних, результатів і помилок, а також впливу стеричних факторів, побічних реакцій, ефективності виділення та очищення. Оцінка синтетичної доступності є важливим фактором під час відбору кандидатів у лікарські речовини для подальших клінічних досліджень.
+
+У третьому розділі запропоновано метод, у якому поєднуються кілька глибоких нейронних мереж для генерування унікальних молекул із заданими властивостями та обмеженнями, що накладаються моделями розглянутими у двох попередніх розділах. Генерування доповнюється виправленням хімічної будови молекул із помилками за допомогою рекурентної нейронної мережі з механізмом уваги. Для створених молекулярних структур проведено аналіз хімічних властивостей та оцінку схожості на лікарські речовини. Запропонований ансамбль дозволяє створювати нові унікальні лікарські речовини, контролюючи ступінь розчинності, показник синтетичної доступності, біологічну спорідненість до цільового рецептора тощо.
+
+\vspace{0.5cm}
+
+Основні наукові результати дисертації опубліковано у 10 працях, зокрема: три статті – у наукових фахових періодичних виданнях України; п'ять - у закордонних фахових періодичних виданнях; 2 публікації – у матеріалах міжнародних та всеукраїнських наукових, науково-технічних конференцій.
+
+\vspace{0.5cm}
+
+\textbf{Ключові слова}: машинне навчання, глибокі нейронні мережі, графові нейронні мережі, мета-навчання, молекулярна спорідненість, вихід хімічної реакції, генерація молекул-кандидатів.
+
+
+\bigskip
+\clearpage
+
+\thispagestyle{empty}
+\begin{center}
+{\large \textbf{ABSTRACT}}
+\end{center}
+
+\textbf{Gurbych O.V.} Artificial intelligence for \textit{in silico} drug design. 
+
+Qualifying scientific work on manuscript rights.
+
+Dissertation for getting the Doctor of Philosophy (Ph.D.) scientific degree in specialty 122 - Computer Science, Lviv Polytechnic National University, Ministry of Education and Science of Ukraine Lviv, 2022.
+
+Supervisor: D.Sci., Prof., Matviychuk Y.M.
+
+\vspace{0.5cm}
+
+Despite technological advances in drug discovery, such as high-throughput screening, biotechnology, and combinatorial chemistry, the inflation-adjusted drug-to-market cost doubles every nine years~\cite{hall2018}. The profitability of pharmaceutical research is falling and has become negative in this decade~\cite{scannel2012}.  Therefore, there is an urgent need to optimize drug development, particularly using artificial intelligence methods. A set of artificial intelligence methods that form an integrated approach to virtual drug design is suggested. The approach guides the generation of molecular structures by their biological affinity to the target and the level of synthetic accessibility.
+
+The paper also proposes a way to facilitate trained neural networks that form the basis of the approach.
+
+The dissertation is devoted to developing methods and means of artificial intelligence for \textit{in silico} generation and selection of the most promising candidate molecules for medicinal substances. Despite technological advances such as high-throughput screening, biotechnology, and combinatorial chemistry, the inflation-adjusted cost of bringing a new drug to market doubles every nine years \cite{hall2018}. The profitability of pharmaceutical research is falling and has become negative in recent years \cite{scannel2012}. Therefore, there is an urgent need to optimize drug development, particularly using artificial intelligence methods. The methods proposed in this work are combined into a single closed cycle of design of medicinal substances with specified physicochemical and biological properties, as well as
+synthetic availability.
+
+The first section proposes a meta-learning technology to predict the molecular affinity between a receptor (large biomolecule) and ligands (small organic molecules). Meta-models study the optimal combination of individual basic models in two consecutive ensembles - classification and regression. Each of the ensembles contains six machine learning models, which are combined using the stacking method.
+
+In the second chapter, a technology is developed for predicting the yield of a chemical reaction in which a candidate molecule is synthesized. Chemical yield is the percentage of the reactants converted to the desired products. Chemists use predictive algorithms to select high-yielding reactions and score synthesis routes, saving time and reagents. This study suggests a novel graph neural network architecture for chemical yield prediction. The network combines structural information about participants of the transformation as well as molecular and reaction-level descriptors. It works with incomplete chemical reactions and generates reactants- product atom mapping. We show that the network benefits from advanced information by comparing it with several machine learning models and molecular representations. Models included Logistic Regression, Support Vector Machine, CatBoost, and Bidirectional Encoder Representations from Transformers. Molecular representations included ECFP Morgan fingerprints, SMILESVec embeddings, and textual. Classification and regression objectives were assessed for each model and feature set. The goal of each classification model was to separate zero- and non-zero-yielding reactions. The models were trained and evaluated on a proprietary dataset of ten reaction types. Also, the models were benchmarked on two public single-reaction type datasets. The study was supplemented with an analysis of data, results, errors, and the impact of steric factors, side reactions, isolation, and purification efficiency.
+
+The third chapter proposes a method that combines several deep neural networks to generate unique molecules with given properties and constraints imposed by the models discussed in the previous two chapters. The generation is complemented by correcting the chemical structure of molecules with errors using a recurrent neural network with an attention mechanism. An analysis of chemical properties and an assessment of similarity to medicinal substances was carried out for the generated molecular structures. The proposed ensemble creates new unique medicinal substances by controlling the degree of solubility, synthetic availability, biological affinity to the target receptor, and other imposed constraints.
+
+\vspace{0.5cm}
+
+The main scientific results of the dissertation were published in 10 works, in particular: three articles - in specialized scientific periodicals of Ukraine; five - in foreign professional journals; 2 publications - in the materials of international and all-Ukrainian scientific, scientific and technical conferences.
+
+\vspace{0.5cm}
+
+\textbf{Keywords}: drug discovery, molecules, machine learning, deep learning, graph neural networks, meta-learning, molecular affinity, chemical reaction yield, chemical structures generation.
+
+\clearpage
+
+\begin{center}
+\large \textbf{СПИСОК ПУБЛІКАЦІЙ ЗДОБУВАЧА ЗА ТЕМОЮ ДИСЕРТАЦІЇ}
+\end{center}
+
+\textbf{Статті у фахових виданнях України:}
+
+\begin{enumerate}
+  \item \fullcite{gurbych2022c}
+  \item \fullcite{gurbych2022a}
+  \item \fullcite{gurbych2022b}
+\end{enumerate}
+
+\textbf{Статті у закордонних фахових періодичних виданнях:}
+
+\begin{enumerate}[resume]
+  \item \fullcite{yarish2022}
+  \item \fullcite{nikolaenko2022}
+  \item \fullcite{druchok2021}
+  \item \fullcite{druchok2020}
+  \item \fullcite{druchok2019}
+\end{enumerate}
+
+\textbf{Матеріали конференцій:}
+
+\begin{enumerate}[resume]
+  \item \fullcite{gurbych2020nips}
+  \item \textbf{\textcolor{red}{\hl{TODO: add conf proceedings}}}
+\end{enumerate}

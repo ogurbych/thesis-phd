@@ -1,0 +1,52 @@
+\documentclass[11pt,a4paper,roman]{moderncv}
+\usepackage[english]{babel}
+%\usepackage{hyperref}
+\moderncvstyle{classic}
+\moderncvcolor{green}                              % color options 'blue' (default), 'orange', 'green', 'red', 'purple', 'grey' and 'black'
+\usepackage[utf8]{inputenc}
+\usepackage[scale=0.85]{geometry}
+\name{Maksym}{Druchok}
+\title{Cover letter}
+\address{Institute for Condensed Matter Physics}{1 Svientsitskii Str., 79011 Lviv, Ukraine}{}
+\email{maksym@icmp.lviv.ua}
+\begin{document}
+\recipient{\ }{\ }
+\date{\today}
+\opening{Dear Editor,}
+\closing{Sincerely,}
+\makelettertitle
+
+my coworkers and I (Dzvenymyra Yarish, Sofiya~Garkot, Tymofii Nikolaienko, Oleksandr Gurbych, and Maksym Druchok) would like to submit the manuscript entitled ``Ensembling machine learning models to boost molecular affinity prediction'' for a publication in the \textit{Computational Biology and Chemistry} journal.
+
+In this study, we propose an ensembled approach of six machine learning techniques to enhance the prediction of a molecular binding affinity between proteins and small organic molecules. %Within each of the techniques, we have trained two models that solve classification and regression tasks. Then, the models are grouped into a pipeline of two subsequent ensembles. The first ensemble decides whether a ligand binds to a protein or not. If a ligand is classified as active (i.e., binds), the second ensemble predicts its binding affinity in terms of the inhibition constant $K_i$.
+%
+In our view, the key result of the study is the use of the ensembled approach with a two-stage (classification and regression) scheme. It allows one to make use of binary classification data (active/inactive) and continuous binding affinities, as well. Moreover, we show that different techniques, if ensembled, compensate errors of each other to a certain degree, which improves the overall prediction quality.
+The novelty of our work is the application of modern techniques (like Graph Neural Networks, CatBoost, or Transformers) to the problem of binding affinity prediction. All the employed approaches do not rely on atomic spatial coordinates, avoiding a potential bias from known structures and being capable of generalizing for compounds with unknown conformations.
+
+The matter of our article (machine learning for binding affinity prediction) relates to cheminformatics and molecular design fields. Several computational (machine learning) techniques are ensembled for solving the task of the prediction of molecular binding affinity, which is of substantial interest for computational chemists of various profiles from academia and industry.
+
+We suggest the following Reviewers for the manuscript:
+
+Dr.\ Onat Kadioglu\\
+Institute of Pharmaceutical and Biomedical Sciences, Johannes Gutenberg University, Germany\\
+E-mail: kadioglu@uni-mainz.de \\
+\url{https://scholar.google.de/citations?user=HIOzRZ0AAAAJ}
+
+\medskip
+Prof.\ Vladimir V. Ivanov\\
+V. N. Karazin Kharkiv National University, Ukraine\\
+E-mail:  vivanov@karazin.ua \\
+\url{https://scholar.google.com.ua/citations?user=19WxL64AAAAJ}
+
+\medskip
+Dr.\ Thin Nguyen\\
+Deakin University, Australia\\
+E-mail: thin.nguyen@deakin.edu.au \\
+\url{https://scholar.google.com/citations?user=BlTfdtMAAAAJ}
+
+\vspace{0.5cm}
+Sincerely,
+
+Maksym Druchok
+%\makeletterclosing
+\end{document}

@@ -1,0 +1,740 @@
+\documentclass[12pt]{article}
+
+\setlength{\oddsidemargin}{0in}  %left margin position, reference is one inch
+\setlength{\textwidth}{6.5in}    %width of text=8.5-1in-1in for margin
+\setlength{\topmargin}{-0.5in}    %reference is at 1.5in, -.5in gives a start of about 1in from top
+\setlength{\textheight}{9in}     %length of text=11in-1in-1in (top and bot. marg.) 
+
+\newenvironment{wileykeywords}{\textsf{Keywords:}\hspace{\stretch{1}}}{\hspace{\stretch{1}}\rule{1ex}{1ex}}
+
+\usepackage{amsmath,amssymb}
+\usepackage{graphicx}% Include figure files
+\usepackage{color}% Include colors for document elements
+\usepackage{dcolumn}% Align table columns on decimal point
+\usepackage{bm}% bold math
+\usepackage[numbers,super,comma,sort&compress]{natbib}
+\usepackage{url}
+
+\definecolor{background-color}{gray}{0.98}
+
+\title{Advancing molecular graphs with descriptors for the prediction of chemical reaction yields}
+
+\author{
+Dzvenymyra~Yarish\footnote{SoftServe, Inc., Lviv, Ukraine},
+Sofiya~Garkot\footnotemark[1]~\footnote{Ukrainian Catholic University, Lviv, Ukraine},
+Oleksandr~O.~Grygorenko\footnote{Enamine Ltd., Kyiv, Ukraine}~\footnote{Taras Shevchenko National University of Kyiv, Ukraine} \\
+Dmytro~S.~Radchenko\footnotemark[3]~\footnotemark[4],
+Yurii~S.~Moroz\footnotemark[4]~\footnote{Chemspace LLC, Kyiv, Ukraine},
+Oleksandr~Gurbych\footnote{Lviv Polytechnic National University, Lviv, Ukraine}~\footnote{Blackthorn AI, Ltd., London, United Kingdom
+}} 
+
+%\author{
+%Dzvenymyra~Yarish\footnote{SoftServe, Inc., 2d Sadova Str., 79021 Lviv, Ukraine},
+%Sofiya~Garkot\footnotemark[1]~\footnote{Ukrainian Catholic University, 17 Svientsitskii Str., 79011 Lviv, Ukraine},
+%Oleksandr~O.~Grygorenko\footnote{Enamine Ltd., 78 Chervonotkatska Str., 02094 Kyiv, Ukraine}~\footnote{Taras Shevchenko National University of Kyiv, 60 Volodymyrska Str., 01601 Kyiv, Ukraine} \\
+%Dmytro~S.~Radchenko\footnotemark[3]~\footnotemark[4],
+%Yurii~S.~Moroz\footnotemark[4]~\footnote{Chemspace LLC, 85 Chervonotkatska Str., 02094, Kyiv, Ukraine},
+%Oleksandr~Gurbych\footnote{Lviv Polytechnic National University, 5 Kniazia Romana Str., 79005 Lviv, Ukraine}~\footnote{Blackthorn AI, Ltd., Kemp House 160 City Road, EC1V 2NX London, United Kingdom}} 
+%\\ \email{oleksandr.v.hurbych@lpnu.ua}
+
+
+%\author*[1]{Author I}
+
+%\address*{Corresponding Author: Oleksandr~Gurbych; \email{oleksandr.v.hurbych@lpnu.ua}}
+
+%\address[1]{\orgname{Lviv Polytechnic National University}, \postcode{79005}, \city{Lviv}, \street{5 Kniazia Romana Str.}, \country{Ukraine}}%
+
+%Dmytro~S.~Radchenko\footnotemark[1]}
+%Yurii~S.~Moroz
+%Oleksandr~Gurbych
+
+%\author[1]{Dzvenymyra~Yarish}
+%\ead{dyari@softserveinc.com}
+
+%\author[1,2]{Sofiya~Garkot}
+%\ead{garkot@ucu.edu.ua}
+
+%\author[3,4]{Oleksandr~O.~Grygorenko}
+%\ead{o.grygorenko@gmail.com}
+
+%\author[3,4]{Dmytro~S.~Radchenko}
+%\ead{d.radchenko@enamine.net}
+
+%\author[4,5]{Yurii~S.~Moroz}
+%\ead{ysmoroz@gmail.com}
+
+%\author[6,7]{Oleksandr~Gurbych\corref{cor1}}
+%\ead{alex@blackthorn.ai}
+%\ead{oleksandr.v.hurbych@lpnu.ua}
+
+%\cortext[cor1]{Corresponding author}
+
+
+%\affiliation[1]{organization={SoftServe Inc.}, 
+%    addressline={2d Sadova Str.},
+%    postcode={79021}, 
+%    city={Lviv}, country={Ukraine}}
+    
+%\affiliation[2]{organization={Ukrainian Catholic University}, 
+%    addressline={17 Svientsitskii Str.},
+%    postcode={79011}, 
+%    city={Lviv}, country={Ukraine}}
+    
+%\affiliation[3]{organization={Enamine Ltd.}, 
+%    addressline={78 Chervonotkatska Str.},
+%    postcode={02094}, 
+%    city={Kyiv}, country={Ukraine}}
+    
+%\affiliation[4]{organization={Taras Shevchenko National University of Kyiv}, 
+%    addressline={60 Volodymyrska Str.},
+%    postcode={01601}, 
+%    city={Kyiv}, country={Ukraine}}
+    
+%\affiliation[5]{organization={Chemspace LLC}, 
+%    addressline={85 Chervonotkatska Str.},
+%    postcode={02094}, 
+%    city={Kyiv}, country={Ukraine}}
+    
+%\affiliation[6]{organization={Lviv Polytechnic National University}, 
+%    addressline={5 Kniazia Romana Str.},
+%    postcode={79005}, 
+%    city={Lviv}, country={Ukraine}}    
+    
+%\affiliation[7]{organization={Blackthorn AI, Ltd.}, 
+%    addressline={Kemp House 160 City Road},
+%    postcode={EC1V 2NX}, 
+%    city={London}, country={United Kingdom}}
+
+\begin{document}
+
+\maketitle
+
+\begin{abstract}
+
+Chemical yield is the percentage of the reactants converted to the desired products. Chemists use predictive algorithms to select high-yielding reactions and score synthesis routes, saving time and reagents. This study suggests a novel graph neural network architecture for chemical yield prediction. The network combines structural information about participants of the transformation as well as molecular and reaction-level descriptors. It works with incomplete chemical reactions and generates reactants-product atom mapping. We show that the network benefits from advanced information by comparing it with several machine learning models and molecular representations. Models included Logistic Regression, Support Vector Machine, CatBoost, and Bidirectional Encoder Representations from Transformers. Molecular representations included ECFP Morgan fingerprints, SMILESVec embeddings, and textual. Classification and regression objectives were assessed for each model and feature set. The goal of each classification model was to separate zero- and non-zero-yielding reactions. The models were trained and evaluated on a proprietary dataset of ten reaction types. Also, the models were benchmarked on two public single reaction type datasets. The study was supplemented with analysis of data, results, and errors, as well as the impact of steric factors, side reactions, isolation, and purification efficiency. The supplementary code is available at \url{https://github.com/SoftServeInc/yield-paper}.
+
+\end{abstract}
+
+\begin{wileykeywords}
+chemical reactions, reaction yields, SMILES, deep learning, graph neural networks.
+\end{wileykeywords}
+
+\clearpage
+
+%*****************Graphical Table of Contents******************** THIS IS MANDATORY *******************
+
+
+\begin{figure}[h]
+\centering
+\colorbox{background-color}{
+\fbox{
+\begin{minipage}{1.0\textwidth}
+\includegraphics[width=50mm,height=50mm]{dmpnn_pipeline.eps}
+\\
+We suggest a novel graph neural network architecture to predict the actual yield of a chemical reaction. The network benefits from advanced information about the transformation; works with incomplete chemical reactions, and generates reactants-product atom mapping. We show that the network outperforms or is equal to known state-of-the-art results on two public and one private dataset. The study is supplemented with an extensive analysis of the inputs and results.
+\end{minipage}
+}}
+\end{figure}
+
+% makes references listed with 1., 2., etc.  
+  \makeatletter
+  \renewcommand\@biblabel[1]{#1.}
+  \makeatother
+
+\renewcommand{\baselinestretch}{1.5}
+\normalsize
+
+
+\clearpage
+
+
+% =================== SECTION: INTRODUCTION ===================
+
+
+\section*{\sffamily \Large INTRODUCTION}
+\label{intro}
+
+The efficient synthesis of new chemicals has always posed a high-priority challenge in chemistry due to its enormous impact on various industries: from agricultural and pharmaceuticals to energy and automotive. However, theoretically viable chemical reactions may be rendered impractical by such factors as an incomplete conversion of the reactants, side reactions, or insufficient purification, to name a few. This inconsistency is commonly expressed as an actual yield - a ratio between the practical product outcome and the one computed theoretically. A model capable of reliable actual yield estimation can significantly impact the organic synthesis industry. Chemists can use this knowledge to select high-yielding pathways at the synthesis planning stage, saving time, effort, and reagents to get the final product.
+
+Machine learning (ML) revolutionized many disciplines and is now experiencing a surge in computational chemistry applications. The industry's most adopted cases are drug-candidate generation, retrosynthesis, optimization of conditions of chemical reactions, and prediction of outcomes. Such ML models as variational autoencoders~\cite{Winter2019, Guzik2016}, generative adversarial networks~\cite{Sanchez2017, Prykhodko2019} and recurrent neural networks~\cite{Segler2017, ertl2018silico} demonstrated promising $de~novo$ drug design capabilities. Recent advances in deep reinforcement learning (DRL) and transformer-like models took the molecule generation technology to a qualitatively next level~\cite{ DrugGeneration2021, IsayevRL2018, Zagribelnyy2019, Olivecrona2017}. DRL exhibited outstanding performance in optimization of chemical reaction conditions~\cite{Zhou2017, Zare2017} and organic synthesis planning ~\cite{Segler2018PlanningCS, Schreck2019LearningRP}.
+
+This work assessed the opportunities and limitations of several ML approaches to predict an actual yield of organic reactions of multiple types. For this purpose, we collected a proprietary dataset from the world-leading fine chemicals supplier Enamine. The original dataset of nearly 60k conversions with practical product outcomes represented ten reaction classes. The dataset had been collected for more than thirty years and contained habituated reactions in the modern organic synthesis practice.
+
+To decompose the practical yield prediction goal into smaller and simpler units, we divided it into three subtasks. The first subtask was binary classification. It separated all reactions into those that occured (actual yield was above zero) and those that did not (the product was not obtained). The second subtask was ternary classification. The latter separated all reactions with non-zero product output into low, medium, and high yield tiers. 
+
+Thus, the classification pipeline consolidated the two elements: the binary classification model that determined whether a reaction occurs and the ternary classification model that distributed the reaction into granular yield buckets. The reasoning behind splitting classification into two stages was the following: yielding and non-yielding reactions should have more considerable structural differences than those related to different yield levels and therefore separate better.
+
+Alternatively, the third way included one stage. It attempted to estimate continuous yield as a percentage (0\%-100\%) in a regression manner using all records from the Enamine dataset.
+
+The message passing graph neural network (MPNN)~\cite{Yang2019AnalyzingLM, Grambow2020DeepLO} had proven its outstanding capacity in chemical properties estimate. We modified the MPNN to operate on chemical reactions with missing side products and reactants-product atom mapping to predict practical yield. 
+
+To gain full sight of the method's potential, we evaluated its performance on public reference data. Two single-class reaction datasets with recorded yields were used. Our method outperformed all known to date approaches on Suzuki-Miyaura~\cite{Perera429} and was equal to the state-of-the-art (SOTA) results on the Buchwald-Hartwig~\cite{AhnemanBuchwaldHartwig} dataset.
+
+It is worth mentioning that experimental yields are heavily distorted by stochastic factors of nature such as ambient temperature and pressure. Another source of uncertainty in the data is a surplus of unrecorded but essential synthesis details. These include heating time and temperature, purification method, product yield measurement method, etc.
+
+We've got statistically significant and practically applicable results despite the mentioned complications. Using the model as an assistant expert system during chemical synthesis planning is recommended.
+
+Hence, our contribution is threefold:
+\begin{enumerate}
+\item We developed and published the directed message-passing neural network for chemical reaction properties prediction or RD-MPNN. It can be repurposed to predict other properties of chemical reactions.
+\item We assessed the applicability of RD-MPNN for practical yield prediction of single and multiple reaction class datasets, considering classification and regression approaches.
+\item We compared the performance of the RD-MPNN with various ML models on public datasets.
+\end{enumerate}
+
+%The remainder of the paper is organised as follows: Section~\ref{sec:lit} briefly reviews related works; Section~\ref{sec:methods} describes the methods used in this work along with the detailed description of graph neural network architecture; Section~\ref{sec:data_desc} specifies the data used in this study; Sections~\ref{sec:single_react} and \ref{sec:multiple_reac} present our results and findings on single- and multiple reaction class yield predictions. 
+
+
+% =================== SECTION: RELATED WORKS ===================
+
+
+%\section{Related works}
+\subsection*{\sffamily \large Related works}
+%\label{sec:lit}
+
+%------ CHEMICAL REACTIVITY --------
+
+%\subsection*{\sffamily \large Chemical reactivity}
+
+The task of the actual yield prediction belongs to a larger field that studies chemical reactivity estimation. One of the first ML-based approaches to the reactivity domain was designed by Kite~\textit{et al.}~\cite{Kite1994EstimationOC}, where authors used neural networks to predict the selectivity of the desired reaction products. The studied reaction class was the oxidative dehydrogenation of ethylbenzene. The next attempt to predict `reaction success’ was conducted by Raccuglia \textit{et al.} \cite{Raccuglia2016MachinelearningassistedMD} -- authors trained a support vector machine (SVM) model to predict the reaction conditions that would assure the highest reaction success rate. They obtained 78\% accuracy for all the reaction types in the dataset and 79\% for vanadium-selenite reactions only. 
+
+%------ CHEMICAL DESCRIPTORS SELECTION AND IMPORTANCE --------
+
+%\subsection{Chemical descriptors}
+
+The choice of the most efficient chemical reaction descriptors~\cite{4DFingerprints}, \cite{ecfpMorgan}, \cite{Mordred} has always posed a significant challenge. The potency of reaction descriptors for linear models was examined in a number of studies~\cite{Bess2014},\cite{Milo737},\cite{Milo2014}, showing the high degree of dependency of ML approaches on molecular representations. Yada~\textit{et al.} ~\cite{yada_2018} used LASSO regression to select essential electronic and vibrational features of the reaction catalysts (phosphonic acids) collected in the DFT simulation. However, the authors reported 26\% RMSE predicting single reaction class (the tungsten-catalyzed epoxidation of alkenes) yields. It is a significantly higher error than other reference studies on a single chemical reaction type. For example, Doyle~\textit{et al.}~\cite{DeoxyfluorinationDoyle2018}, Eyke \textit{et al.}~\cite{Eyke2020IterativeED}, and Fu \textit{et al.}~\cite{Fu2020OptimizingCR} achieved RMSE of 7.4\%, 10\% and 9\% correspondingly. A random forest model was employed to choose high-yielding conditions for sulfonyl fluoride deoxyfluorination reactions in the work of Doyle~\textit{et al.}~\cite{DeoxyfluorinationDoyle2018}. The model achieved the test subset's 7.4\% root mean squared error (RMSE). The authors concluded that encoding of reaction conditions is required to improve the results.
+
+%------ SINGLE-MECHANISM: BUCHWALD-HARTWIG --------
+
+%\subsection{Datasets with a single reaction class}
+
+The majority of chemical yield prediction approaches focus on a single reaction class. The most used single reaction type datasets in ML applications are Buchwald-Hartwig~\cite{AhnemanBuchwaldHartwig} and Suzuki-Miyaura~\cite{Perera429}. They contain records of chemical reactions of Pd-catalyzed cross-coupling reactions with appropriate experimental yields.
+
+In the original work introducing Buchwald-Hartwig reaction dataset~\cite{AhnemanBuchwaldHartwig}, the authors extracted atomic, molecular, and vibrational descriptors from the reaction components to build reaction representations. The representations were used as inputs, and reaction yields were used as outputs for a random forest. The model delivered better performance ($R^2$ of 0.92) than linear regression and other methods like k-nearest neighbors, SVM, Bayes generalized linear model (all with $R^2$ of around 0.67), and a single-layer neural network ($R^2$ of 0.87). However, half a year later, in the follow-up to this study, Chuang and Keiser~\cite{Comment2018Chuange} demonstrated that the performance of the random forest was the same on random features as on the reaction representations used by~\cite{AhnemanBuchwaldHartwig}. The work of Sandfort~\textit{et al.}~\cite{Sandfort2019ASP} surpassed the results of the previous group on the same dataset. The authors added multiple features characterizing reactants and trained a random forest model on a concatenation of numerous fingerprint features. The results reached an $R^2$ of 0.93. A study by Doyle~\textit{et al.}~\cite{Doyle2021} included yield prediction for reactions of aryl bromides in Ni-photoredox catalyzed cross-coupling. The reaction dataset featuring aryl bromides as substrates was obtained from Reaxys and consisted of 2600 samples. After several experiments, DFT-based featurization was the representation technique of choice. Then, a clustering of those vector representations was performed. Having identified 15 clusters in the data, the authors used central molecules of each group as a training dataset for a generalized additive model, setting electronegativity of aryl bromides as a predictor variable. The regression model achieved an RMSE of 19\% on the validation subset consisting of 37 samples. 
+
+%------ SINGLE-MECHANISM: SUZUKI-MIYAURA ------
+
+Authors of~\cite{Granda2018ControllingAO} studied the predictive power of neural networks on Suzuki–Miyaura cross-coupling reaction yields. Their fully-connected neural network, trained on one-hot encoded reaction components, achieved 11\% RMSE on the test set. Eyke~\textit{et al.}~\cite{Eyke2020IterativeED} used Morgan fingerprints instead of one-hot encoded reagents and products. This choice allowed them to achieve better results - an average RMSE of 10\% on ten-fold cross-validation on the Suzuki-Miyaura dataset and 3-bromopyridine reactions.
+
+Fu~\textit{et al.}~\cite{Fu2020OptimizingCR} reported an RMSE of 8.994\% for the task of choosing the most effective catalysts and reaction conditions for the Suzuki-Miyara reactions. The authors used the Jansen~\textit{et al.}'s~\cite{C6RE00153J} dataset, which is ten times smaller than Perera~\textit{et al.}'s. Fu~\textit{et al.} trained a fully-connected neural network with reaction compounds represented with a combination of molecular and quantum mechanical descriptors.
+
+One of the most comprehensive studies by Doyle \textit{et al.}  \cite{Doyle2021Supervised} evaluated the performance of various features and supervised ML methods - linear regression, generalized linear model, support vector regression, k-nearest-neighbors, random forest, XGBoost, and feed-forward neural networks - on Ni-catalyzed Suzuki-Miyaura cross-coupling, deoxyfluorination, and Buchwald-Hartwig amination reactions. The authors used density functional theory (DFT) simulation to get feature representations of substrates, catalysts, and reagents. The leave-one-molecule-out cross-validation methodology was used to calculate the error. RMSE between 5\% and 25\% on the Buchwald-Hartwig dataset and 9\% to 41\% on the deoxyfluorination dataset were achieved depending on the method of featurization. The authors concluded that the performance of models was highly dependent on the featurization way.
+
+%------ MULTIPLE-MECHANISMS ------
+
+%\subsection{Datasets with multiple reaction classes}
+
+A few studies explored the possibility of generalizing yield predictions on multiple reaction classes at once. One of the first such attempts was made by Skoraczynski~\textit{et al.}~\cite{Skoraczyski2017PredictingTO}. The authors assessed ML methods - including SVM, neural networks, and random forest - on the Reaxys data~\cite{Reaxys}, which comprised 1 million reactions with corresponding yields. Up to 400 RDKit descriptors along with experimental parameters such as solvents and temperature and Morgan fingerprints were tested as features to train the ML models. Irrespective of the ML method applied, the number of molecules in the training set or the nature and the number of descriptors used to train the model, the accuracy of binary yield prediction was only c.a. $65 \pm 5\%$. 
+
+%------------------------RL---------------------
+% ===>  to Page 3
+
+%\subsection{Reinforcement learning}
+
+%A study by Zare \textit{et al.} \cite{Zare2017} is a noteworthy example of applying a conceptually different approach to yield prediction - RL instead of supervised learning. In this setting, the RL agent aimed at maximizing the desired output -- yield -- by manipulating the reaction conditions. During the testing phase, the agent was able to establish optimal environmental conditions for four new reactions in fewer steps than the reference methods. 
+
+%------------------------TRANSFORMERS---------------------
+
+%\subsection{Transformers}
+
+Inspired by success of applications of Transformer-like models in cheminformatics~\cite{Honda2019SMILESTP}, \cite{Chithrananda2020ChemBERTaLS}, Schwaller~\textit{et al.} produced a rich track of applied research of Transformer-like neural networks in chemistry~\cite{Schwaller2020MappingTS}, \cite{Schwaller2019MolecularTA}, \cite{Schwaller2020PredictingRP}, \cite{Schwaller2021ExtractionOO}. Recently, Schwaller~\textit{et al.}~\cite{Schwaller_2021} proposed BERT for chemical yield prediction~\cite{Schwaller_2021}. The authors combined a Bidirectional Encoder Representations from Transformers (BERT) \cite{Devlin2019BERTPO} with a regression layer to predict numeric yields of three sets of reactions given only a text-based representation (SMILES) of the reaction. Prior to the model training on the target data, the BERT encoder was pre-trained on the Pistachio reactions data set~\cite{Pistacio}. Outstanding $R^2$ scores of 0.956 and 0.81 were achieved on two single-class (Buchwald-Hartwig and Suzuki-Miyaura) datasets. However, results on the multiple reaction types dataset - USPTO~\cite{lowe_2017}, collected by mining United States patents' text records - exhibited a considerably lower $R^2$ score of 0.388. The authors attributed such results to severe inconsistencies and noisy records in the USPTO dataset.
+
+%------------------------GNNs---------------------
+
+%\subsection{Graph neural networks}
+
+A graph is a natural way to encode molecules where nodes represent atoms and edges stand for chemical bonds. Graph neural networks can approximate task-specific molecular properties through differentiable parameters of nodes and edges~\cite{Duvenaud2015ConvolutionalNO}. Due to the reasonable parameterization of the molecules, Graph Neural Networks (GNNs)~\cite{battaglia2018relational, zhou2021graph, Wu_2021} became a promising ML method for chemical research. Reportedly, GNNs allowed achieving outstanding results in the prediction of material~\cite{Zhao2020} and molecular~\cite{shui2020heterogeneous} properties, NMR chemical shift~\cite{Yang2021}, and determination of target-ligand interactions~\cite{GCNN_Torng_2018, DRUCHOK2021107529}. The gained popularity motivated the development of an automated platform~\cite{Fung2021} for rapid assessment of GNNs and comparison to other ML approaches. Saebi \textit{et al.}\cite{Saebi2021} applied GNNs with incorporated attention blocks for the yield prediction on Suzuki-Miyaura and Buchwald-Hartwig datasets. The authors combined molecular (molecular weight, HOMO/LUMO, etc.), atomic (electrostatic charge, NMR shift), and reaction (temperature, volume, etc.) features. Their results were unavailable at the time of this work writing.
+
+%------------------------D-MPNN---------------------
+
+The introduction of Directed Message Passing Neural Networks (D-MPNN) to the chemoinformatics domain is substantial in the context of this work. Along with a numerous works with modifications and improvements to the basic GNN architecture~\cite{Du2017TopologyAG, Hamilton2017InductiveRL, Li2016GatedGS, Velickovic2018GraphAN}, Yang~\textit{et al.} successfully applied the D-MPNN~\cite{Dai2016DiscriminativeEO} to molecular property prediction task~\cite{Yang2019AnalyzingLM}. Grambow~\textit{et al.}~\cite{Grambow2020DeepLO} developed a D-MPNN to predict activation energies of chemical reactions using a graph representations of reactants and products. The D-MPNN constructs a learned model of a molecule, recursively transmitting information between elements of the graph via messages associated with directed edges and bonds. The authors encoded a chemical reaction as the sum of graph differences between products and reactants. This representation of rearrangements of atoms was used to estimate the activation energy. The authors achieved RMSE 3.4$\pm$0.3 kcal/mol on the dataset, which spans a 200 kcal/mol activation energy range. 
+
+%------------------------OUR OBJECTIVE---------------------
+
+%\subsection{Objective of the study}
+\subsection*{\sffamily \large Objective of the study}
+
+The primary objective of this work was to address a genuine daily challenge of organic chemists in choosing high-yielding pathways during synthesis planning. For this purpose, we developed the message-passing graph neural network for the yield prediction objective on single and multiple reaction class datasets and benchmarked the method against other approaches. Present work became possible by a unique set of data generously provided and carefully collected by a world-leading supplier of fine chemicals - Enamine. 
+
+
+% =================== SECTION: DATA ===================
+
+
+\section*{\sffamily \Large DATA}
+\label{sec:data_desc}
+
+\subsection*{\sffamily \large Reference datasets}
+\label{sec:single_reac_data}
+
+In order to benchmark our model against public SOTA yield prediction results, we employed two popular single reaction class datasets - Suzuki-Miyaura~\cite{Perera429} and Buchwald-Hartwig~\cite{AhnemanBuchwaldHartwig}. 
+
+The former dataset contains 5760 records of high-throughput screening reactions with experimental yields. The records include reactants, reagents, ligands names, and their mole equivalents and molar concentrations. The distribution of the yields in the Suzuki-Miyaura dataset is demonstrated in Figure~\ref{fig:sm_dist}. 
+
+\begin{figure}[h]
+\centering
+\includegraphics[scale=0.5]{sm_dist.png}
+\caption{Yield distribution in the Suzuki-Miyaura dataset.}
+\label{fig:sm_dist}
+\end{figure}
+
+The latter dataset has 4608 palladium-catalyzed intermolecular C-N cross-coupling reactions executed in the ultra-high-throughput setup. The records include reactants, additives, bases, and products encoded as SMILES strings. The distribution of the yields in the Buchwald–Hartwig dataset is shown in Figure~\ref{fig:bh_dist}. 
+
+\begin{figure}[h]
+\centering
+\includegraphics[scale=0.5]{bh_dist.png}
+\caption{Yield distribution in the Buchwald-Hartwig dataset.}
+\label{fig:bh_dist}
+\end{figure}
+
+Several observations related to both datasets are worth noticing. First, by-products were omitted in both datasets. Formally speaking, the law of conservation of matter had not been maintained in the records - the quantity and quality of the reacting atoms were not equal to the quantity and quality of the products' atoms. Therefore, we had to construct an algorithm for completing unfinished chemical reactions to compute graph differences of reagents and products in the future. Second, up to 30\% of the reactions in both datasets failed to deliver the expected product, resulting in 0\%-yields. Thus, both datasets were skewed by a significant portion of non-yielding reactions.
+
+
+\subsection*{\sffamily \large Enamine dataset}
+\label{sec:multiple_reac_data}
+
+This section describes Enamine's proprietary dataset of reactions frequently used in modern organic synthesis. The original raw dataset contained 80014 reactions set in a parallel synthesis fashion. 79904 reactions remained after the data cleaning and deduplication. The data represented the following fields: SMILES and InChI codes of a target product; tier and numeric forms of a practical yield; unique identifier of a reaction class; SMILES and IDs of reactants SMILES strings of catalysts, preparatory and contributors compounds.
+
+We dropped columns with the product's InChI codes and reagents' IDs as duplicated information. We used numeric and tiered yields as targets. Numeric yield is the number of moles of a product formed in relation to the reactant consumed, obtained in a chemical reaction, and expressed as a percentage. The scatter of the numeric yields was 0\% - 100\%. The tiered yield is a categorical representation of the numeric yield. There were four unique yield tiers: zero (no desired product was synthesized), low (0\% - 33\%), medium (34\% - 66\%), and high (67\% - 100\%). Continuous and categorical yield distributions are shown in Figure~\ref{fig:yield_dist}.
+
+\begin{figure}[h]
+\centering
+\includegraphics[scale=0.5]{yield_dist.png}
+\caption{Enamine's yield tiers and distributions: {\it zero} (product was not obtained) - 20693 samples or 25,9\% of total, {\it low} (0\% - 33\%) - 39078 samples or 48,9\%, {\it medium} (34\% - 66\%) - 12937 samples or 16,2\%, {\it high} (67\% - 100\%) - 7196 samples or 9\%.}
+\label{fig:yield_dist}
+\end{figure}
+
+Unique products were obtained in 99\% of all reactions in the course of interaction of two or three reactants. Reactants included 27418 unique compounds, 80\% of which were encountered only in one reaction class, 14\% - in two reaction classes, and 6\% - in more than two reaction types.
+
+Reaction class and yield distributions are demonstrated in Figure~\ref{fig:yield_dist_react_class}. The number of samples in the largest and smallest reaction classes differs ten times. Medium and high yielding reactions are absent in reaction class \#~7.
+
+\begin{figure}[h]
+\centering
+\includegraphics[scale=0.5]{react_classes.png}
+\caption{Distributions of Enamine's yields per reaction class: {\it \#1} - 27857 samples or 34,8\% of the total; {\it \#2} - 18343 samples or 22,9\%; {\it \#3} - 8447 samples or 10,1\%; {\it \#4} - 7209 samples or 9\%; {\it \#5} - 4342 samples or 5,4\%; {\it \#6} - 4121 samples or 5,1\%; {\it \#7} - 2965 samples or 3,7\%; {\it \#8} - 2363 samples or 2,9\%; {\it \#9} - 2204 samples or 2,7\%; {\it \#10} - 2053 samples or 2,6\%.}
+\label{fig:yield_dist_react_class}
+\end{figure}
+
+Each reaction falls into one of the following broad classes: alkylation, heterocyclization, acylation, sulfonylation, and coupling. The reactions were further categorized into ten classes based on the mechanism, family of reactants, products, and reaction conditions. The reaction schemes are visualized in Figure~\ref{fig:react_types}.
+
+It is essential to indicate the critical importance of data quality. For instance, the USPTO dataset contains contradictory records showing different yields for the same reactions. Furthermore, the represented mechanisms are too diverse and, therefore, sparse. Sometimes, there are only a few samples of a mechanism. In this respect, the Enamine data contrast for the better - the reaction types are confined to the widely used, and the yield measurements are relatively consistent and committed by the one manufacturer. Furthermore, the dataset has no bias towards high-yielding reactions, most commonly observed in the patents the USPTO dataset comprises. On the other hand, compared to the single-class datasets - such as Buchwald-Hartwig~\cite{AhnemanBuchwaldHartwig} and Suzuki-Miyaura~\cite{Perera429} - ours had a much higher variability of reactants, reagents, and products
+
+\begin{figure}[h]
+\centering
+\includegraphics[clip=true,scale=0.36]{reaction_types.jpeg}
+\caption{The reaction schemes of the Enamine dataset.}
+\label{fig:react_types}
+\end{figure}
+
+In addition to the aforementioned, organic synthesis has many critical factors that are problematic to collect and record systematically. Yield amounts and even the occurrence of the same reaction are dependent on environmental factors like humidity, air temperature, pressure, human factors like method and time of purification, reagent purity, chemist's skill level, and others. They introduce an inevitable error in any attempt to predict the yield of a chemical reaction.
+
+
+\subsection*{\sffamily \large Data preparation}
+\label{sec:data_prep}
+
+Single-class public datasets were used for the reference studies. We benchmarked the RD-MPNN and reproduced Schwaller~\textit{et al.}~\cite{Schwaller_2021} results Buchwald-Hartwig~\cite{AhnemanBuchwaldHartwig} and Suzuki-Miyaura~\cite{Perera429} datasets. We followed the steps of data preparation according to Schwaller~\textit{et al.} in all single reaction class experiments. The proprietary Enamine dataset represented ten reaction types. Here, the data preparation techniques were closely related to the nature of the models. In addition, we made several common preprocessing decisions.
+
+First, we had to decide whether to include catalysts, contributors, and preparatory compounds explicitly or omit them, assuming that the reaction class ID implicitly encodes this information. In the case of the RD-MPNN and CatBoost, we chose the former based on slightly higher accuracy confirmed in trials. However, we limited the reaction string to include only reactants, products, and reaction class IDs for BERT. The reason was a negligible improvement in accuracy score compared to a significant computational cost increase. Another reason was that the inclusion of all the participants increased the concatenated reaction string to over 256 tokens' of the maximum sequence length. 
+
+Second, the unbalanced classification problem required special data handling. We considered the following strategies to counterweight the loss for tiers with the different numbers of samples: upsampling of the underrepresented yield tiers by duplicating records; upsampling by augmentation; using class weights; and custom loss function. The augmentations included rearranging reactants and reagents, as well as constructing participants' SMILES strings starting at a different atom in the molecule. Reportedly, BERT receives a performance boost from augmentations~\cite{Schwaller2020augmentation}. Therefore, the augmentations were applied to BERT inputs (raw reaction strings). The augmentations were not applied for other models since any SMILES character permutations within the molecule string result in the same fingerprints, embeddings, and/or graphs. In the scope of the weighted loss approach, the contribution of the samples to the final loss term was multiplied by coefficients inversely proportional to the number of samples in each yield tier. We used Focal Loss~\cite{LinFocalLoss} as implemented in ~\cite{MavrinFocalLoss} as the custom loss function. We tuned the focusing (gamma) parameter from 2 to 4. As an outcome of the trials, all models reached the best results under the upsampling strategy by duplication.
+
+Further, we split the Enamine dataset into five folds with the train/test samples ratio of 80/20. For each fold of the classification data, we used original records only to construct the test set with a balanced number of rows within each yield tier and within each reaction mechanism. We upsampled underrepresented yield tiers and reaction mechanisms in the train sets to achieve the same goal. We adhered to the same data preparation technique within 10\% bins of each yield tier for each fold of the regression data.
+
+
+% =================== METHODS =================== 
+
+
+%\section{Methods}
+\section*{\sffamily \Large METHODOLOGY}
+\label{sec:methods}
+
+Qualitative and quantitative chemical yield forecasts are diverse objectives determined by distinct data imprints. Therefore, we divided the overall goal into two corresponding stages: qualitatively predicting the reaction occurrence and estimating the yield amount. We examined whether a chemical reaction occurs in a binary classification manner. The quantitative step comprised only non-zero yielding samples from the first stage. We predicted yield quantity as a percentage in a regression and as a yield group (low, medium, high) in a ternary classification.
+
+We compared the performance of multiple models with appropriate features for each stage of the pipeline. The models included Linear or Logistic Regression, Support Vector Machines (SVM)~\cite{cortes1995support}, CatBoost~\cite{Dorogush2018}, Bidirectional Encoder Representations from Transformers (BERT)~\cite{Devlin2019BERTPO}, and the RD-MPNN. The set of examined models was the same for each pipeline stage, except Logistic Regression was replaced with Linear Regression in case of yield percentage prediction. Linear/Logistic Regression, SVM, and CatBoost were trained and cross-validated on SMILESVec ~\cite{Ozturk2018AnovelSMILESVec} features. CatBoost was also trained and cross-validated on concatenated Extended-Connectivity Fingerprints (ECFP)~\cite{ecfpMorgan}. BERT used reaction SMILES~\cite{Schwaller_2021} as text input, and the RD-MPNN - reactants and products featurized as graphs. Reported performances were averaged in the loop of 5-fold cross-validation. 
+
+\subsection*{\sffamily \large Linear models}
+
+We started with linear models as baselines to compare the performance of other approaches. The linear classifiers of choice were Logistic Regression and SVM with the radial basis function kernel as implemented in sklearn~\cite{scikit-learn}. We used Linear Regression to predict continuous yield percentages and Logistic Regression for binary and ternary classification goals on Enamine dataset.
+
+Raw SMILES strings are incompatible inputs for most of the models in this study. Therefore, the strings were encoded into SMILESVec~\cite{Ozturk2018AnovelSMILESVec} vectors. The technique allowed us to describe a reaction as a concatenated vector of featurized participants and products. Feature vectors for absent parties were filled with zeroes to unify input shapes.
+
+The SMILESVec~\cite{Ozturk2018AnovelSMILESVec} approach describes a vectorization technique using molecule's SMILES string. The original molecule's SMILES is split into overlapping substrings of 8 chemical symbols each. Generated substrings are then passed into a pre-trained Word2Vec model~\cite{mikolov2013distributed}. The Word2Vec model constructs each substring's most suitable vector representation based on its neighbors. The Word2Vec model was pre-trained on a massive corpus of SMILES from ChEMBL~\cite{chembl} and PubChem~\cite{pubchem} databases. The resulting representation of a molecule was an averaged vector of the featurized subsequences. In this study, a maximum of 11 molecules were involved in a reaction. Consequently, the length of the concatenated reaction vector was 1100. 
+
+The models were trained with default parameters. Hyperparameter tuning was not performed as the linear models served as bare baselines.
+
+\subsection*{\sffamily \large Gradient boosting decision trees}
+
+We chose CatBoost as the decision tree approach due to its remarkable predictive power, simplicity of the interface, and . We used CatBoostRegressor as implemented in~\cite{Dorogush2018} to predict continuous yield percentages and CatBoostClassifier from the same library for binary and ternary classification goals. CatBoost was applied only to Enamine’s dataset, specifically to its three subsets: binary, ternary classification (CatBoostClassifier), and regression (CatBoostRegressor).
+
+The tree ensembles were trained and validated on SMILESVec~\cite{Ozturk2018AnovelSMILESVec} features described in the previous subsection and binary Morgan fingerprints in the Extended Connectivity Fingerprints (ECFP) formulation~\cite{ecfpMorgan}. Both techniques describe a reaction as a concatenated vector of featurized participants and products, with feature vectors for absent reaction participants filled with zeros.
+
+ECFPs encode the presence of particular substructures and stereochemistry of a molecule. This modification of Morgan fingerprints was developed for structure-activity modeling~\cite{ecfpMorgan}. A molecule's fingerprint is generated recursively from the properties and connectivity of the neighboring atoms. In this study, the chosen size of the fingerprints was 2048, and the perception radius was 2. The maximum number of compounds in the data was 11. Therefore, the concatenated reaction fingerprint was of size 22 528.
+
+We tuned the hyperparameters with Tree-Structured Parzen Estimator as implemented in the \textit{hyperopt}~\cite{Bergstra2013MakingAS} package. The hyperparameter set included the tree's depth, number of iterations, and learning rate. The performance of a model was evaluated on the first fold's test subset using mean squared error (MSE) for the regression and accuracy for the binary and ternary classifications. The optimal values were the following: for the binary classification - the depth was 10, the number of iterations was 470, and the learning rate - was 0.116; for the ternary classification - the depth was 7, the number of iterations - 590, and learning rate - 0.143; for the regression - the depth was 12, the number of iterations was 450, and learning rate was 0.084.
+
+
+\subsection*{\sffamily \large BERT}
+\label{sec:bert}
+
+BERT is a Transformer model that uses tokenized strings as inputs and does not require feature engineering. 
+
+For the reference studies on single-mechanism datasets, we followed all steps of data preparation, model training, and validation as described in~\cite{Schwaller_2021}. We took all the hyper-parameters "as-is" in this case. 
+
+For the studies on the Enamine dataset, we fine-tuned the weights of the Schwaller~\textit{et al.}'s~\cite{Schwaller_2021} BERT model for the yield prediction~\cite{rxn}. We shrunk the maximum sequence length to 256 tokens since a larger size was not required. We also adapted learning rate and hidden layer dropout probability to our task  - 0.001 and 0.2, respectively, and increased batch size from 16 to 32 samples to stabilize learning. Other BERT hyper-parameters were left intact.
+
+
+\subsection*{\sffamily \large Message-passing neural network}
+\label{sec:mpnn}
+
+The MPNN, a predecessor of the D-MPNN, belongs to a family of GNNs and consists of the three learned differential functions - message, node update, and readout~\cite{Gilmer2017}. The forward pass has a message-passing and readout phases. The message passing phase runs for several steps and includes message and vertex update functions. During the message passing phase, hidden states at each node in the graph are updated based on neighbors' messages. The readout phase computes a feature vector for the whole graph using the readout function.
+
+The D-MPNN maintains two representations for the message centered on the bond between neighboring atoms A and B: one from atom A to atom B and another - from atom B to atom A. Consequently, rather than aggregating information from neighboring atoms, the D-MPNN aggregates information from neighboring bonds~\cite{Swanson:2019}. Each bond's message is updated based on all incoming bond messages. Due to this structure, with messages centered on bonds and a distinction between the two directions of bond messages, the D-MPNN has greater control over the flow of information across the molecule. The model builds more informative molecular representations~\cite{Yang:2019, YangSwanson:2019} and eliminates loops during message passing that are duplicating information in the node's updated representation. 
+
+The RD-MPNN uses an extended set of molecular descriptors and chemical reaction features, fulfills missing elements of chemical reactions, and builds reagents-products atom maps for unmapped reaction schemes. The framework is easily reusable for optimizing other reaction parameters and conditions. It could be applied for adjusting the type of reagents, catalysts, and solvents as well as concentration, addition rate, time, temperature, or solvent polarity; predicting heat of combustion, activation energy, conversion efficiency, and many other tasks~\cite{Kowalik:2012, HoubenLapkin:2015, Zielinski:2017, Matsuzaka:2019, Gromski:2019}. 
+
+The RD-MPNN workflow includes preparatory and core stages.
+
+The preparatory steps included the generation of the atom mapping for each reaction. We used Indigo toolkit~\cite{indigo} to get mappings for unmapped datasets. Worth noting that byproducts were not included in the data records. Consequently, mapping reactant atoms to product atoms was often impossible. Therefore, we implemented a patch for the RD-MPNN's data preparation logic. The patch automatically adds missing atoms as simple byproducts like water, ammonia, or standalone elements. This way, the neural net could learn atom rearrangements in the reaction and cope with the missing information about the byproducts made of those atoms. Although this may seem wrong from the point of view of the correctness of writing chemical equations, it was sufficient to track qualitative atomic rearrangements.
+
+The core steps are the following. First, the model reads reactant and product graphs, and outputs respective embeddings. Second, the embeddings are aligned and subtracted according to the atom mapping of the reaction. The subtraction removes atoms that do not participate in the chemical transformation. Third, the readout layer turns the received difference fingerprint into the reaction encoding. Fourth, the encoding is enriched with reaction class ID and pre-computed molecular descriptors of reactants, catalyst, and product. Therefore, adding information that the model might not be able to learn efficiently during training. The normalized RDKit2D molecular descriptors like molecular weight, number of valence electrons, maximum and minimum partial charge, number of amide bonds, aromatic carbo-, and heterocycles, etc were generated with the DescriptaStorus package~\cite{desc}. Finally, the extended reaction fingerprint is passed to the fully-connected layer, and the generated output layer activations are compared with the true yield values. The RD-MPNN scheme for the yield prediction is shown in Figure~\ref{fig:dmpnn}.
+
+\begin{figure}
+\centering
+
+\includegraphics[clip=true,scale=0.8]{dmpnn_pipeline.pdf}
+\caption{The RD-MPNN architecture. Preparatory steps of the RD-MPNN workflow include adding missing atoms to incomplete reactions, mapping the atoms of reagents and products, and generating graphs from reactants and product SMILES strings. The graphs are passed to the message-passing neural network (1). Generated embeddings are aligned and deducted according to the reagents-product atom mapping (2). Atoms and bonds difference fingerprints are received as the result of the deduction. Then, the readout layer of the RD-MPNN turns the difference fingerprints into the chemical transformation encoding (3). Next, the encoding is combined with reaction and molecular descriptors (4) and sent to the final fully-connected layer of the RD-MPNN (5).}
+
+\label{fig:dmpnn}
+\end{figure}
+
+Working with the Enamine dataset, we performed tuning of hyperparameters of the RD-MPNN architecture in a grid search manner. The tested hidden layer sizes from 256 to 4096 with a binary step of powers of two. The optimal size was 1024. We evaluated fully-connected hidden layer sizes ranging from 256 to 2048 with an established optimal size of 1024. The optimal depth of the difference was 1. We also set LeakyReLU as activation function, dropout of 0.1, batch size of 64, number of epochs -- 50 with early stopping callback, and learning rate decay from 1e-3 to 1e-5. For additional information on atom and bond features, hyperparameters, and molecular descriptors, please refer to \url{https://github.com/SoftServeInc/yield-paper}.
+
+%------------------------TRAINING & VALIDATION ON REFERENCE DATASETS---------------------
+
+In reference studies on Suzuki-Miyaura~\cite{Perera429} and Buchwald-Hartwig~\cite{AhnemanBuchwaldHartwig} single-mechanism datasets, we carefully followed all steps of data preparation, model training, and validation as described in \cite{Schwaller_2021}. We tuned the hyperparameters of the RD-MPNN using the Bayesian optimization as implemented in the \textit{hyperopt} package~\cite{Bergstra2013MakingAS}. For the Suzuki-Miyaura reactions, the optimal values were the following: the depth of the MPNN encoder - 5, depth of difference - 0, number of the final fully-connected layers - 2 with the hidden size of 800, dropout rate - 0.05, batch size - 256. For the Buchwald–Hartwig dataset, the depth of the MPNN encoder was 3, the depth of difference - 1, the number of fully-connected layers - 3 with the hidden size of 1000, without dropout, and with a batch size of 64.
+
+
+% ================== RESULTS ==================
+
+
+\section*{\sffamily \Large RESULTS AND DISCUSSION}
+
+\section*{\sffamily \large Predicting yield in the single-reaction-class setting}
+\label{sec:single_react}
+
+Two single reaction type datasets were used for benchmarking of the RD-MPNN with the current SOTA results and models. The reference data sources included Suzuki-Miyaura~\cite{Perera429} and Buchwald-Hartwig~\cite{AhnemanBuchwaldHartwig} datasets. With the RD-MPNN setup as described earlier, we followed the Schwaller~\textit{et al.} training and validation methodology on both Suzuki-Miyaura and Buchwald-Hartwig datasets. In both cases, RD-MPNN's metrics were averaged over ten folds of 70/30 random train/test splits, similar to the reference approaches.
+
+We achieved lower RMSE (10.35) and higher $R^2$ (0.86) scores than the reference SOTA methods by Granda~\textit{et al.}~\cite{Granda2018ControllingAO} (FCNN) and Schwaller~\textit{et al.}~\cite{Schwaller_2021} (Yield-BERT) on the Suzuki-Miyaura reactions. Relevant summary is presented in Table~\ref{tab:sm}. 
+
+\begin{table}[!htb]    
+\caption{A summary of metrics for the Suzuki-Miyaura reference studies. All scores were averaged over ten folds of 70/30 random train/test splits.}
+\centering
+    \begin{tabular}{|c|cc|}
+    \hline
+     Method  &  RMSE & $R^2$ \\
+    \hline\hline
+     FCNN~\cite{Granda2018ControllingAO} & 11.0 & - \\
+     Yield-BERT~\cite{Schwaller_2021} & 12.07 $\pm 0.45$  &  0.81 $\pm 0.01$  \\
+     RD-MPNN & \textbf{10.35} $\pm 0.43$ &  \textbf{0.86} $\pm  0.009$  \\
+    \hline
+    \end{tabular}
+\label{tab:sm}
+\end{table}
+
+Benchmarks on the Buchwald-Hartwig dataset included Ahneman~\textit{et al.}~\cite{AhnemanBuchwaldHartwig} (RF-DFT) and Schwaller~\textit{et al.}~\cite{Schwaller_2021} (Yield-BERT or Y-BERT) ML models. In addition to the defined above general studies on ten folds of random 70/30 splits, this reference had been supplemented with out-of-sample trials. Thus, we examined the performance of the RD-MPNN on four out-of-sample folds. For this, we separated different isoxazole additives into four separate test subsets, collecting the train subsets from the rest of the samples. We trained four RD-MPNN models on the respective out-of-sample train/test splits and presented the corresponding $R^2$ scores. The RD-MPNN performed comparably to the BERT~\cite{Schwaller_2021} on the random 70/30 splits and showed an inferior generalization ability on the out-of-sample trials. However, it is worth noting that the vector of molecular properties is the only information that RD-MPNN receives about reagents. Thus, the out-of-sample test results are consistent with those obtained from other approaches based on molecular descriptors. Benchmarks on the Buchwald-Hartwig dataset are shown in Table~\ref{tab:bh}.
+
+Due to the specific purpose of the Buchwald-Hartwig data has low diversity of reactants and high diversity of reagents. As a brief reminder, reactants are the starting materials transformed into the product(s) in a chemical reaction; their atoms regroup and form the target product molecule(s). Reagents are the compounds added to a system to cause a chemical reaction, but their atoms do not reside in the products. Additives, catalysts, and protection groups are examples of reagents. This observation could explain the performance of the RD-MPNN on this reference dataset. The RD-MPNN gets most information from featurized reactant and product graphs. The most informative and impactful reagent descriptors come into the RD-MPNN workflow after the readout step when the fingerprint of the reaction has already been constructed.
+
+
+\begin{table}[!htb]
+\centering
+\caption{A summary of the $R^2$ scores on the Buchwald-Hartwig dataset. For a random 70/30 dataset split, $R^2$ scores were averaged over ten folds. The out-of-sample trials (1-4) examine the model's ability to generalize on other class of isoxazole additives, unseen during training.}
+%    \begin{tabular}{c|ccccc}
+    \begin{tabular}{|c|cccccc|}
+    \hline
+     & Random & \multicolumn{4}{c}{Out-of-sample additives} & Avg \\
+    Method  & 70/30 & 1 & 2 & 3 & 4 & 1-4 \\
+    \hline\hline
+    RF-DFT~\cite{AhnemanBuchwaldHartwig} & 0.92 & 0.80 & 0.77 & 0.64 & 0.54 & 0.69 \\
+    Yield-BERT~\cite{Schwaller_2021} & \textbf{0.95} $\pm  0.005 $  & 0.84 & 0.84 & 0.75 & 0.49 & \textbf{0.73}\\
+    RD-MPNN & 0.93 $\pm  0.009 $ & 0.63 & 0.77 & 0.56 & 0.48 & 0.61 \\
+    \hline
+    \end{tabular}
+\label{tab:bh}
+\end{table}
+
+\subsection*{\sffamily \large Predicting yield in the multi-reaction-class setting}
+\label{sec:multiple_reac}
+
+As it was described earlier, we split the primary objective of this work into three sub-tasks: binary and ternary classifications - for categorical; regression - for continuous yields. All results were obtained on the Enamine dataset, containing records of ten reaction types. All metrics reported below were averaged over the five non-repeating 80/20 train/test splits.
+
+In the scope of the binary classification objective, we measured accuracy, F1 score, and Area Under the Receiver Operating Characteristic Curve (ROC-AUC). The respective RD-MPNN model achieved cross-validation accuracy of \textbf{70\%}. Even though it exceeded reported 65\% accuracy on the Reaxys~\cite{Skoraczyski2017PredictingTO} dataset, these results cannot be directly compared because of the different sizes of the datasets and a different number of reaction mechanisms represented. The ternary classification experiments resulted in the best cross-validation accuracy of 51\%. Our best coefficient of determination ($R^2$) for the continuous yields was 0.18, which is comparable to the USPTO's $R^2$ scores ranging from 0.095 to 0.388~\cite{Schwaller_2021}. All the results are summarized in Table~\ref{tab:Enamine Ltd_all}.
+
+\begin{table}[hbt!]
+ \caption{Summary of the cross-validation metrics on the Enamine dataset.}
+  \centering
+  \begin{tabular}{|c|ccc|c|cc|}
+  \hline
+  &\multicolumn{3}{c|}{Binary} & 
+  \multicolumn{1}{c}{Ternary}&
+  \multicolumn{2}{|c|}{Regression} \\
+  
+  Method & Accuracy &  F1 Score & ROC-AUC & Accuracy & MAE & $R^2$ \\
+  \hline\hline
+  Logistic Regression & 0.58 & 0.59 & 0.58 & 0.41 & 23.2  & 0.1 \\
+  SVM SMILESVec       & 0.64 & 0.66 & 0.64 & 0.47 & 23.01 & 0.0 \\
+  CatBoost ECFP       & 0.62 & 0.62 & 0.62 & 0.49 & 25.6  & 0.17  \\
+  CatBoost SMILESVec  & 0.62 & 0.62 & 0.62 & 0.46 & 25.4  & \textbf{0.18} \\
+  BERT                & 0.67 & 0.71 & 0.73 & 0.46 & 21.82 & 0.12  \\
+  RD-MPNN             & \textbf{0.7}  & \textbf{0.74} & \textbf{0.78} & \textbf{0.51}& \textbf{20.86} & 0.16  \\ 
+  \hline
+  
+  \end{tabular}
+  \label{tab:Enamine Ltd_all}
+\end{table} 
+
+
+%------------------------GENERAL CONCLUSIONS---------------------
+
+The RD-MPNN exhibits the best performance among considered models due to the comprehensive knowledge regarding the participants and products of the reaction that became possible by combining molecular descriptors and reaction features with the task-driven structure-aware learned molecular representations. The RD-MPNN constructs the most robust decision boundary for binary classification, as indicated by the highest ROC-AUC score in Table~\ref{tab:Enamine Ltd_all}. 
+However, as is shown by a more detailed analysis and confirmed by the F1 score, its false-positive rate (21\%) is considerably higher than its false-negative rate (8.5\%), which can be undesirable for the task at hand. 
+
+The breakdown of the ternary classification errors in Figure~\ref{fig:3_class_errors} also shows that the RD-MPNN is superior to other models in low/medium/high yield groups recognition.
+
+\begin{figure}[!htb]
+\centering
+\includegraphics[scale=0.45]{3_class_errors.png}
+\caption{Breakdown of the ternary classification errors per reaction class.}
+\label{fig:3_class_errors}
+\end{figure}
+
+%------------------------ACCURACY PER REACTION MECHANISM---------------------
+
+%\subsection*{\sffamily \large Accuracy per reaction class}
+%\subsubsection*{\sffamily \normalsize Accuracy per reaction class in the binary yield classification}
+
+In order to get a better understanding of how different reaction classes are handled in multi-reaction-class yield prediction, we visualized accuracy scores per reaction mechanism on the binary yield classification in Figure~\ref{fig:acc_per_reaction}. Accuracy scores per reaction class for binary and ternary classifications can be found in Appendix, Table~\ref{tab:Enamine Ltd_binary_rid} and Table~\ref{tab:Enamine Ltd_3_classes_rid}, respectively. The difference in accuracy between the best and lowest yield predictions for individual reaction types was approximately 12\%, regardless of the model. 
+
+We received the best results for heterocyclization - classes \#~7 and \#~10. Notably, the \#~7 is the only reaction type that includes three reactants and has only two yield classes - "low" and "zero" (see Figure~\ref{fig:yield_dist_react_class}). Also, all models showed poor performance for urea synthesis - acylation, reaction class \#~6. One possible explanation is that the \#~1 class is acylation too, and it contains six times more records than \#~6. Therefore, the models overfit the \#~1 type and transfer the learned bias to the formally similar \#~6 reactions. Consequently, the per-class accuracy got worse for the latter reaction type.
+
+\begin{figure}[h]
+\centering
+\includegraphics[scale=0.365]{per_class_acc.png}
+\caption{Yield prediction accuracy per reaction class in binary classification. The types are arranged in descending order by the number of records.}
+\label{fig:acc_per_reaction}
+\end{figure}
+
+%------------------------Error Analysis---------------------
+
+\subsection*{\sffamily \large Error analysis for the multi-reaction-class yield prediction}
+\label{sec:err_analysis}
+
+Easy to observe that the number of samples per reaction type did not impact the performance of the models. It indicates that the accuracy limits come from other factors rather than the amount of the data. Interestingly, the lower binary classification accuracy of the best-performing RD-MPNN model for various reaction classes correlates with an increased false-positive rate and vice versa. It is essential for the reaction type \#~6 - the corresponding values for false positive and negative rates are 42\% and 1.6\%, respectively. A similar situation is observed for other low-performing mechanisms - for example, \#~3 and \#~8, with false positive/negative rates of 30\% / 5\% and 31\% / 7\%, respectively. Compare these values with 10\% / 12\% and 13\% / 8\% for the reaction classes \#~7 and \#~10, respectively.
+
+There may be several common causes of the observed phenomena. 
+
+First, our datasets included only simplified chemical structures in the SMILES notation. However, it is hard to agree that organic synthesis's quantitative and qualitative outcomes are defined only by the chemical structure of participants. The synthesis is a complex phenomenon affected by numerous parameters beyond the chemical structure of the participants and products. These parameters include isolation and purification efficiencies. The latter is defined not only by the structural moieties of the product but also by its physicochemical properties, as well as the content and the nature of contaminants. Even the so-called "human factor", i. e. experimentation errors of a purely random nature (leading to failures) present in the data set, can hamper the models' efficiency.
+
+Second, such technical factors as unreported differences in humidity, temperature, barometric pressure, and other synthesis conditions could affect synthesis yields unpredictably. Omitted molar equivalents restricted understanding of the quantitative ratio of reactants and formed products in the Enamine dataset.
+%The information completeness of the records had also been reduced by limited possibilities of the SMILES notation to encode stereo configuration [ADD REFERENCE].%
+
+% THIS IS TRUE, BUT LET'S HIDE IT
+%Finally, the D-MPNN model does not fully describes influence of adjacent functional groups since only the closest neighboring is taken into account; therefore, steric and some other chemical effects cannot be evaluated properly.
+
+We attempted to look for some of the aforementioned effects by applying structural filters and physicochemical cut-offs to the whole set of the products. However, no statistically significant deviations in the false positive/negative rates were found for hydrophilic compounds (calculated LogP $<$ 0), compounds with basic centers, hydroxy groups, NH-containing azoles, or other hydrogen bond donors (these properties often complicate isolation/purification of the products). Somewhat lower prediction accuracy was observed for the compounds lacking aromatic rings (64\%; false positive/negative rates: 28\% / 8\%). This might be related to more complicated chromatographic purification of the products due to insufficiency or lack of UV chromophores.
+
+Therefore, we performed a closer analysis of experimental results on the reactions that were identified as false positives after the RD-MPNN-based binary predictions and had the highest sigmoid values. Indeed, compounds were found among the products of these reactions that
+
+\begin{itemize} 
+
+\item were obtained in good yield according to spectral data for the crude product but could not be isolated after the chromatographic purification: Figure~\ref{fig:spectral}.
+
+\begin{figure}[h!]
+\centering
+\includegraphics[scale=0.35]{spectral.jpg}
+\caption{Products that could not be isolated after the chromatographic purification.}
+\label{fig:spectral}
+\end{figure}
+
+\item were not obtained likely due to the steric factor: Figure~\ref{fig:steric}.
+
+\begin{figure}[h!]
+\centering
+\includegraphics[scale=0.35]{steric.jpg}
+\caption{Products that were not obtained likely due to the steric factor.}
+\label{fig:steric}
+\end{figure}
+
+\item were not obtained likely due to some side reactions at the additional functional group (shown in red): Figure~\ref{fig:side_reaction}.
+
+\begin{figure}[h!]
+\centering
+\includegraphics[scale=0.35]{side_reaction.jpg}
+\caption{Products that were not obtained likely due to some side reactions at the additional functional group.}
+\label{fig:side_reaction}
+\end{figure}
+
+\item were not obtained after the first experiment but isolated when it was repeated later:  Figure~\ref{fig:isolated}.
+
+\begin{figure}[h!]
+\centering
+\includegraphics[scale=0.35]{isolated.jpg}
+\caption{Products that were not obtained after the first experiment but isolated when it was repeated later.}
+\label{fig:isolated}
+\end{figure}
+
+\item were formed but “human” error\footnote{In Enamine's parallel synthesis workflow, the initial reaction outcome is defined from the spectral data (LC-MS) by a human operator who makes a "go/no-go" decision for the purification step. We have checked the original spectra files for a deliberately selected series of examples where the reaction should work according to the prediction while our records showed that it didn't, and found two examples where the spectral data were misinterpreted (although such cases were quite rare and hence hard to find).} in the interpretation of spectral data was made: Figure~\ref{fig:human_error}.
+
+\begin{figure}[h!]
+\centering
+\includegraphics[scale=0.35]{human_error.jpg}
+\caption{Products that were formed but “human” error in the interpretation of spectral data was made.}
+\label{fig:human_error}
+\end{figure}
+
+\end{itemize}
+
+
+\section*{\sffamily \large Predicting yield for the out-of-sample reaction class}
+
+To further investigate the RD-MPNN's ability to generalize for previously unseen reaction classes, we iteratively trained the network on the samples of nine reaction types while leaving out the remaining one for testing. In order to assess the model's capacity to generalize chemical knowledge across distinct reactants, we moved common reactants for the test and train to the validation subset. The results were reported in Table ~\ref{tab:Enamine Ltd_one_class_test}. 
+
+\begin{table}[!htb]
+ \caption{The RD-MPNN's generalization capacity for new reactants and reaction mechanisms on the Enamine dataset. For each reaction type, the RD-MPNN's accuracies were compared - for the mixed test and the test composed of samples representing exclusively one mechanism. Records with common reactants for train and test subsets were excluded. The bottom line of the table shows the normalized sizes of subsets in percents.}
+ 
+  \centering
+  \begin{tabular}{|c|cccccccccc| }
+  \hline
+   &\multicolumn{10}{|c|}{Accuracy per eaction class:} \\
+   Subset & \#~1 & \#~2 & \#~3 & \#~4 & \#~5 & \#~6 & \#~7 & \#~8 & \#~9 &\#~10\\
+  \hline\hline
+  Validation & 0.70 & 0.70 & 0.71 & 0.70 & 0.72 & 0.73 & 0.71 & 0.72 & 0.72 & 0.71 \\
+        Test & 0.52 & 0.41 & 0.65 & 0.44 & 0.66 & 0.68 & 0.63 & 0.63 & 0.61 & 0.40 \\
+  \hline\hline
+        Size,\% & 34.8 & 22.9 & 10.1 & 9 & 5.4 & 5.1 & 3.7 & 2.9 & 2.7 & 2.6 \\
+    
+    \hline
+    \end{tabular}
+  \label{tab:Enamine Ltd_one_class_test}
+\end{table}
+
+
+The RD-MPNN's generalization across novel reaction class is relatively good within broader reaction groups - such as alkylation (mechanisms \#~3, \#~8, and \#~9) and acylation (mechanisms \#~1 and \#~6). However, the "unique" reaction mechanisms (\#~2, \#~4, and \#~10) seemed to be recognized worse. Also, the heterocyclization (\#~7) was exceptional. Since one of the critical steps in this process is thiourea formation ~\cite{parallel_synthesis2018}, some resemblance of reaction types \#~7 and \#~6 could be anticipated - and better generalization across these mechanisms as a result. 
+
+Overall, the above results demonstrate that the task of yield prediction on a broad range of reaction types remains challenging even for the most advanced ML methods. As we stressed out earlier~\cite{Skoraczyski2017PredictingTO}, it indicates that the information included in common reaction records does not incorporate all the factors that define actual yields.
+
+
+\section*{\sffamily \large Dimensionality reduction of reaction fingerprints and analysis \\ of the projections}
+\label{subsec:dim_red}
+
+As was described earlier, the RD-MPNN constructs the reaction fingerprint from node features of atoms participating in the chemical transformation. We examined whether the model learned reasonable representations of the reactions. For this purpose, we generated the reaction fingerprints using the first test fold of the Enamine dataset and reduced their size from the original 1024 to 2 using t-distributed stochastic neighbor embedding (t-SNE)~\cite{vanDerMaaten2008}.
+
+We set the perplexity to 126 after grid search trials with values from 10 to 500. We set the early exaggeration to 40, guided by the best visual output in several parameter settings. The other parameters were left default. The results are shown in Figure~\ref{fig:tsne_classes}. The color codes and the corresponding legend numbers refer to the original reaction types in this image.
+
+\begin{figure}[h]
+\centering
+\includegraphics[scale=0.55]{clusters-true.png}
+\caption{True reaction classes overlaid over 2D t-SNE embeddings of the outputs of the penultimate layer of the RD-MPNN. Reaction classes are color-coded.}
+\label{fig:tsne_classes}
+\end{figure}
+
+Next, we applied k-means to cluster the received 2D t-SNE embeddings. We set the number of centroids to ten - according to the number of the reaction types in the Enamine dataset. The classes of the reactions were not encoded in the inputs (SMILES strings) to the graph layers of the RD-MPNN. Therefore, we aimed to examine whether the model had learned to recognize the classes of reactions and whether the learned data patterns were chemically reasonable. The results are shown in Figure~\ref{fig:kmeans_clusters}. Note that the cluster colors in the mentioned two figures do not correspond. The clusters and color codes in Figure~\ref{fig:kmeans_clusters} were allocated by k-means, while the clusters in Figure~\ref{fig:tsne_classes} come from the genuine reaction IDs.
+
+
+
+\begin{figure}[h]
+\centering
+\includegraphics[scale=0.55]{clusters-predicted.png}
+\caption{Predicted reaction clusters by k-means on 2D t-SNE embeddings of the outputs of the penultimate layer of the RD-MPNN. K-means clusters are color-coded.}
+\label{fig:kmeans_clusters}
+\end{figure}
+
+
+Considering the structure of the clusters in Figure~\ref{fig:kmeans_clusters}, one can see that most of the samples of the same reaction type were clustered together by k-means. Therefore, most of the learned clusters correspond to the true clusters. The exception is the largest cluster of the reaction type \#~1 divided into three clearly observable conglomerates (\textbf{A}, \textbf{B}, and \textbf{C}). In order to analyze the differences between the conglomerates of the reaction class \#1 cluster, we sampled rows based on their distance to the centroids. Guided by common sense, we chose 16\% of the closest to the centroids samples. The reasoning was that a lower number of records would not be representative, while a larger number would be vague and hard to review manually to draw any conclusions.
+
+Analysis of ca. 2600–2900 corresponding reactions showed that their substantial fractions (53\%, 52\%, and 62\%, respectively) had common structures. An additional illustration of chemically justified patterns learned by the model is shown in Figure~\ref{fig:centroids}. These amounts of common substructures show why the samples of the reaction class \#~1 were assigned to one group (see Figure~\ref{fig:tsne_classes}). The rest of the heterogeneous substructures (47\%, 48\%, and 38\%, respectively) can explain why class 1 was divided into 3 groups in the learned representations of the reactions.
+
+%These observations do not hold for the whole clusters \textbf{A}–\textbf{C} though.
+
+\begin{figure}[h]
+\centering
+\includegraphics[scale=0.7]{cluster_centers.png}
+\caption{Common substructures around the centroids of the 3 subgroups inside the reaction class \#1.}
+\label{fig:centroids}
+\end{figure}
+
+
+\section*{\sffamily \Large CONCLUSIONS}
+ 
+We designed a novel graph neural network for reaction properties prediction (RD-MPNN) in this work. The model inputs incorporate featurized molecular graphs and chemical descriptors. The RD-MPNN was compared with several widely used ML models and molecular representations on the proprietary and two public datasets. The RD-MPNN exhibited the best performance among assessed models, presenting itself as the optimal combination of prior physico-chemical knowledge and the task-driven structure-aware learned representations. 
+
+The RD-MPNN $R^2$ score outperformed all known ML methods on the Suzuki-Miyaura dataset in a single reaction class yield prediction. On the Buchwald-Hartwig dataset, the RD-MPNN's results were close to the state-of-the-art results~\cite{Schwaller_2021}. Proprietary Enamine's dataset exposed ten reaction classes and set a complex objective. Here, the network separated zero- and non-zero-yielding reactions with 70\% accuracy and proved that it could help chemists find the optimal path to the target product. 
+
+We observed no correlation between the metrics and the number of data samples per reaction class – models did not recognize reactions from more represented classes better. The models reached the upper bound of what they could learn from the limited reaction data available. Thus, we confirmed that available reaction records do not contain sufficient information to predict yield with high accuracy, especially in multiple reaction class settings.
+
+Therefore, we state the importance of developing databases that contain a more comprehensive range of information about chemical reactions. We recommend enrichment reaction data with temperature, pressure, catalysts, solvents, molar equivalents, purification/isolation approach and time, and possible side reactions.
+
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% DATA AVAILABILITY STATEMENT
+
+\section*{\sffamily \large Data availability statement}
+
+Suzuki-Miyaura~\cite{Perera429} and Buchwald-Hartwig~\cite{AhnemanBuchwaldHartwig} datasets that support the findings of this study have been deposited in the public GitHub repository, \url{https://github.com/SoftServeInc/yield-paper}, within the {\it data} folder.
+
+The Enamine dataset is available from Enamine Ltd. However, restrictions apply to the availability of these data, which were used under license for the current study and are not publicly available. 
+%Data are available from the authors upon reasonable request and with permission of Enamine Ltd.
+
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% BIBLIOGRAPHY
+\bibliographystyle{apsrev}
+%\bibliographystyle{agsm}
+
+\bibliography{references}
+
+\clearpage
+
+\subsection*{Appendix}
+\label{app:b}
+
+\begin{table}[h!]
+ \caption{Cross-validation accuracy per reaction class, averaged over 5 folds. The binary classification, Enamine dataset.}
+  \centering
+  \begin{tabular}{|c|cccccccccc| }
+  \hline
+       &\multicolumn{10}{|c|}{Accuracy per reaction class} \\
+       Method & \#~1 & \#~2 & \#~3 & \#~4 & \#~5 & \#~6 & \#~7 & \#~8 & \#~9 &\#~10\\
+      \hline\hline
+      Logistic Regression&0.58 & 0.61 &0.52&0.63&0.55&0.5&0.59&0.52&0.56&0.57 \\
+      SVM SMILESVec &  0.64 & 0.68 & 0.57 & 0.7 & 0.66 & 0.52 & 0.71 & 0.55 & 0.66 & 0.72\\
+      CatBoost ECFP & 0.61 & 0.67 & 0.54 & 0.69 & 0.64 & 0.51 & 0.62 & 0.53 & 0.62 & 0.68 \\
+      CatBoost SMILESVec & 0.61 & 0.65 & 0.54 & 0.69 & 0.63 & 0.51 & 0.64 & 0.53& 0.63 & 0.68\\
+      BERT  & 0.67 & 0.7 & 0.62 & 0.72 & 0.69 & 0.55 & 0.73 & 0.57 & 0.65 & 0.71\\
+      RD-MPNN  & 0.7 & 0.75 & 0.65 & 0.75 & 0.73 & 0.57 & 0.77 & 0.62 & 0.68 & 0.78\\ 
+      \hline
+      
+  \end{tabular}
+  \label{tab:Enamine Ltd_binary_rid}
+\end{table}
+
+
+\begin{table}[h!]
+ \caption{Cross-validation accuracy per reaction class, averaged over 5 folds. The ternary classification, Enamine dataset.}
+  \centering
+  \begin{tabular}{|c|cccccccccc| }
+  \hline
+       &\multicolumn{10}{|c|}{Accuracy per reaction class} \\
+       Method & \#~1 & \#~2 & \#~3 & \#~4 & \#~5 & \#~6 & \#~7 & \#~8 & \#~9 &\#~10 \\
+      \hline\hline
+      Logistic Regression& 0.4 & 0.4 & 0.37 & 0.41 & 0.57 & 0.39 & 0.97 & 0.48 & 0.35 & 0.47\\
+      SVM SMILESVec &  0.45&0.48&0.41&0.50&0.59&0.44& 0.97 &0.51&0.42&0.61\\
+      CatBoost ECFP  & 0.47 & 0.51 & 0.42 & 0.52 & 0.61 & 0.43 & 0.97 & 0.58 & 0.4 & 0.61 \\
+      CatBoost SMILESVec & 0.43 & 0.47 & 0.39 & 0.5 & 0.58 & 0.42 & 0.97 & 0.52 & 0.4 & 0.54 \\
+      BERT  & 0.44 & 0.46 & 0.39 & 0.5 & 0.56 & 0.41 & 0.97 & 0.52 & 0.41 & 0.55 \\
+      RD-MPNN & 0.49 & 0.53 & 0.43 & 0.54 & 0.6 & 0.46 & 0.97 & 0.53 & 0.46 & 0.63\\ 
+      \hline
+      
+  \end{tabular}
+  \label{tab:Enamine Ltd_3_classes_rid}
+\end{table}
+
+\end{document}

@@ -1,0 +1,116 @@
+\linespread{1.25}
+
+\usepackage[T1,T2A]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage[ukrainian,russian,english]{babel}
+
+\usepackage{color,soul}
+\usepackage{mathtext}
+\usepackage{amsmath}
+\usepackage{fancyhdr}
+
+\usepackage{ulem}
+\usepackage{xspace}
+\usepackage{graphicx}
+\usepackage{rotating}
+\usepackage{multicol}
+\usepackage{multirow}
+\usepackage{tabularx}
+
+\usepackage{url}
+\usepackage{booktabs} % top- mid- bottomrule
+\usepackage{makecell}
+\usepackage[pagewise]{lineno} % for line numbering during review
+\usepackage{csquotes}
+\DeclareQuoteAlias{russian}{ukrainian}
+
+\usepackage{enumitem}
+
+%% Math
+\usepackage{amsmath} % Adds a large collection of math symbols
+\usepackage{amssymb}
+\usepackage{amsfonts}
+\usepackage{upgreek} % Adds in support for greek letters in roman typeset
+%\usepackage{gensymb}
+\usepackage{ragged2e}
+\justifying
+
+\usepackage{ifthen}
+\newboolean{pdflatex}
+\setboolean{pdflatex}{true} % False for eps figures 
+
+\newboolean{articletitles}
+\setboolean{articletitles}{true} % False removes titles in references
+
+\newboolean{uprightparticles}
+\setboolean{uprightparticles}{false} %True for upright particle symbols
+
+\newboolean{inbibliography}
+\setboolean{inbibliography}{false} %True once you enter the bibliography
+
+\usepackage{caption}
+\usepackage{subcaption}
+
+\usepackage[nottoc]{tocbibind}
+\usepackage[left=3cm,right=1.5cm,top=2cm,bottom=2cm]{geometry}
+\numberwithin{equation}{section}
+\numberwithin{figure}{section}
+\usepackage{mwe,tikz}
+\usepackage[percent]{overpic}
+\usepackage{indentfirst}
+
+%  Формати
+\usepackage[toc]{glossaries}
+\usepackage{float}
+\floatstyle{plaintop}
+\restylefloat{table}
+\usepackage{chngcntr}
+\counterwithin{table}{section}
+\captionsetup[table]{labelformat={default}, labelsep=newline, name={\hfill Таблиця}}
+
+
+\captionsetup[figure]{labelformat={default}, labelsep=period, name={Рис.}}
+
+\sloppy
+\usepackage{accsupp}
+\DeclareTextCommand{\cyrii}{T2A}{%
+  \BeginAccSupp{method=hex,unicode,ActualText=0456}%
+  \symbol{105}%
+  \EndAccSupp{}%
+}
+\DeclareTextCommand{\CYRII}{T2A}{%
+  \BeginAccSupp{method=hex,unicode,ActualText=0406}%
+  \symbol{73}%
+  \EndAccSupp{}%
+}
+
+% listings - source code snippets configuration
+\usepackage{listings}
+\definecolor{darkgreen}{rgb}{0.18,0.54,0.34}
+\lstset{keywordstyle=\color{darkgreen}\bfseries,
+        commentstyle=\color{lightgray}\textit,
+        %tabsize=2,
+        breaklines=true,
+        showtabs=false,
+        showstringspaces=false,
+        showspaces=false,
+        breakatwhitespace=false,
+        basicstyle=\linespread{0.9}\fontsize{10}{12}\selectfont\ttfamily
+}
+
+% biblatex - list of references configuration
+\usepackage[maxnames=99,
+            minnames=1,
+            sorting=none,
+            style=numeric,
+            language=auto,
+            autolang=other,
+            backend=biber]{biblatex}
+% read more about citations styles: https://libguides.lib.msu.edu/latex/citations 
+
+% biblatex - adding bibliography sources
+\addbibresource{references/references-thesis.bib}
+\addbibresource{references/references-yield.bib}
+\addbibresource{references/references-generator.bib}
+\addbibresource{references/references-affinity-elsevier.bib}
+\addbibresource{references/references-affinity-gnn.bib}

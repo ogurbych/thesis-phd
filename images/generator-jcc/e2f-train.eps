@@ -1,0 +1,5031 @@
+%!PS-Adobe-2.0 EPSF-2.0
+%%Title: e2f-train.eps
+%%Creator: gnuplot 5.2 patchlevel 2
+%%CreationDate: Tue Nov 24 01:06:25 2020
+%%DocumentFonts: (atend)
+%%BoundingBox: 50 50 410 302
+%%EndComments
+%%BeginProlog
+/gnudict 256 dict def
+gnudict begin
+%
+% The following true/false flags may be edited by hand if desired.
+% The unit line width and grayscale image gamma correction may also be changed.
+%
+/Color true def
+/Blacktext false def
+/Solid false def
+/Dashlength 2 def
+/Landscape false def
+/Level1 false def
+/Level3 false def
+/Rounded false def
+/ClipToBoundingBox false def
+/SuppressPDFMark false def
+/TransparentPatterns false def
+/gnulinewidth 20.000 def
+/userlinewidth gnulinewidth def
+/Gamma 1.0 def
+/BackgroundColor {-1.000 -1.000 -1.000} def
+%
+/vshift -93 def
+/dl1 {
+  10.0 Dashlength userlinewidth gnulinewidth div mul mul mul
+  Rounded { currentlinewidth 0.75 mul sub dup 0 le { pop 0.01 } if } if
+} def
+/dl2 {
+  10.0 Dashlength userlinewidth gnulinewidth div mul mul mul
+  Rounded { currentlinewidth 0.75 mul add } if
+} def
+/hpt_ 31.5 def
+/vpt_ 31.5 def
+/hpt hpt_ def
+/vpt vpt_ def
+/doclip {
+  ClipToBoundingBox {
+    newpath 50 50 moveto 410 50 lineto 410 302 lineto 50 302 lineto closepath
+    clip
+  } if
+} def
+%
+% Gnuplot Prolog Version 5.1 (Oct 2015)
+%
+%/SuppressPDFMark true def
+%
+/M {moveto} bind def
+/L {lineto} bind def
+/R {rmoveto} bind def
+/V {rlineto} bind def
+/N {newpath moveto} bind def
+/Z {closepath} bind def
+/C {setrgbcolor} bind def
+/f {rlineto fill} bind def
+/g {setgray} bind def
+/Gshow {show} def   % May be redefined later in the file to support UTF-8
+/vpt2 vpt 2 mul def
+/hpt2 hpt 2 mul def
+/Lshow {currentpoint stroke M 0 vshift R 
+	Blacktext {gsave 0 setgray textshow grestore} {textshow} ifelse} def
+/Rshow {currentpoint stroke M dup stringwidth pop neg vshift R
+	Blacktext {gsave 0 setgray textshow grestore} {textshow} ifelse} def
+/Cshow {currentpoint stroke M dup stringwidth pop -2 div vshift R 
+	Blacktext {gsave 0 setgray textshow grestore} {textshow} ifelse} def
+/UP {dup vpt_ mul /vpt exch def hpt_ mul /hpt exch def
+  /hpt2 hpt 2 mul def /vpt2 vpt 2 mul def} def
+/DL {Color {setrgbcolor Solid {pop []} if 0 setdash}
+ {pop pop pop 0 setgray Solid {pop []} if 0 setdash} ifelse} def
+/BL {stroke userlinewidth 2 mul setlinewidth
+	Rounded {1 setlinejoin 1 setlinecap} if} def
+/AL {stroke userlinewidth 2 div setlinewidth
+	Rounded {1 setlinejoin 1 setlinecap} if} def
+/UL {dup gnulinewidth mul /userlinewidth exch def
+	dup 1 lt {pop 1} if 10 mul /udl exch def} def
+/PL {stroke userlinewidth setlinewidth
+	Rounded {1 setlinejoin 1 setlinecap} if} def
+3.8 setmiterlimit
+% Classic Line colors (version 5.0)
+/LCw {1 1 1} def
+/LCb {0 0 0} def
+/LCa {0 0 0} def
+/LC0 {1 0 0} def
+/LC1 {0 1 0} def
+/LC2 {0 0 1} def
+/LC3 {1 0 1} def
+/LC4 {0 1 1} def
+/LC5 {1 1 0} def
+/LC6 {0 0 0} def
+/LC7 {1 0.3 0} def
+/LC8 {0.5 0.5 0.5} def
+% Default dash patterns (version 5.0)
+/LTB {BL [] LCb DL} def
+/LTw {PL [] 1 setgray} def
+/LTb {PL [] LCb DL} def
+/LTa {AL [1 udl mul 2 udl mul] 0 setdash LCa setrgbcolor} def
+/LT0 {PL [] LC0 DL} def
+/LT1 {PL [2 dl1 3 dl2] LC1 DL} def
+/LT2 {PL [1 dl1 1.5 dl2] LC2 DL} def
+/LT3 {PL [6 dl1 2 dl2 1 dl1 2 dl2] LC3 DL} def
+/LT4 {PL [1 dl1 2 dl2 6 dl1 2 dl2 1 dl1 2 dl2] LC4 DL} def
+/LT5 {PL [4 dl1 2 dl2] LC5 DL} def
+/LT6 {PL [1.5 dl1 1.5 dl2 1.5 dl1 1.5 dl2 1.5 dl1 6 dl2] LC6 DL} def
+/LT7 {PL [3 dl1 3 dl2 1 dl1 3 dl2] LC7 DL} def
+/LT8 {PL [2 dl1 2 dl2 2 dl1 6 dl2] LC8 DL} def
+/SL {[] 0 setdash} def
+/Pnt {stroke [] 0 setdash gsave 1 setlinecap M 0 0 V stroke grestore} def
+/Dia {stroke [] 0 setdash 2 copy vpt add M
+  hpt neg vpt neg V hpt vpt neg V
+  hpt vpt V hpt neg vpt V closepath stroke
+  Pnt} def
+/Pls {stroke [] 0 setdash vpt sub M 0 vpt2 V
+  currentpoint stroke M
+  hpt neg vpt neg R hpt2 0 V stroke
+ } def
+/Box {stroke [] 0 setdash 2 copy exch hpt sub exch vpt add M
+  0 vpt2 neg V hpt2 0 V 0 vpt2 V
+  hpt2 neg 0 V closepath stroke
+  Pnt} def
+/Crs {stroke [] 0 setdash exch hpt sub exch vpt add M
+  hpt2 vpt2 neg V currentpoint stroke M
+  hpt2 neg 0 R hpt2 vpt2 V stroke} def
+/TriU {stroke [] 0 setdash 2 copy vpt 1.12 mul add M
+  hpt neg vpt -1.62 mul V
+  hpt 2 mul 0 V
+  hpt neg vpt 1.62 mul V closepath stroke
+  Pnt} def
+/Star {2 copy Pls Crs} def
+/BoxF {stroke [] 0 setdash exch hpt sub exch vpt add M
+  0 vpt2 neg V hpt2 0 V 0 vpt2 V
+  hpt2 neg 0 V closepath fill} def
+/TriUF {stroke [] 0 setdash vpt 1.12 mul add M
+  hpt neg vpt -1.62 mul V
+  hpt 2 mul 0 V
+  hpt neg vpt 1.62 mul V closepath fill} def
+/TriD {stroke [] 0 setdash 2 copy vpt 1.12 mul sub M
+  hpt neg vpt 1.62 mul V
+  hpt 2 mul 0 V
+  hpt neg vpt -1.62 mul V closepath stroke
+  Pnt} def
+/TriDF {stroke [] 0 setdash vpt 1.12 mul sub M
+  hpt neg vpt 1.62 mul V
+  hpt 2 mul 0 V
+  hpt neg vpt -1.62 mul V closepath fill} def
+/DiaF {stroke [] 0 setdash vpt add M
+  hpt neg vpt neg V hpt vpt neg V
+  hpt vpt V hpt neg vpt V closepath fill} def
+/Pent {stroke [] 0 setdash 2 copy gsave
+  translate 0 hpt M 4 {72 rotate 0 hpt L} repeat
+  closepath stroke grestore Pnt} def
+/PentF {stroke [] 0 setdash gsave
+  translate 0 hpt M 4 {72 rotate 0 hpt L} repeat
+  closepath fill grestore} def
+/Circle {stroke [] 0 setdash 2 copy
+  hpt 0 360 arc stroke Pnt} def
+/CircleF {stroke [] 0 setdash hpt 0 360 arc fill} def
+/C0 {BL [] 0 setdash 2 copy moveto vpt 90 450 arc} bind def
+/C1 {BL [] 0 setdash 2 copy moveto
+	2 copy vpt 0 90 arc closepath fill
+	vpt 0 360 arc closepath} bind def
+/C2 {BL [] 0 setdash 2 copy moveto
+	2 copy vpt 90 180 arc closepath fill
+	vpt 0 360 arc closepath} bind def
+/C3 {BL [] 0 setdash 2 copy moveto
+	2 copy vpt 0 180 arc closepath fill
+	vpt 0 360 arc closepath} bind def
+/C4 {BL [] 0 setdash 2 copy moveto
+	2 copy vpt 180 270 arc closepath fill
+	vpt 0 360 arc closepath} bind def
+/C5 {BL [] 0 setdash 2 copy moveto
+	2 copy vpt 0 90 arc
+	2 copy moveto
+	2 copy vpt 180 270 arc closepath fill
+	vpt 0 360 arc} bind def
+/C6 {BL [] 0 setdash 2 copy moveto
+	2 copy vpt 90 270 arc closepath fill
+	vpt 0 360 arc closepath} bind def
+/C7 {BL [] 0 setdash 2 copy moveto
+	2 copy vpt 0 270 arc closepath fill
+	vpt 0 360 arc closepath} bind def
+/C8 {BL [] 0 setdash 2 copy moveto
+	2 copy vpt 270 360 arc closepath fill
+	vpt 0 360 arc closepath} bind def
+/C9 {BL [] 0 setdash 2 copy moveto
+	2 copy vpt 270 450 arc closepath fill
+	vpt 0 360 arc closepath} bind def
+/C10 {BL [] 0 setdash 2 copy 2 copy moveto vpt 270 360 arc closepath fill
+	2 copy moveto
+	2 copy vpt 90 180 arc closepath fill
+	vpt 0 360 arc closepath} bind def
+/C11 {BL [] 0 setdash 2 copy moveto
+	2 copy vpt 0 180 arc closepath fill
+	2 copy moveto
+	2 copy vpt 270 360 arc closepath fill
+	vpt 0 360 arc closepath} bind def
+/C12 {BL [] 0 setdash 2 copy moveto
+	2 copy vpt 180 360 arc closepath fill
+	vpt 0 360 arc closepath} bind def
+/C13 {BL [] 0 setdash 2 copy moveto
+	2 copy vpt 0 90 arc closepath fill
+	2 copy moveto
+	2 copy vpt 180 360 arc closepath fill
+	vpt 0 360 arc closepath} bind def
+/C14 {BL [] 0 setdash 2 copy moveto
+	2 copy vpt 90 360 arc closepath fill
+	vpt 0 360 arc} bind def
+/C15 {BL [] 0 setdash 2 copy vpt 0 360 arc closepath fill
+	vpt 0 360 arc closepath} bind def
+/Rec {newpath 4 2 roll moveto 1 index 0 rlineto 0 exch rlineto
+	neg 0 rlineto closepath} bind def
+/Square {dup Rec} bind def
+/Bsquare {vpt sub exch vpt sub exch vpt2 Square} bind def
+/S0 {BL [] 0 setdash 2 copy moveto 0 vpt rlineto BL Bsquare} bind def
+/S1 {BL [] 0 setdash 2 copy vpt Square fill Bsquare} bind def
+/S2 {BL [] 0 setdash 2 copy exch vpt sub exch vpt Square fill Bsquare} bind def
+/S3 {BL [] 0 setdash 2 copy exch vpt sub exch vpt2 vpt Rec fill Bsquare} bind def
+/S4 {BL [] 0 setdash 2 copy exch vpt sub exch vpt sub vpt Square fill Bsquare} bind def
+/S5 {BL [] 0 setdash 2 copy 2 copy vpt Square fill
+	exch vpt sub exch vpt sub vpt Square fill Bsquare} bind def
+/S6 {BL [] 0 setdash 2 copy exch vpt sub exch vpt sub vpt vpt2 Rec fill Bsquare} bind def
+/S7 {BL [] 0 setdash 2 copy exch vpt sub exch vpt sub vpt vpt2 Rec fill
+	2 copy vpt Square fill Bsquare} bind def
+/S8 {BL [] 0 setdash 2 copy vpt sub vpt Square fill Bsquare} bind def
+/S9 {BL [] 0 setdash 2 copy vpt sub vpt vpt2 Rec fill Bsquare} bind def
+/S10 {BL [] 0 setdash 2 copy vpt sub vpt Square fill 2 copy exch vpt sub exch vpt Square fill
+	Bsquare} bind def
+/S11 {BL [] 0 setdash 2 copy vpt sub vpt Square fill 2 copy exch vpt sub exch vpt2 vpt Rec fill
+	Bsquare} bind def
+/S12 {BL [] 0 setdash 2 copy exch vpt sub exch vpt sub vpt2 vpt Rec fill Bsquare} bind def
+/S13 {BL [] 0 setdash 2 copy exch vpt sub exch vpt sub vpt2 vpt Rec fill
+	2 copy vpt Square fill Bsquare} bind def
+/S14 {BL [] 0 setdash 2 copy exch vpt sub exch vpt sub vpt2 vpt Rec fill
+	2 copy exch vpt sub exch vpt Square fill Bsquare} bind def
+/S15 {BL [] 0 setdash 2 copy Bsquare fill Bsquare} bind def
+/D0 {gsave translate 45 rotate 0 0 S0 stroke grestore} bind def
+/D1 {gsave translate 45 rotate 0 0 S1 stroke grestore} bind def
+/D2 {gsave translate 45 rotate 0 0 S2 stroke grestore} bind def
+/D3 {gsave translate 45 rotate 0 0 S3 stroke grestore} bind def
+/D4 {gsave translate 45 rotate 0 0 S4 stroke grestore} bind def
+/D5 {gsave translate 45 rotate 0 0 S5 stroke grestore} bind def
+/D6 {gsave translate 45 rotate 0 0 S6 stroke grestore} bind def
+/D7 {gsave translate 45 rotate 0 0 S7 stroke grestore} bind def
+/D8 {gsave translate 45 rotate 0 0 S8 stroke grestore} bind def
+/D9 {gsave translate 45 rotate 0 0 S9 stroke grestore} bind def
+/D10 {gsave translate 45 rotate 0 0 S10 stroke grestore} bind def
+/D11 {gsave translate 45 rotate 0 0 S11 stroke grestore} bind def
+/D12 {gsave translate 45 rotate 0 0 S12 stroke grestore} bind def
+/D13 {gsave translate 45 rotate 0 0 S13 stroke grestore} bind def
+/D14 {gsave translate 45 rotate 0 0 S14 stroke grestore} bind def
+/D15 {gsave translate 45 rotate 0 0 S15 stroke grestore} bind def
+/DiaE {stroke [] 0 setdash vpt add M
+  hpt neg vpt neg V hpt vpt neg V
+  hpt vpt V hpt neg vpt V closepath stroke} def
+/BoxE {stroke [] 0 setdash exch hpt sub exch vpt add M
+  0 vpt2 neg V hpt2 0 V 0 vpt2 V
+  hpt2 neg 0 V closepath stroke} def
+/TriUE {stroke [] 0 setdash vpt 1.12 mul add M
+  hpt neg vpt -1.62 mul V
+  hpt 2 mul 0 V
+  hpt neg vpt 1.62 mul V closepath stroke} def
+/TriDE {stroke [] 0 setdash vpt 1.12 mul sub M
+  hpt neg vpt 1.62 mul V
+  hpt 2 mul 0 V
+  hpt neg vpt -1.62 mul V closepath stroke} def
+/PentE {stroke [] 0 setdash gsave
+  translate 0 hpt M 4 {72 rotate 0 hpt L} repeat
+  closepath stroke grestore} def
+/CircE {stroke [] 0 setdash 
+  hpt 0 360 arc stroke} def
+/Opaque {gsave closepath 1 setgray fill grestore 0 setgray closepath} def
+/DiaW {stroke [] 0 setdash vpt add M
+  hpt neg vpt neg V hpt vpt neg V
+  hpt vpt V hpt neg vpt V Opaque stroke} def
+/BoxW {stroke [] 0 setdash exch hpt sub exch vpt add M
+  0 vpt2 neg V hpt2 0 V 0 vpt2 V
+  hpt2 neg 0 V Opaque stroke} def
+/TriUW {stroke [] 0 setdash vpt 1.12 mul add M
+  hpt neg vpt -1.62 mul V
+  hpt 2 mul 0 V
+  hpt neg vpt 1.62 mul V Opaque stroke} def
+/TriDW {stroke [] 0 setdash vpt 1.12 mul sub M
+  hpt neg vpt 1.62 mul V
+  hpt 2 mul 0 V
+  hpt neg vpt -1.62 mul V Opaque stroke} def
+/PentW {stroke [] 0 setdash gsave
+  translate 0 hpt M 4 {72 rotate 0 hpt L} repeat
+  Opaque stroke grestore} def
+/CircW {stroke [] 0 setdash 
+  hpt 0 360 arc Opaque stroke} def
+/BoxFill {gsave Rec 1 setgray fill grestore} def
+/Density {
+  /Fillden exch def
+  currentrgbcolor
+  /ColB exch def /ColG exch def /ColR exch def
+  /ColR ColR Fillden mul Fillden sub 1 add def
+  /ColG ColG Fillden mul Fillden sub 1 add def
+  /ColB ColB Fillden mul Fillden sub 1 add def
+  ColR ColG ColB setrgbcolor} def
+/BoxColFill {gsave Rec PolyFill} def
+/PolyFill {gsave Density fill grestore grestore} def
+/h {rlineto rlineto rlineto gsave closepath fill grestore} bind def
+%
+% PostScript Level 1 Pattern Fill routine for rectangles
+% Usage: x y w h s a XX PatternFill
+%	x,y = lower left corner of box to be filled
+%	w,h = width and height of box
+%	  a = angle in degrees between lines and x-axis
+%	 XX = 0/1 for no/yes cross-hatch
+%
+/PatternFill {gsave /PFa [ 9 2 roll ] def
+  PFa 0 get PFa 2 get 2 div add PFa 1 get PFa 3 get 2 div add translate
+  PFa 2 get -2 div PFa 3 get -2 div PFa 2 get PFa 3 get Rec
+  TransparentPatterns {} {gsave 1 setgray fill grestore} ifelse
+  clip
+  currentlinewidth 0.5 mul setlinewidth
+  /PFs PFa 2 get dup mul PFa 3 get dup mul add sqrt def
+  0 0 M PFa 5 get rotate PFs -2 div dup translate
+  0 1 PFs PFa 4 get div 1 add floor cvi
+	{PFa 4 get mul 0 M 0 PFs V} for
+  0 PFa 6 get ne {
+	0 1 PFs PFa 4 get div 1 add floor cvi
+	{PFa 4 get mul 0 2 1 roll M PFs 0 V} for
+ } if
+  stroke grestore} def
+%
+/languagelevel where
+ {pop languagelevel} {1} ifelse
+dup 2 lt
+	{/InterpretLevel1 true def
+	 /InterpretLevel3 false def}
+	{/InterpretLevel1 Level1 def
+	 2 gt
+	    {/InterpretLevel3 Level3 def}
+	    {/InterpretLevel3 false def}
+	 ifelse }
+ ifelse
+%
+% PostScript level 2 pattern fill definitions
+%
+/Level2PatternFill {
+/Tile8x8 {/PaintType 2 /PatternType 1 /TilingType 1 /BBox [0 0 8 8] /XStep 8 /YStep 8}
+	bind def
+/KeepColor {currentrgbcolor [/Pattern /DeviceRGB] setcolorspace} bind def
+<< Tile8x8
+ /PaintProc {0.5 setlinewidth pop 0 0 M 8 8 L 0 8 M 8 0 L stroke} 
+>> matrix makepattern
+/Pat1 exch def
+<< Tile8x8
+ /PaintProc {0.5 setlinewidth pop 0 0 M 8 8 L 0 8 M 8 0 L stroke
+	0 4 M 4 8 L 8 4 L 4 0 L 0 4 L stroke}
+>> matrix makepattern
+/Pat2 exch def
+<< Tile8x8
+ /PaintProc {0.5 setlinewidth pop 0 0 M 0 8 L
+	8 8 L 8 0 L 0 0 L fill}
+>> matrix makepattern
+/Pat3 exch def
+<< Tile8x8
+ /PaintProc {0.5 setlinewidth pop -4 8 M 8 -4 L
+	0 12 M 12 0 L stroke}
+>> matrix makepattern
+/Pat4 exch def
+<< Tile8x8
+ /PaintProc {0.5 setlinewidth pop -4 0 M 8 12 L
+	0 -4 M 12 8 L stroke}
+>> matrix makepattern
+/Pat5 exch def
+<< Tile8x8
+ /PaintProc {0.5 setlinewidth pop -2 8 M 4 -4 L
+	0 12 M 8 -4 L 4 12 M 10 0 L stroke}
+>> matrix makepattern
+/Pat6 exch def
+<< Tile8x8
+ /PaintProc {0.5 setlinewidth pop -2 0 M 4 12 L
+	0 -4 M 8 12 L 4 -4 M 10 8 L stroke}
+>> matrix makepattern
+/Pat7 exch def
+<< Tile8x8
+ /PaintProc {0.5 setlinewidth pop 8 -2 M -4 4 L
+	12 0 M -4 8 L 12 4 M 0 10 L stroke}
+>> matrix makepattern
+/Pat8 exch def
+<< Tile8x8
+ /PaintProc {0.5 setlinewidth pop 0 -2 M 12 4 L
+	-4 0 M 12 8 L -4 4 M 8 10 L stroke}
+>> matrix makepattern
+/Pat9 exch def
+/Pattern1 {PatternBgnd KeepColor Pat1 setpattern} bind def
+/Pattern2 {PatternBgnd KeepColor Pat2 setpattern} bind def
+/Pattern3 {PatternBgnd KeepColor Pat3 setpattern} bind def
+/Pattern4 {PatternBgnd KeepColor Landscape {Pat5} {Pat4} ifelse setpattern} bind def
+/Pattern5 {PatternBgnd KeepColor Landscape {Pat4} {Pat5} ifelse setpattern} bind def
+/Pattern6 {PatternBgnd KeepColor Landscape {Pat9} {Pat6} ifelse setpattern} bind def
+/Pattern7 {PatternBgnd KeepColor Landscape {Pat8} {Pat7} ifelse setpattern} bind def
+} def
+%
+%
+%End of PostScript Level 2 code
+%
+/PatternBgnd {
+  TransparentPatterns {} {gsave 1 setgray fill grestore} ifelse
+} def
+%
+% Substitute for Level 2 pattern fill codes with
+% grayscale if Level 2 support is not selected.
+%
+/Level1PatternFill {
+/Pattern1 {0.250 Density} bind def
+/Pattern2 {0.500 Density} bind def
+/Pattern3 {0.750 Density} bind def
+/Pattern4 {0.125 Density} bind def
+/Pattern5 {0.375 Density} bind def
+/Pattern6 {0.625 Density} bind def
+/Pattern7 {0.875 Density} bind def
+} def
+%
+% Now test for support of Level 2 code
+%
+Level1 {Level1PatternFill} {Level2PatternFill} ifelse
+%
+/Symbol-Oblique /Symbol findfont [1 0 .167 1 0 0] makefont
+dup length dict begin {1 index /FID eq {pop pop} {def} ifelse} forall
+currentdict end definefont pop
+%
+%
+% Encoding for ISO-8859-1 (also called Latin1)
+%
+/reencodeISO {
+dup dup findfont dup length dict begin
+{ 1 index /FID ne { def }{ pop pop } ifelse } forall
+currentdict /CharStrings known {
+	CharStrings /Idieresis known {
+		/Encoding ISOLatin1Encoding def } if
+} if
+currentdict end definefont
+} def
+/ISOLatin1Encoding [
+/.notdef/.notdef/.notdef/.notdef/.notdef/.notdef/.notdef/.notdef
+/.notdef/.notdef/.notdef/.notdef/.notdef/.notdef/.notdef/.notdef
+/.notdef/.notdef/.notdef/.notdef/.notdef/.notdef/.notdef/.notdef
+/.notdef/.notdef/.notdef/.notdef/.notdef/.notdef/.notdef/.notdef
+/space/exclam/quotedbl/numbersign/dollar/percent/ampersand/quoteright
+/parenleft/parenright/asterisk/plus/comma/minus/period/slash
+/zero/one/two/three/four/five/six/seven/eight/nine/colon/semicolon
+/less/equal/greater/question/at/A/B/C/D/E/F/G/H/I/J/K/L/M/N
+/O/P/Q/R/S/T/U/V/W/X/Y/Z/bracketleft/backslash/bracketright
+/asciicircum/underscore/quoteleft/a/b/c/d/e/f/g/h/i/j/k/l/m
+/n/o/p/q/r/s/t/u/v/w/x/y/z/braceleft/bar/braceright/asciitilde
+/.notdef/.notdef/.notdef/.notdef/.notdef/.notdef/.notdef/.notdef
+/.notdef/.notdef/.notdef/.notdef/.notdef/.notdef/.notdef/.notdef
+/.notdef/dotlessi/grave/acute/circumflex/tilde/macron/breve
+/dotaccent/dieresis/.notdef/ring/cedilla/.notdef/hungarumlaut
+/ogonek/caron/space/exclamdown/cent/sterling/currency/yen/brokenbar
+/section/dieresis/copyright/ordfeminine/guillemotleft/logicalnot
+/hyphen/registered/macron/degree/plusminus/twosuperior/threesuperior
+/acute/mu/paragraph/periodcentered/cedilla/onesuperior/ordmasculine
+/guillemotright/onequarter/onehalf/threequarters/questiondown
+/Agrave/Aacute/Acircumflex/Atilde/Adieresis/Aring/AE/Ccedilla
+/Egrave/Eacute/Ecircumflex/Edieresis/Igrave/Iacute/Icircumflex
+/Idieresis/Eth/Ntilde/Ograve/Oacute/Ocircumflex/Otilde/Odieresis
+/multiply/Oslash/Ugrave/Uacute/Ucircumflex/Udieresis/Yacute
+/Thorn/germandbls/agrave/aacute/acircumflex/atilde/adieresis
+/aring/ae/ccedilla/egrave/eacute/ecircumflex/edieresis/igrave
+/iacute/icircumflex/idieresis/eth/ntilde/ograve/oacute/ocircumflex
+/otilde/odieresis/divide/oslash/ugrave/uacute/ucircumflex/udieresis
+/yacute/thorn/ydieresis
+] def
+/Metrics {ExtendTextBox Gswidth} def
+/Lwidth {currentpoint stroke M 0 vshift R Metrics} def
+/Rwidth {currentpoint stroke M dup stringwidth pop neg vshift R Metrics} def
+/Cwidth {currentpoint stroke M dup stringwidth pop -2 div vshift R Metrics} def
+/GLwidth {currentpoint stroke M 0 vshift R {ExtendTextBox} forall} def
+/GRwidth {currentpoint stroke M dup Gwidth vshift R {ExtendTextBox} forall} def
+/GCwidth {currentpoint stroke M dup Gwidth 2 div vshift R {ExtendTextBox} forall} def
+/GLwidth2 {0 Gwidth AddGlyphWidth} def
+/GRwidth2 {Gwidth -1 mul 0 AddGlyphWidth} def
+/GCwidth2 {Gwidth 2 div dup -1 mul AddGlyphWidth} def
+/AddGlyphWidth { dup TBx2 gt {userdict /TBx2 3 -1 roll put} {pop} ifelse
+                 dup TBx1 lt {userdict /TBx1 3 -1 roll put} {pop} ifelse } def
+/MFshow {
+   { dup 5 get 3 ge
+     { 5 get 3 eq {gsave} {grestore} ifelse }
+     {dup dup 0 get findfont exch 1 get scalefont setfont
+     [ currentpoint ] exch dup 2 get 0 exch R dup 5 get 2 ne {dup dup 6
+     get exch 4 get {textshow} {Metrics pop 0 R} ifelse }if dup 5 get 0 eq
+     {dup 3 get {2 get neg 0 exch R pop} {pop aload pop M} ifelse} {dup 5
+     get 1 eq {dup 2 get exch dup 3 get exch 6 get Gswidth pop -2 div
+     dup 0 R} {dup 6 get Gswidth pop -2 div 0 R 6 get
+     textshow 2 index {aload pop M neg 3 -1 roll neg R pop pop} {pop pop pop
+     pop aload pop M} ifelse }ifelse }ifelse }
+     ifelse }
+   forall} def
+/Gswidth {dup type /stringtype eq {stringwidth} {pop (n) stringwidth} ifelse} def
+/MFwidth {0 exch { dup 5 get 3 ge { 5 get 3 eq { 0 } { pop } ifelse }
+ {dup 3 get{dup dup 0 get findfont exch 1 get scalefont setfont
+     6 get Gswidth pop add} {pop} ifelse} ifelse} forall} def
+/MLshow { currentpoint stroke M
+  0 exch R
+  Blacktext {gsave 0 setgray MFshow grestore} {MFshow} ifelse } bind def
+/MRshow { currentpoint stroke M
+  exch dup MFwidth neg 3 -1 roll R
+  Blacktext {gsave 0 setgray MFshow grestore} {MFshow} ifelse } bind def
+/MCshow { currentpoint stroke M
+  exch dup MFwidth -2 div 3 -1 roll R
+  Blacktext {gsave 0 setgray MFshow grestore} {MFshow} ifelse } bind def
+/XYsave    { [( ) 1 2 true false 3 ()] } bind def
+/XYrestore { [( ) 1 2 true false 4 ()] } bind def
+/Helvetica reencodeISO def
+Level1 SuppressPDFMark or 
+{} {
+/SDict 10 dict def
+systemdict /pdfmark known not {
+  userdict /pdfmark systemdict /cleartomark get put
+} if
+SDict begin [
+  /Title (e2f-train.eps)
+  /Subject (gnuplot plot)
+  /Creator (gnuplot 5.2 patchlevel 2)
+%  /Producer (gnuplot)
+%  /Keywords ()
+  /CreationDate (Tue Nov 24 01:06:25 2020)
+  /DOCINFO pdfmark
+end
+} ifelse
+%
+% Support for boxed text - Ethan A Merritt Sep 2016
+%
+/InitTextBox { userdict /TBy2 3 -1 roll put userdict /TBx2 3 -1 roll put
+           userdict /TBy1 3 -1 roll put userdict /TBx1 3 -1 roll put
+	   /Boxing true def } def
+/ExtendTextBox { dup type /stringtype eq
+    { Boxing { gsave dup false charpath pathbbox
+      dup TBy2 gt {userdict /TBy2 3 -1 roll put} {pop} ifelse
+      dup TBx2 gt {userdict /TBx2 3 -1 roll put} {pop} ifelse
+      dup TBy1 lt {userdict /TBy1 3 -1 roll put} {pop} ifelse
+      dup TBx1 lt {userdict /TBx1 3 -1 roll put} {pop} ifelse
+      grestore } if }
+    {} ifelse} def
+/PopTextBox { newpath TBx1 TBxmargin sub TBy1 TBymargin sub M
+               TBx1 TBxmargin sub TBy2 TBymargin add L
+	       TBx2 TBxmargin add TBy2 TBymargin add L
+	       TBx2 TBxmargin add TBy1 TBymargin sub L closepath } def
+/DrawTextBox { PopTextBox stroke /Boxing false def} def
+/FillTextBox { gsave PopTextBox fill grestore /Boxing false def} def
+0 0 0 0 InitTextBox
+/TBxmargin 20 def
+/TBymargin 20 def
+/Boxing false def
+/textshow { ExtendTextBox Gshow } def
+%
+end
+%%EndProlog
+%%Page: 1 1
+gnudict begin
+gsave
+doclip
+50 50 translate
+0.050 0.050 scale
+0 setgray
+newpath
+(Helvetica) findfont 280 scalefont setfont
+BackgroundColor 0 lt 3 1 roll 0 lt exch 0 lt or or not {BackgroundColor C 1.000 0 0 7200.00 5040.00 BoxColFill} if
+1.000 UL
+LTb
+LCb setrgbcolor
+1036 1457 M
+126 0 V
+5533 0 R
+-126 0 V
+stroke
+868 1457 M
+[ [(Helvetica) 280.0 0.0 true true 0 (-8)]
+] -93.3 MRshow
+1.000 UL
+LTb
+LCb setrgbcolor
+1036 2118 M
+126 0 V
+5533 0 R
+-126 0 V
+stroke
+868 2118 M
+[ [(Helvetica) 280.0 0.0 true true 0 (-6)]
+] -93.3 MRshow
+1.000 UL
+LTb
+LCb setrgbcolor
+1036 2778 M
+126 0 V
+5533 0 R
+-126 0 V
+stroke
+868 2778 M
+[ [(Helvetica) 280.0 0.0 true true 0 (-4)]
+] -93.3 MRshow
+1.000 UL
+LTb
+LCb setrgbcolor
+1036 3438 M
+126 0 V
+5533 0 R
+-126 0 V
+stroke
+868 3438 M
+[ [(Helvetica) 280.0 0.0 true true 0 (-2)]
+] -93.3 MRshow
+1.000 UL
+LTb
+LCb setrgbcolor
+1036 4099 M
+126 0 V
+5533 0 R
+-126 0 V
+stroke
+868 4099 M
+[ [(Helvetica) 280.0 0.0 true true 0 ( 0)]
+] -93.3 MRshow
+1.000 UL
+LTb
+LCb setrgbcolor
+1036 4759 M
+126 0 V
+5533 0 R
+-126 0 V
+stroke
+868 4759 M
+[ [(Helvetica) 280.0 0.0 true true 0 ( 2)]
+] -93.3 MRshow
+1.000 UL
+LTb
+LCb setrgbcolor
+1858 896 M
+0 126 V
+0 3737 R
+0 -126 V
+stroke
+1858 616 M
+[ [(Helvetica) 280.0 0.0 true true 0 (-8)]
+] -93.3 MCshow
+1.000 UL
+LTb
+LCb setrgbcolor
+2826 896 M
+0 126 V
+0 3737 R
+0 -126 V
+stroke
+2826 616 M
+[ [(Helvetica) 280.0 0.0 true true 0 (-6)]
+] -93.3 MCshow
+1.000 UL
+LTb
+LCb setrgbcolor
+3793 896 M
+0 126 V
+0 3737 R
+0 -126 V
+stroke
+3793 616 M
+[ [(Helvetica) 280.0 0.0 true true 0 (-4)]
+] -93.3 MCshow
+1.000 UL
+LTb
+LCb setrgbcolor
+4760 896 M
+0 126 V
+0 3737 R
+0 -126 V
+stroke
+4760 616 M
+[ [(Helvetica) 280.0 0.0 true true 0 (-2)]
+] -93.3 MCshow
+1.000 UL
+LTb
+LCb setrgbcolor
+5728 896 M
+0 126 V
+0 3737 R
+0 -126 V
+stroke
+5728 616 M
+[ [(Helvetica) 280.0 0.0 true true 0 ( 0)]
+] -93.3 MCshow
+1.000 UL
+LTb
+LCb setrgbcolor
+6695 896 M
+0 126 V
+0 3737 R
+0 -126 V
+stroke
+6695 616 M
+[ [(Helvetica) 280.0 0.0 true true 0 ( 2)]
+] -93.3 MCshow
+1.000 UL
+LTb
+LCb setrgbcolor
+1.000 UL
+LTB
+LCb setrgbcolor
+1036 4759 N
+0 -3863 V
+5659 0 V
+0 3863 V
+-5659 0 V
+Z stroke
+1.000 UP
+1.000 UL
+LTb
+LCb setrgbcolor
+LCb setrgbcolor
+252 2827 M
+currentpoint gsave translate -270 rotate 0 0 moveto
+[ [(Helvetica) 280.0 0.0 true true 0 (logS predicted)]
+] -93.3 MCshow
+grestore
+LTb
+LCb setrgbcolor
+3865 196 M
+[ [(Helvetica) 280.0 0.0 true true 0 (logS experimental)]
+] -93.3 MCshow
+LTb
+% Begin plot #1
+1.000 UL
+LTb
+1.00 0.00 0.00 C 1036 896 M
+57 39 V
+57 39 V
+57 39 V
+58 39 V
+57 39 V
+57 39 V
+57 39 V
+57 39 V
+57 39 V
+58 39 V
+57 39 V
+57 39 V
+57 39 V
+57 39 V
+57 39 V
+58 39 V
+57 39 V
+57 39 V
+57 39 V
+57 39 V
+57 39 V
+58 39 V
+57 39 V
+57 39 V
+57 40 V
+57 39 V
+57 39 V
+58 39 V
+57 39 V
+57 39 V
+57 39 V
+57 39 V
+57 39 V
+57 39 V
+58 39 V
+57 39 V
+57 39 V
+57 39 V
+57 39 V
+57 39 V
+58 39 V
+57 39 V
+57 39 V
+57 39 V
+57 39 V
+57 39 V
+58 39 V
+57 39 V
+57 39 V
+57 39 V
+57 39 V
+57 39 V
+58 39 V
+57 39 V
+57 39 V
+57 39 V
+57 39 V
+57 39 V
+58 39 V
+57 39 V
+57 39 V
+57 39 V
+57 39 V
+57 39 V
+58 39 V
+57 39 V
+57 39 V
+57 39 V
+57 39 V
+57 39 V
+57 39 V
+58 39 V
+57 39 V
+57 39 V
+57 40 V
+57 39 V
+57 39 V
+58 39 V
+57 39 V
+57 39 V
+57 39 V
+57 39 V
+57 39 V
+58 39 V
+57 39 V
+57 39 V
+57 39 V
+57 39 V
+57 39 V
+58 39 V
+57 39 V
+57 39 V
+57 39 V
+57 39 V
+57 39 V
+58 39 V
+57 39 V
+57 39 V
+57 39 V
+% End plot #1
+% Begin plot #2
+1.000 UP
+stroke
+LTb
+0.00 0.00 1.00 C 2342 1817 Crs
+4586 3111 Crs
+6003 4186 Crs
+2342 1947 Crs
+4572 3267 Crs
+4354 3119 Crs
+2680 2108 Crs
+3232 2706 Crs
+4088 3057 Crs
+3890 2768 Crs
+4799 3439 Crs
+4572 3270 Crs
+3798 2893 Crs
+5244 3820 Crs
+4769 3471 Crs
+3653 2681 Crs
+5051 3530 Crs
+4577 3267 Crs
+4983 3635 Crs
+3895 2879 Crs
+4814 3539 Crs
+2573 2010 Crs
+4364 3117 Crs
+3982 2964 Crs
+2724 2156 Crs
+3716 2797 Crs
+4407 3278 Crs
+4562 3348 Crs
+4485 3290 Crs
+3082 2322 Crs
+4529 3126 Crs
+3924 2936 Crs
+4088 2980 Crs
+5017 3656 Crs
+5684 4024 Crs
+6119 4165 Crs
+5142 3797 Crs
+4780 3418 Crs
+4030 2856 Crs
+4992 3547 Crs
+4902 3641 Crs
+4257 3105 Crs
+4731 3334 Crs
+6177 4271 Crs
+3348 2500 Crs
+3227 2495 Crs
+6037 4290 Crs
+5718 4136 Crs
+4717 3407 Crs
+5036 3603 Crs
+5636 3929 Crs
+5384 3923 Crs
+5041 3636 Crs
+3909 2918 Crs
+4175 3021 Crs
+4765 3409 Crs
+4215 3097 Crs
+4833 3479 Crs
+5631 3932 Crs
+4591 3385 Crs
+5152 3741 Crs
+2758 2156 Crs
+3401 2700 Crs
+5152 3777 Crs
+3184 2394 Crs
+4098 3236 Crs
+5389 3850 Crs
+3454 2579 Crs
+4794 3483 Crs
+4296 3170 Crs
+2390 1946 Crs
+5099 3644 Crs
+4364 3190 Crs
+4881 3449 Crs
+4959 3530 Crs
+3677 2885 Crs
+4954 3579 Crs
+1664 1327 Crs
+4470 3453 Crs
+4349 3149 Crs
+2671 2245 Crs
+4354 3163 Crs
+5225 3622 Crs
+4286 3043 Crs
+5147 3641 Crs
+3483 2666 Crs
+4194 3236 Crs
+6024 4143 Crs
+4780 3534 Crs
+5191 3582 Crs
+1897 1636 Crs
+4543 3375 Crs
+4857 3460 Crs
+3943 2884 Crs
+4158 2975 Crs
+3217 2345 Crs
+2685 2121 Crs
+4257 3169 Crs
+2497 1998 Crs
+4446 3230 Crs
+4489 3275 Crs
+4565 3273 Crs
+5147 3704 Crs
+4939 3611 Crs
+1853 1552 Crs
+3993 2880 Crs
+3667 2638 Crs
+5113 3722 Crs
+4891 3548 Crs
+4910 3467 Crs
+6245 4343 Crs
+4586 3326 Crs
+3892 2895 Crs
+2402 1904 Crs
+4499 3335 Crs
+4654 3372 Crs
+5099 3552 Crs
+4257 3176 Crs
+3445 2649 Crs
+4373 3206 Crs
+6492 4398 Crs
+4020 2984 Crs
+5534 3881 Crs
+5631 4016 Crs
+4252 3150 Crs
+5370 3809 Crs
+4673 3380 Crs
+5326 3776 Crs
+5186 3820 Crs
+4804 3520 Crs
+4465 3315 Crs
+3716 2818 Crs
+2550 2007 Crs
+3841 2824 Crs
+3914 2939 Crs
+6197 4331 Crs
+4417 3276 Crs
+6013 4155 Crs
+4925 3497 Crs
+5099 3542 Crs
+4190 3248 Crs
+3995 2933 Crs
+4422 3214 Crs
+5317 3730 Crs
+4722 3523 Crs
+1839 1636 Crs
+4581 3332 Crs
+2685 2209 Crs
+4823 3383 Crs
+4632 3353 Crs
+4823 3518 Crs
+4968 3453 Crs
+4886 3375 Crs
+4760 3745 Crs
+5389 3836 Crs
+4872 3560 Crs
+2361 1914 Crs
+4494 3287 Crs
+4736 3315 Crs
+4204 3178 Crs
+3125 2355 Crs
+5379 3783 Crs
+1665 1269 Crs
+2337 1854 Crs
+4262 3087 Crs
+3754 2884 Crs
+4973 3527 Crs
+5200 3666 Crs
+4470 3197 Crs
+5133 3664 Crs
+4523 3318 Crs
+4679 3508 Crs
+4867 3490 Crs
+4190 3047 Crs
+4644 3390 Crs
+4296 3150 Crs
+2898 2145 Crs
+4195 3031 Crs
+6245 4294 Crs
+3208 2385 Crs
+4596 3340 Crs
+5263 3665 Crs
+2540 1938 Crs
+3609 2776 Crs
+3404 2428 Crs
+3232 2550 Crs
+5177 3726 Crs
+3541 2553 Crs
+4644 3354 Crs
+4456 3304 Crs
+3454 2606 Crs
+4780 3482 Crs
+5317 3785 Crs
+3179 2473 Crs
+3561 2795 Crs
+3450 2695 Crs
+3754 2773 Crs
+3396 2561 Crs
+4151 2980 Crs
+5534 3800 Crs
+4601 3263 Crs
+5051 3652 Crs
+5495 3883 Crs
+4780 3482 Crs
+3735 2754 Crs
+3938 2790 Crs
+4615 3281 Crs
+3895 2797 Crs
+3885 3017 Crs
+3897 2927 Crs
+4209 3069 Crs
+4093 2996 Crs
+3716 2889 Crs
+5317 3835 Crs
+3387 2530 Crs
+3585 2734 Crs
+4765 3529 Crs
+5302 3852 Crs
+5017 3648 Crs
+3725 2869 Crs
+5017 3552 Crs
+4499 3312 Crs
+4407 3252 Crs
+5495 3802 Crs
+5138 3675 Crs
+5471 3935 Crs
+3701 2648 Crs
+5457 3897 Crs
+4683 3410 Crs
+5525 3873 Crs
+4794 3498 Crs
+4789 3544 Crs
+4854 3629 Crs
+3682 2942 Crs
+3590 2675 Crs
+5404 3813 Crs
+4277 3080 Crs
+2990 2274 Crs
+4277 2998 Crs
+4499 3291 Crs
+3899 2922 Crs
+5307 3824 Crs
+4881 3500 Crs
+5529 3986 Crs
+3208 2499 Crs
+3759 2828 Crs
+4315 3126 Crs
+4983 3691 Crs
+4214 3122 Crs
+4649 3321 Crs
+3783 2704 Crs
+4132 3178 Crs
+3135 2517 Crs
+3566 2899 Crs
+4997 3566 Crs
+4934 3464 Crs
+4649 3405 Crs
+2758 2154 Crs
+4025 2958 Crs
+3493 2475 Crs
+3933 2887 Crs
+3880 2925 Crs
+2821 2131 Crs
+4146 3027 Crs
+4069 3000 Crs
+5244 3670 Crs
+4257 3190 Crs
+5317 3834 Crs
+4572 3350 Crs
+6245 4278 Crs
+3486 2810 Crs
+3609 2693 Crs
+5046 3650 Crs
+2265 1889 Crs
+5147 3590 Crs
+3064 2267 Crs
+4596 3357 Crs
+3488 2668 Crs
+3904 2961 Crs
+4238 3123 Crs
+5167 3730 Crs
+5288 3826 Crs
+4479 3281 Crs
+5070 3689 Crs
+3677 2736 Crs
+3793 2763 Crs
+5317 3708 Crs
+4799 3425 Crs
+4547 3226 Crs
+3774 2829 Crs
+3682 2721 Crs
+4978 3532 Crs
+5297 3803 Crs
+5026 3657 Crs
+4789 3441 Crs
+3537 2624 Crs
+2023 1643 Crs
+4954 3531 Crs
+5766 4007 Crs
+5142 3645 Crs
+6037 4338 Crs
+5999 4102 Crs
+3725 2692 Crs
+3948 2749 Crs
+4760 3471 Crs
+4707 3429 Crs
+3972 3074 Crs
+5099 3692 Crs
+4591 3307 Crs
+4460 3250 Crs
+3203 2452 Crs
+5641 3979 Crs
+4789 3547 Crs
+4581 3292 Crs
+2550 1895 Crs
+3280 2560 Crs
+5863 4059 Crs
+3064 2314 Crs
+3667 2756 Crs
+4876 3477 Crs
+5873 4126 Crs
+5911 4120 Crs
+3720 2805 Crs
+1955 1623 Crs
+3995 2995 Crs
+4823 3578 Crs
+3454 2653 Crs
+3459 2490 Crs
+3164 2310 Crs
+3440 2671 Crs
+2555 2085 Crs
+5370 3667 Crs
+6221 4325 Crs
+2685 2072 Crs
+3899 2883 Crs
+6028 4135 Crs
+5379 3883 Crs
+5544 3940 Crs
+4433 3234 Crs
+4364 3230 Crs
+4649 3146 Crs
+4369 3104 Crs
+4499 3354 Crs
+4431 3228 Crs
+4605 3397 Crs
+5539 3820 Crs
+4804 3472 Crs
+3585 2647 Crs
+5171 3745 Crs
+3493 2653 Crs
+1703 1511 Crs
+4286 3121 Crs
+4720 3503 Crs
+5176 3723 Crs
+5263 3736 Crs
+3362 2585 Crs
+2579 2145 Crs
+3242 2345 Crs
+5732 4063 Crs
+3711 2732 Crs
+4475 3226 Crs
+5882 4089 Crs
+6260 4451 Crs
+3130 2388 Crs
+5331 3776 Crs
+2240 1743 Crs
+3362 2581 Crs
+5123 3665 Crs
+5631 4072 Crs
+5070 3565 Crs
+2700 2156 Crs
+4499 3306 Crs
+4988 3519 Crs
+5524 3873 Crs
+2801 2227 Crs
+4044 3174 Crs
+4712 3603 Crs
+3087 2391 Crs
+2961 2186 Crs
+2656 2090 Crs
+5046 3534 Crs
+4765 3249 Crs
+4552 3255 Crs
+5612 3984 Crs
+4069 2975 Crs
+2637 2159 Crs
+4799 3703 Crs
+4572 3450 Crs
+4577 3297 Crs
+4905 3329 Crs
+5128 3501 Crs
+1897 1744 Crs
+4644 3328 Crs
+4683 3363 Crs
+4954 3577 Crs
+4277 3145 Crs
+5554 3956 Crs
+4214 3054 Crs
+4127 3012 Crs
+5200 3686 Crs
+4620 3298 Crs
+4407 3273 Crs
+5292 3743 Crs
+4659 3538 Crs
+4770 3387 Crs
+2526 2028 Crs
+5089 3429 Crs
+6265 4389 Crs
+5437 3872 Crs
+3904 2880 Crs
+5728 4035 Crs
+3938 2829 Crs
+5384 3882 Crs
+4833 3518 Crs
+4499 3259 Crs
+3957 2922 Crs
+5426 3877 Crs
+6269 4386 Crs
+4717 3357 Crs
+4659 3289 Crs
+5288 3725 Crs
+5544 3898 Crs
+5370 3818 Crs
+5041 3476 Crs
+3919 3032 Crs
+4285 3075 Crs
+3324 2505 Crs
+1621 1409 Crs
+4901 3673 Crs
+5515 3823 Crs
+4433 3292 Crs
+3948 2968 Crs
+3982 2965 Crs
+5249 3834 Crs
+4780 3357 Crs
+4605 3297 Crs
+5683 4048 Crs
+5046 3729 Crs
+5326 3689 Crs
+3943 2877 Crs
+3454 2701 Crs
+4480 3193 Crs
+2550 2017 Crs
+3304 2521 Crs
+4557 3378 Crs
+5534 3893 Crs
+4765 3512 Crs
+2187 1943 Crs
+3614 2695 Crs
+4252 3080 Crs
+4480 3267 Crs
+5534 3975 Crs
+5520 3994 Crs
+3909 2912 Crs
+4456 3147 Crs
+5109 3756 Crs
+5109 3628 Crs
+4098 2921 Crs
+3566 2590 Crs
+4011 2929 Crs
+4079 2876 Crs
+3953 2925 Crs
+4353 3366 Crs
+1404 1225 Crs
+3188 2363 Crs
+4577 3219 Crs
+4586 3458 Crs
+4475 3365 Crs
+5317 3816 Crs
+4175 3051 Crs
+4775 3354 Crs
+5370 3800 Crs
+2395 1827 Crs
+1945 1741 Crs
+3861 2854 Crs
+3488 2480 Crs
+4746 3416 Crs
+4688 3404 Crs
+4712 3325 Crs
+4702 3377 Crs
+3488 2538 Crs
+5263 3826 Crs
+4214 3121 Crs
+5370 3815 Crs
+4949 3533 Crs
+3353 2410 Crs
+2879 2279 Crs
+6037 4343 Crs
+4804 3392 Crs
+4431 3188 Crs
+5288 3836 Crs
+4427 3257 Crs
+5718 4140 Crs
+4784 3431 Crs
+2361 1958 Crs
+4161 3045 Crs
+3682 2972 Crs
+3677 2855 Crs
+3474 2584 Crs
+3614 2815 Crs
+3570 2708 Crs
+3213 2630 Crs
+5529 4022 Crs
+4398 3320 Crs
+4944 3520 Crs
+5268 3701 Crs
+4886 3445 Crs
+4383 3183 Crs
+1831 1489 Crs
+3193 2378 Crs
+3812 2699 Crs
+4044 2940 Crs
+4765 3381 Crs
+5558 3960 Crs
+5955 4047 Crs
+5133 3616 Crs
+6245 4294 Crs
+5779 4115 Crs
+4291 3094 Crs
+4712 3386 Crs
+4586 3408 Crs
+3740 2746 Crs
+4649 3389 Crs
+4856 3441 Crs
+2845 2156 Crs
+4344 3186 Crs
+4954 3483 Crs
+1931 1614 Crs
+5002 3542 Crs
+4606 3396 Crs
+3503 2588 Crs
+5041 3599 Crs
+4625 3399 Crs
+4161 2910 Crs
+5882 4105 Crs
+5882 4316 Crs
+2961 2211 Crs
+4572 3385 Crs
+2859 2260 Crs
+2550 2010 Crs
+4644 3317 Crs
+5718 4112 Crs
+4901 3768 Crs
+4702 3441 Crs
+4033 2832 Crs
+5104 3727 Crs
+4577 3335 Crs
+5462 3846 Crs
+3437 2589 Crs
+4702 3373 Crs
+4572 3307 Crs
+3483 2665 Crs
+5046 3607 Crs
+3699 2866 Crs
+5505 3986 Crs
+5757 4082 Crs
+5882 4151 Crs
+4272 3197 Crs
+5670 4115 Crs
+3614 2829 Crs
+3653 2822 Crs
+3517 2564 Crs
+4190 3058 Crs
+4562 3308 Crs
+5999 4330 Crs
+1955 1558 Crs
+5051 3706 Crs
+3958 2872 Crs
+4422 3128 Crs
+4881 3473 Crs
+5645 4049 Crs
+4673 3345 Crs
+4083 2982 Crs
+4538 3274 Crs
+3343 2514 Crs
+2187 1762 Crs
+4973 3545 Crs
+4373 3171 Crs
+3984 3048 Crs
+2816 2120 Crs
+3643 2749 Crs
+3217 2358 Crs
+3434 2537 Crs
+5060 3695 Crs
+4799 3439 Crs
+3716 2669 Crs
+5900 4265 Crs
+4799 3450 Crs
+2758 2348 Crs
+3991 3097 Crs
+2402 1803 Crs
+3938 2898 Crs
+3503 2627 Crs
+4949 3599 Crs
+4872 3493 Crs
+5529 3959 Crs
+4934 3555 Crs
+1897 1600 Crs
+5911 4139 Crs
+3982 2842 Crs
+5728 3857 Crs
+2987 2278 Crs
+4398 3162 Crs
+3846 2802 Crs
+2395 2070 Crs
+3000 2430 Crs
+4523 3159 Crs
+4577 3314 Crs
+5529 3789 Crs
+5317 3743 Crs
+5162 3775 Crs
+5405 3790 Crs
+5181 3683 Crs
+4015 2838 Crs
+4581 3404 Crs
+4780 3502 Crs
+4577 3323 Crs
+4925 3478 Crs
+3691 2891 Crs
+3778 2846 Crs
+5762 4009 Crs
+4770 3457 Crs
+5288 3867 Crs
+2221 1842 Crs
+6376 4330 Crs
+4673 3345 Crs
+4185 2993 Crs
+5070 3622 Crs
+3579 2674 Crs
+5036 3620 Crs
+3048 2328 Crs
+5215 3694 Crs
+4886 3503 Crs
+4915 3518 Crs
+1621 1398 Crs
+4789 3383 Crs
+4731 3279 Crs
+4736 3464 Crs
+4572 3320 Crs
+5462 3800 Crs
+5370 3776 Crs
+4784 3459 Crs
+4277 3153 Crs
+3193 2403 Crs
+4679 3472 Crs
+4015 2980 Crs
+3890 2871 Crs
+3706 2856 Crs
+3948 2853 Crs
+2206 1812 Crs
+3919 2914 Crs
+4344 3215 Crs
+5437 3933 Crs
+5379 3834 Crs
+3203 2325 Crs
+4214 3056 Crs
+3866 3089 Crs
+5041 3657 Crs
+4054 2927 Crs
+4233 3066 Crs
+3716 2757 Crs
+4717 3435 Crs
+4557 3347 Crs
+4088 2974 Crs
+5292 3744 Crs
+4470 3494 Crs
+3658 2814 Crs
+5974 4273 Crs
+4804 3231 Crs
+4843 3477 Crs
+2705 2133 Crs
+4543 3250 Crs
+4083 2895 Crs
+1829 1465 Crs
+5495 3917 Crs
+5012 3659 Crs
+4475 3309 Crs
+4591 3386 Crs
+2980 2299 Crs
+4746 3427 Crs
+6182 4350 Crs
+4286 3094 Crs
+4175 3075 Crs
+4523 3320 Crs
+3793 2947 Crs
+4325 3159 Crs
+3348 2661 Crs
+3846 2853 Crs
+4954 3544 Crs
+5723 4040 Crs
+5036 3703 Crs
+4175 3054 Crs
+2439 2009 Crs
+5026 3672 Crs
+3909 3014 Crs
+5660 3990 Crs
+5070 3747 Crs
+4707 3284 Crs
+3479 2697 Crs
+4610 3339 Crs
+5873 4212 Crs
+4107 3065 Crs
+5384 3824 Crs
+4291 3122 Crs
+3454 2519 Crs
+3816 2838 Crs
+3498 2722 Crs
+3537 2762 Crs
+4601 3345 Crs
+1902 1718 Crs
+4702 3335 Crs
+3000 2294 Crs
+4688 3418 Crs
+3082 2476 Crs
+3575 2681 Crs
+5341 3848 Crs
+3227 2182 Crs
+4219 3140 Crs
+1568 1414 Crs
+3993 3005 Crs
+3745 2807 Crs
+1955 1602 Crs
+4538 3340 Crs
+4054 2907 Crs
+5258 3728 Crs
+4364 3229 Crs
+6284 4200 Crs
+5525 3868 Crs
+6211 4247 Crs
+4456 3154 Crs
+3585 2810 Crs
+5423 3797 Crs
+4615 3149 Crs
+1515 1386 Crs
+4925 3469 Crs
+5138 3773 Crs
+4717 3487 Crs
+4489 3262 Crs
+1713 1454 Crs
+4354 3261 Crs
+5510 3841 Crs
+4814 3525 Crs
+3193 2390 Crs
+4992 3555 Crs
+5229 3659 Crs
+3843 2721 Crs
+3599 2661 Crs
+4330 3183 Crs
+5491 3825 Crs
+3749 2697 Crs
+2245 1965 Crs
+5525 3892 Crs
+6274 4351 Crs
+3295 2557 Crs
+3522 2846 Crs
+4934 3630 Crs
+4615 3271 Crs
+5075 3653 Crs
+5215 3607 Crs
+4833 3505 Crs
+5128 3650 Crs
+4751 3497 Crs
+6192 4184 Crs
+5326 3818 Crs
+3304 2485 Crs
+2579 2049 Crs
+5109 3721 Crs
+4098 3016 Crs
+3986 2959 Crs
+5645 4013 Crs
+4098 2951 Crs
+5776 4054 Crs
+5370 3590 Crs
+3324 2682 Crs
+4364 3171 Crs
+6110 4385 Crs
+3841 2944 Crs
+5128 3756 Crs
+3634 2570 Crs
+4654 3302 Crs
+3696 2663 Crs
+2540 1934 Crs
+4567 3348 Crs
+5041 3598 Crs
+1955 1719 Crs
+1539 1423 Crs
+5026 3698 Crs
+4015 2937 Crs
+4654 3330 Crs
+3943 2927 Crs
+4992 3616 Crs
+4591 3338 Crs
+2245 1730 Crs
+2913 2240 Crs
+3682 2853 Crs
+2434 1850 Crs
+4485 3344 Crs
+3822 2811 Crs
+4635 3266 Crs
+4146 2978 Crs
+5708 3921 Crs
+4638 3450 Crs
+4204 3100 Crs
+3116 2482 Crs
+4820 3446 Crs
+4044 3034 Crs
+4537 3372 Crs
+4402 3179 Crs
+2487 1876 Crs
+4407 3144 Crs
+4784 3472 Crs
+5263 3898 Crs
+3346 2517 Crs
+5728 3985 Crs
+4204 3077 Crs
+2821 2187 Crs
+3174 2503 Crs
+4054 2870 Crs
+6245 4390 Crs
+5979 4288 Crs
+5428 3863 Crs
+4364 3139 Crs
+5080 3619 Crs
+3890 2907 Crs
+4934 3558 Crs
+4547 3195 Crs
+2487 1996 Crs
+3585 2704 Crs
+5636 4021 Crs
+6284 4366 Crs
+5302 3727 Crs
+4223 3085 Crs
+3774 2756 Crs
+4949 3588 Crs
+5404 3811 Crs
+1945 1557 Crs
+4963 3574 Crs
+5370 3835 Crs
+3899 2911 Crs
+5210 3749 Crs
+1544 1485 Crs
+4431 3158 Crs
+6260 4452 Crs
+5699 3914 Crs
+3641 2550 Crs
+4736 3361 Crs
+3451 2612 Crs
+2758 2135 Crs
+1857 1551 Crs
+5070 3663 Crs
+3599 2686 Crs
+3333 2669 Crs
+5370 3746 Crs
+4272 3168 Crs
+5002 3639 Crs
+3465 2485 Crs
+3101 2318 Crs
+4480 3172 Crs
+4963 3550 Crs
+4905 3512 Crs
+2951 2217 Crs
+4504 3212 Crs
+2579 2023 Crs
+3716 2742 Crs
+4567 3425 Crs
+4233 3151 Crs
+4954 3556 Crs
+4543 3326 Crs
+4417 3286 Crs
+5147 3650 Crs
+4533 3258 Crs
+5534 3879 Crs
+4606 3347 Crs
+3890 2982 Crs
+5462 3834 Crs
+4891 3628 Crs
+2468 1964 Crs
+3948 2816 Crs
+3648 2704 Crs
+4746 3433 Crs
+3159 2409 Crs
+3295 2389 Crs
+3771 2843 Crs
+4673 3361 Crs
+3367 2588 Crs
+4717 3508 Crs
+4223 3208 Crs
+1773 1498 Crs
+4954 3525 Crs
+4591 3366 Crs
+1539 1237 Crs
+4231 3069 Crs
+4809 3511 Crs
+3764 2845 Crs
+4746 3425 Crs
+5326 3739 Crs
+5534 3895 Crs
+6192 4258 Crs
+5138 3638 Crs
+6281 4411 Crs
+2550 2276 Crs
+4581 3401 Crs
+3346 2527 Crs
+4098 3053 Crs
+3982 3074 Crs
+3575 2755 Crs
+5070 3619 Crs
+4460 3241 Crs
+2685 2305 Crs
+3159 2519 Crs
+3793 2840 Crs
+4954 3643 Crs
+5080 3305 Crs
+4697 3445 Crs
+3899 2892 Crs
+4814 3477 Crs
+3411 2610 Crs
+3116 2353 Crs
+4117 3036 Crs
+3217 2533 Crs
+2879 2177 Crs
+2468 1804 Crs
+4780 3381 Crs
+3000 2393 Crs
+4668 3419 Crs
+4939 3586 Crs
+3179 2400 Crs
+3696 2827 Crs
+3174 2323 Crs
+2801 2170 Crs
+5315 3869 Crs
+4470 3356 Crs
+4689 3329 Crs
+1945 1622 Crs
+3643 2406 Crs
+5046 3555 Crs
+4214 3103 Crs
+6073 4317 Crs
+5205 3649 Crs
+6013 4216 Crs
+3745 2784 Crs
+1515 1389 Crs
+3019 2488 Crs
+5834 4061 Crs
+3648 2640 Crs
+4488 3275 Crs
+2487 1863 Crs
+3735 2711 Crs
+6119 4252 Crs
+4233 3076 Crs
+5065 3640 Crs
+4886 3549 Crs
+5167 3714 Crs
+3972 2951 Crs
+2550 2014 Crs
+4219 2975 Crs
+4190 3123 Crs
+3566 2770 Crs
+1839 1633 Crs
+4833 3468 Crs
+4088 3077 Crs
+4852 3440 Crs
+3904 2859 Crs
+3570 2784 Crs
+3585 2677 Crs
+4789 3483 Crs
+4606 3312 Crs
+2903 2249 Crs
+2845 2193 Crs
+2782 2304 Crs
+3488 2748 Crs
+5408 3876 Crs
+3633 2877 Crs
+3222 2564 Crs
+5268 3768 Crs
+4451 3285 Crs
+3517 2537 Crs
+4219 3069 Crs
+5587 3932 Crs
+5312 3823 Crs
+3179 2441 Crs
+2651 2141 Crs
+4528 3255 Crs
+4789 3477 Crs
+3991 2988 Crs
+4809 3388 Crs
+4872 3502 Crs
+3024 2292 Crs
+1902 1429 Crs
+4209 3258 Crs
+2206 1821 Crs
+5442 3975 Crs
+3885 2844 Crs
+3197 2435 Crs
+4214 3130 Crs
+3783 2840 Crs
+4954 3399 Crs
+3754 2573 Crs
+4673 3387 Crs
+3701 2721 Crs
+1747 1503 Crs
+4383 3266 Crs
+3217 2464 Crs
+4528 3276 Crs
+3957 2857 Crs
+3720 2635 Crs
+4736 3479 Crs
+5094 3691 Crs
+4567 3312 Crs
+4195 3062 Crs
+4313 3093 Crs
+5882 3968 Crs
+4257 3213 Crs
+4447 3232 Crs
+3000 2555 Crs
+4815 3490 Crs
+1297 1169 Crs
+5505 4006 Crs
+4120 3070 Crs
+4277 3167 Crs
+4451 3258 Crs
+4151 3078 Crs
+6211 4244 Crs
+5084 3534 Crs
+4470 3189 Crs
+4601 3432 Crs
+4780 3517 Crs
+4451 3297 Crs
+3725 2769 Crs
+5428 3942 Crs
+5428 3781 Crs
+3614 2747 Crs
+4315 3156 Crs
+4707 3483 Crs
+4760 3469 Crs
+3648 2649 Crs
+4567 3414 Crs
+4083 3183 Crs
+4204 3109 Crs
+6110 4283 Crs
+4277 3078 Crs
+4185 3058 Crs
+5200 3803 Crs
+6037 4321 Crs
+3111 2343 Crs
+3188 2413 Crs
+4325 3083 Crs
+4093 2985 Crs
+5207 3727 Crs
+5070 3581 Crs
+5645 4077 Crs
+2332 1868 Crs
+3938 2897 Crs
+5002 3606 Crs
+4983 3605 Crs
+4059 3043 Crs
+4103 2970 Crs
+3599 2646 Crs
+4025 3000 Crs
+4296 3144 Crs
+5346 3679 Crs
+4949 3577 Crs
+4992 3618 Crs
+3658 2664 Crs
+4509 3309 Crs
+6211 4360 Crs
+3890 2850 Crs
+4383 3201 Crs
+5660 3915 Crs
+2395 1920 Crs
+6066 4236 Crs
+3720 2745 Crs
+1587 1555 Crs
+3159 2480 Crs
+4358 3228 Crs
+3648 2609 Crs
+4465 3243 Crs
+4954 3703 Crs
+4983 3463 Crs
+2729 2098 Crs
+4939 3567 Crs
+4978 3586 Crs
+4426 3142 Crs
+4286 3076 Crs
+3643 2738 Crs
+3759 2818 Crs
+5104 3632 Crs
+4494 3449 Crs
+4146 3070 Crs
+4625 3331 Crs
+3561 2650 Crs
+3914 2946 Crs
+3812 3005 Crs
+4731 3403 Crs
+5974 4243 Crs
+5800 4124 Crs
+3658 2795 Crs
+4330 3212 Crs
+4054 2973 Crs
+3517 2646 Crs
+5239 3759 Crs
+5012 3634 Crs
+2318 1978 Crs
+4243 3136 Crs
+4898 3508 Crs
+2179 1772 Crs
+4238 3082 Crs
+3130 2458 Crs
+4252 3126 Crs
+4480 3153 Crs
+3140 2537 Crs
+4475 3297 Crs
+4358 3223 Crs
+4615 3357 Crs
+4058 2960 Crs
+3541 2708 Crs
+4035 2990 Crs
+4765 3507 Crs
+4507 3278 Crs
+4083 2916 Crs
+4712 3372 Crs
+4436 3195 Crs
+5428 3798 Crs
+3793 2710 Crs
+5665 4073 Crs
+5225 3666 Crs
+5583 3847 Crs
+5065 3839 Crs
+3585 2655 Crs
+3527 2738 Crs
+4243 3068 Crs
+5911 4210 Crs
+4712 3484 Crs
+3895 2896 Crs
+3991 3070 Crs
+4823 3444 Crs
+4451 3265 Crs
+4586 3348 Crs
+4422 3254 Crs
+1665 1437 Crs
+5502 3955 Crs
+5254 3792 Crs
+2700 2117 Crs
+5645 4128 Crs
+4263 3167 Crs
+5133 3681 Crs
+4702 3380 Crs
+4688 3345 Crs
+4673 3296 Crs
+4683 3408 Crs
+4628 3446 Crs
+1665 1476 Crs
+4132 3135 Crs
+5408 3769 Crs
+1302 1324 Crs
+3493 2756 Crs
+5317 3836 Crs
+5167 3507 Crs
+3366 2477 Crs
+4668 3308 Crs
+2473 1917 Crs
+5007 3662 Crs
+3851 2833 Crs
+3343 2497 Crs
+3798 3048 Crs
+5099 3520 Crs
+4040 2983 Crs
+3952 2975 Crs
+4223 3030 Crs
+3793 2644 Crs
+5466 3826 Crs
+3677 2777 Crs
+6240 4279 Crs
+3885 2852 Crs
+6269 4374 Crs
+3812 2867 Crs
+4857 3549 Crs
+4369 3134 Crs
+3716 2757 Crs
+3667 2710 Crs
+3179 2412 Crs
+4572 3261 Crs
+4678 3271 Crs
+4610 3264 Crs
+4920 3516 Crs
+5916 4290 Crs
+5326 3735 Crs
+4209 3102 Crs
+3885 2843 Crs
+2487 1910 Crs
+3454 2617 Crs
+3354 2484 Crs
+4161 3149 Crs
+5002 3535 Crs
+4025 3059 Crs
+5341 3839 Crs
+1655 1454 Crs
+5084 3601 Crs
+4001 2953 Crs
+4891 3469 Crs
+3570 2695 Crs
+5437 3899 Crs
+5225 3841 Crs
+4934 3518 Crs
+2951 2317 Crs
+4272 3327 Crs
+4223 3074 Crs
+5080 3586 Crs
+4881 3516 Crs
+3904 2916 Crs
+2342 1946 Crs
+4064 2989 Crs
+3626 2662 Crs
+3048 2370 Crs
+5442 3900 Crs
+4668 3463 Crs
+4630 3348 Crs
+3570 2763 Crs
+4054 2966 Crs
+3488 2572 Crs
+4686 3393 Crs
+4170 3114 Crs
+2216 1630 Crs
+3295 2501 Crs
+4925 3651 Crs
+1766 1453 Crs
+5728 4127 Crs
+4638 3387 Crs
+4238 3199 Crs
+4683 3394 Crs
+4088 2999 Crs
+5645 3977 Crs
+3331 2527 Crs
+4867 3509 Crs
+3828 2910 Crs
+1297 1075 Crs
+4577 3323 Crs
+5505 4003 Crs
+4944 3580 Crs
+2497 1953 Crs
+4886 3492 Crs
+4547 3341 Crs
+5341 3770 Crs
+4925 3618 Crs
+4581 3294 Crs
+4736 3384 Crs
+4644 3363 Crs
+3977 2794 Crs
+4431 3347 Crs
+3919 2763 Crs
+2922 2189 Crs
+4983 3563 Crs
+4204 3151 Crs
+4726 3381 Crs
+4591 3252 Crs
+4088 3012 Crs
+1568 1434 Crs
+3570 2700 Crs
+6318 4391 Crs
+6119 4263 Crs
+3691 2597 Crs
+5853 4108 Crs
+6043 4241 Crs
+4431 3159 Crs
+4161 3055 Crs
+5757 4056 Crs
+4236 3237 Crs
+4954 3516 Crs
+3271 2718 Crs
+4799 3386 Crs
+5109 3644 Crs
+3851 2884 Crs
+2289 1862 Crs
+3716 2704 Crs
+4262 3221 Crs
+4344 3093 Crs
+3116 2431 Crs
+4436 3274 Crs
+4504 3321 Crs
+5046 3562 Crs
+6236 4233 Crs
+4465 3358 Crs
+4731 3404 Crs
+4460 3222 Crs
+5979 4252 Crs
+4731 3471 Crs
+4330 3087 Crs
+1360 1231 Crs
+3353 2673 Crs
+4146 3138 Crs
+5355 3827 Crs
+3331 2477 Crs
+5113 3784 Crs
+3503 2702 Crs
+4688 3362 Crs
+4310 3115 Crs
+3454 2627 Crs
+4586 3421 Crs
+3590 2617 Crs
+4765 3233 Crs
+4992 3650 Crs
+4151 3047 Crs
+4480 3225 Crs
+5665 4057 Crs
+2390 2080 Crs
+5026 3519 Crs
+4606 3222 Crs
+4475 3344 Crs
+6260 4387 Crs
+4103 3014 Crs
+2187 1885 Crs
+4857 3499 Crs
+5070 3587 Crs
+3387 2675 Crs
+5176 3735 Crs
+3174 2450 Crs
+4146 3116 Crs
+2695 2139 Crs
+3619 2837 Crs
+4814 3500 Crs
+4388 3177 Crs
+4451 3418 Crs
+2023 1756 Crs
+5118 3570 Crs
+1713 1436 Crs
+4369 3173 Crs
+3280 2602 Crs
+5215 3642 Crs
+4369 3114 Crs
+4272 3185 Crs
+2826 2193 Crs
+4101 3095 Crs
+1214 1120 Crs
+3653 2686 Crs
+5258 3707 Crs
+4310 3067 Crs
+5008 3638 Crs
+5674 4120 Crs
+4320 3116 Crs
+4973 3603 Crs
+3909 2951 Crs
+2898 2212 Crs
+3725 2781 Crs
+4257 2921 Crs
+5554 3994 Crs
+4586 3291 Crs
+2289 1821 Crs
+4073 2939 Crs
+4586 3326 Crs
+5718 4100 Crs
+4833 3506 Crs
+4799 3458 Crs
+4344 3215 Crs
+4494 3268 Crs
+4814 3409 Crs
+3948 2790 Crs
+2207 1741 Crs
+5065 3622 Crs
+5621 3959 Crs
+4973 3519 Crs
+4581 3317 Crs
+4606 3265 Crs
+2637 2214 Crs
+3487 2602 Crs
+5055 3616 Crs
+1568 1225 Crs
+4049 3045 Crs
+5437 3855 Crs
+5610 3949 Crs
+3955 3065 Crs
+5645 3899 Crs
+5670 4077 Crs
+4480 3271 Crs
+4625 3311 Crs
+2139 1778 Crs
+3435 2699 Crs
+5437 3876 Crs
+4726 3426 Crs
+5273 3669 Crs
+4447 3225 Crs
+3881 2686 Crs
+3745 2748 Crs
+5980 4188 Crs
+4257 3171 Crs
+5437 3738 Crs
+4649 3366 Crs
+4465 3244 Crs
+4402 3122 Crs
+4364 3071 Crs
+5200 3689 Crs
+6245 4339 Crs
+5384 3815 Crs
+5162 3629 Crs
+4373 3276 Crs
+3899 2882 Crs
+3720 2697 Crs
+3580 2528 Crs
+4765 3407 Crs
+4915 3450 Crs
+2680 2105 Crs
+2179 1750 Crs
+6197 4301 Crs
+4934 3503 Crs
+3924 2964 Crs
+2221 1653 Crs
+3816 2810 Crs
+5525 3869 Crs
+5369 3859 Crs
+4857 3483 Crs
+3406 2692 Crs
+5525 3964 Crs
+2705 2170 Crs
+5002 3665 Crs
+6250 4366 Crs
+2187 1941 Crs
+3870 2747 Crs
+3851 2788 Crs
+4673 3407 Crs
+5911 4111 Crs
+3474 2640 Crs
+5486 3803 Crs
+5099 3615 Crs
+1829 1494 Crs
+5317 3850 Crs
+2139 1763 Crs
+4610 3436 Crs
+3362 2633 Crs
+4514 3339 Crs
+4620 3295 Crs
+5317 3744 Crs
+4315 3292 Crs
+3822 2823 Crs
+5099 3695 Crs
+4127 3130 Crs
+3111 2343 Crs
+3566 2749 Crs
+3938 2792 Crs
+2661 2041 Crs
+5936 4262 Crs
+4175 2991 Crs
+4025 3023 Crs
+4876 3495 Crs
+4107 2959 Crs
+3682 2745 Crs
+3348 2423 Crs
+6086 4216 Crs
+4407 3212 Crs
+3580 2724 Crs
+4565 3371 Crs
+5800 4025 Crs
+4601 3404 Crs
+3406 2688 Crs
+3537 2632 Crs
+4460 3299 Crs
+4973 3561 Crs
+4927 3543 Crs
+4717 3373 Crs
+4514 3386 Crs
+5389 3897 Crs
+1955 1645 Crs
+5341 3875 Crs
+2980 2423 Crs
+5578 4012 Crs
+3798 2794 Crs
+5002 3517 Crs
+3687 2667 Crs
+4209 3043 Crs
+5041 3665 Crs
+6281 4427 Crs
+5636 3983 Crs
+4707 3465 Crs
+3899 2918 Crs
+4723 3409 Crs
+3870 2900 Crs
+3566 2684 Crs
+4814 3455 Crs
+5911 4181 Crs
+4330 3248 Crs
+4315 3196 Crs
+4462 3349 Crs
+4673 3325 Crs
+3943 2805 Crs
+1897 1550 Crs
+4393 3195 Crs
+2390 1944 Crs
+1665 1540 Crs
+5133 3690 Crs
+4789 3548 Crs
+6110 4324 Crs
+3817 2779 Crs
+4030 2843 Crs
+4765 3371 Crs
+5534 3890 Crs
+3570 2738 Crs
+4978 3575 Crs
+5297 3784 Crs
+5099 3646 Crs
+3948 2842 Crs
+4886 3552 Crs
+5525 3869 Crs
+4644 3419 Crs
+5437 3910 Crs
+4814 3536 Crs
+2013 1665 Crs
+3358 2689 Crs
+2395 1929 Crs
+5902 4106 Crs
+4296 3108 Crs
+5839 3979 Crs
+3585 2768 Crs
+3517 2590 Crs
+4364 3095 Crs
+4596 3326 Crs
+4896 3463 Crs
+2573 2120 Crs
+2013 1629 Crs
+1471 1276 Crs
+4814 3564 Crs
+3013 2380 Crs
+3624 2693 Crs
+4315 3114 Crs
+4707 3528 Crs
+3914 2822 Crs
+3431 2629 Crs
+2487 1921 Crs
+4586 3426 Crs
+5587 3893 Crs
+5981 4166 Crs
+4015 2975 Crs
+5109 3570 Crs
+3938 2824 Crs
+5539 3897 Crs
+4867 3624 Crs
+4992 3503 Crs
+3184 2357 Crs
+5389 3852 Crs
+4494 3232 Crs
+3672 2731 Crs
+2153 1746 Crs
+4799 3448 Crs
+5239 3584 Crs
+3537 2640 Crs
+4364 3195 Crs
+4872 3523 Crs
+4170 2994 Crs
+4043 2951 Crs
+5051 3631 Crs
+4262 3103 Crs
+4625 3347 Crs
+5109 3775 Crs
+4383 3011 Crs
+4867 3502 Crs
+5558 3896 Crs
+4165 3224 Crs
+3551 2581 Crs
+3213 2374 Crs
+5326 3778 Crs
+5442 3942 Crs
+5399 3845 Crs
+4093 2946 Crs
+4789 3309 Crs
+3197 2474 Crs
+5302 3822 Crs
+3290 2540 Crs
+4025 3058 Crs
+5631 3871 Crs
+4069 2987 Crs
+4098 3051 Crs
+2134 1790 Crs
+5781 3936 Crs
+4572 3248 Crs
+3599 2657 Crs
+1544 1307 Crs
+4751 3402 Crs
+5408 3855 Crs
+4156 3173 Crs
+5167 3724 Crs
+3764 2786 Crs
+3812 2961 Crs
+2526 2041 Crs
+4417 3188 Crs
+4364 3322 Crs
+3914 2954 Crs
+4843 3465 Crs
+2134 1774 Crs
+3459 2533 Crs
+4136 3080 Crs
+4252 3106 Crs
+5495 3859 Crs
+3711 2749 Crs
+3072 2377 Crs
+4286 3026 Crs
+3807 2886 Crs
+5510 3824 Crs
+3986 3066 Crs
+4257 3153 Crs
+3735 2768 Crs
+5263 3779 Crs
+3701 2703 Crs
+6245 4300 Crs
+1955 1542 Crs
+5621 3960 Crs
+5152 3691 Crs
+3880 2925 Crs
+2651 2070 Crs
+3957 3027 Crs
+1655 1487 Crs
+3454 2524 Crs
+3720 2682 Crs
+3465 2616 Crs
+4770 3406 Crs
+4644 3379 Crs
+3396 2619 Crs
+4983 3677 Crs
+5350 3828 Crs
+4784 3452 Crs
+3585 2588 Crs
+4722 3375 Crs
+2153 1829 Crs
+5520 3839 Crs
+4015 3015 Crs
+5683 3997 Crs
+3957 2939 Crs
+4601 3300 Crs
+5251 3764 Crs
+3579 2714 Crs
+4628 3356 Crs
+3527 2689 Crs
+5167 3721 Crs
+4069 2982 Crs
+4644 3348 Crs
+3643 2680 Crs
+1853 1522 Crs
+2995 2457 Crs
+5128 3692 Crs
+4547 3257 Crs
+4833 3526 Crs
+4934 3610 Crs
+5645 4064 Crs
+2787 2351 Crs
+4809 3517 Crs
+4538 3242 Crs
+5645 4089 Crs
+3125 2352 Crs
+4586 3483 Crs
+5167 3622 Crs
+5099 3681 Crs
+5500 3858 Crs
+3435 2673 Crs
+5980 4261 Crs
+4659 3403 Crs
+4838 3506 Crs
+2685 2335 Crs
+3575 2775 Crs
+5645 3985 Crs
+4547 3264 Crs
+4233 2944 Crs
+4673 3478 Crs
+3735 2741 Crs
+4161 3195 Crs
+4577 3274 Crs
+3440 2531 Crs
+4238 3195 Crs
+1568 1407 Crs
+4588 3249 Crs
+6221 4301 Crs
+4315 3203 Crs
+4838 3548 Crs
+6008 4243 Crs
+4103 3110 Crs
+2685 2019 Crs
+3333 2608 Crs
+4920 3645 Crs
+3024 2295 Crs
+2859 2092 Crs
+4780 3366 Crs
+5732 4100 Crs
+6550 4553 Crs
+2361 1823 Crs
+3904 2972 Crs
+5495 3912 Crs
+4475 3228 Crs
+4997 3529 Crs
+4988 3566 Crs
+5283 3716 Crs
+4588 3227 Crs
+3885 2849 Crs
+4726 3422 Crs
+4344 3165 Crs
+5317 3762 Crs
+5399 3823 Crs
+3295 2521 Crs
+3624 2625 Crs
+4780 3445 Crs
+4349 3127 Crs
+3866 2803 Crs
+4256 3161 Crs
+3783 2767 Crs
+5534 3839 Crs
+5133 3711 Crs
+4098 2893 Crs
+1471 1263 Crs
+5534 3893 Crs
+2987 2263 Crs
+4499 3267 Crs
+3972 2997 Crs
+6221 4333 Crs
+4601 3474 Crs
+3541 2679 Crs
+3691 2762 Crs
+6236 4323 Crs
+3242 2459 Crs
+3599 2750 Crs
+3506 2579 Crs
+6095 4234 Crs
+4843 3522 Crs
+5631 3961 Crs
+4194 3129 Crs
+3991 2987 Crs
+4228 2980 Crs
+5278 3653 Crs
+3815 2890 Crs
+4586 3395 Crs
+3774 2714 Crs
+2182 1915 Crs
+5505 3969 Crs
+3793 2829 Crs
+1897 1631 Crs
+3953 2925 Crs
+4751 3384 Crs
+4141 3057 Crs
+3948 2924 Crs
+4722 3432 Crs
+2903 2370 Crs
+4103 3005 Crs
+1621 1269 Crs
+4823 3409 Crs
+3450 2429 Crs
+3716 2805 Crs
+5254 3715 Crs
+4596 3256 Crs
+4083 3023 Crs
+3774 2769 Crs
+6245 4384 Crs
+4988 3616 Crs
+5525 3952 Crs
+5263 3721 Crs
+4489 3205 Crs
+4528 3233 Crs
+5046 3739 Crs
+4765 3389 Crs
+4901 3374 Crs
+4872 3647 Crs
+1697 1246 Crs
+2579 1989 Crs
+4526 3210 Crs
+3217 2578 Crs
+4654 3383 Crs
+3738 2842 Crs
+4195 2994 Crs
+5128 3767 Crs
+3892 2873 Crs
+3816 2885 Crs
+3498 2754 Crs
+4615 3308 Crs
+5263 3639 Crs
+5138 3731 Crs
+2153 1713 Crs
+4765 3337 Crs
+3693 2704 Crs
+4697 3441 Crs
+4572 3361 Crs
+4320 3107 Crs
+4402 3174 Crs
+3912 2857 Crs
+5080 3731 Crs
+2734 2114 Crs
+5462 3761 Crs
+4281 3084 Crs
+4947 3531 Crs
+4141 2997 Crs
+4296 3216 Crs
+4456 3148 Crs
+6110 4382 Crs
+5134 3678 Crs
+4992 3587 Crs
+3285 2589 Crs
+5670 4001 Crs
+3556 2678 Crs
+4257 3347 Crs
+5341 3726 Crs
+4340 3146 Crs
+4886 3524 Crs
+5133 3616 Crs
+4451 3283 Crs
+4073 3079 Crs
+4731 3379 Crs
+3580 2607 Crs
+4398 3296 Crs
+4780 3416 Crs
+4562 3355 Crs
+5510 3849 Crs
+3372 2603 Crs
+5317 3697 Crs
+4968 3519 Crs
+5621 4007 Crs
+3431 2720 Crs
+5084 3579 Crs
+4383 3151 Crs
+5645 4008 Crs
+3938 2795 Crs
+5645 4051 Crs
+3000 2282 Crs
+3745 2842 Crs
+4809 3447 Crs
+2980 2346 Crs
+4625 3299 Crs
+4659 3324 Crs
+4470 3458 Crs
+3711 2733 Crs
+4422 3160 Crs
+4499 3274 Crs
+3450 2603 Crs
+4799 3496 Crs
+4388 3119 Crs
+5109 3598 Crs
+4470 3197 Crs
+3285 2621 Crs
+4451 3363 Crs
+3924 2845 Crs
+3517 2726 Crs
+3745 2804 Crs
+5133 3622 Crs
+5215 3829 Crs
+5534 4004 Crs
+5017 3571 Crs
+3677 2705 Crs
+3353 2429 Crs
+3716 2697 Crs
+3817 2805 Crs
+3745 2737 Crs
+3851 2824 Crs
+3924 2940 Crs
+2439 1957 Crs
+4876 3457 Crs
+5481 3863 Crs
+3358 2577 Crs
+4132 3140 Crs
+5278 3709 Crs
+2816 2179 Crs
+5147 3801 Crs
+4905 3507 Crs
+5041 3648 Crs
+3764 2878 Crs
+4944 3500 Crs
+3822 2796 Crs
+2695 2097 Crs
+6086 4329 Crs
+3991 2918 Crs
+3812 2871 Crs
+3658 2813 Crs
+4238 3167 Crs
+3706 2798 Crs
+4973 3478 Crs
+4103 3060 Crs
+4044 2850 Crs
+2598 2005 Crs
+6192 4242 Crs
+3411 2560 Crs
+6221 4290 Crs
+2782 2095 Crs
+3503 2641 Crs
+3493 2818 Crs
+2526 1892 Crs
+4717 3351 Crs
+4407 3295 Crs
+3584 2624 Crs
+3948 2877 Crs
+4925 3609 Crs
+3740 2761 Crs
+5167 3741 Crs
+4905 3503 Crs
+5462 3826 Crs
+6008 4123 Crs
+1853 1640 Crs
+4190 3067 Crs
+1515 1396 Crs
+5437 3888 Crs
+3517 2514 Crs
+5341 3810 Crs
+3488 2612 Crs
+4504 3276 Crs
+5370 3839 Crs
+4390 3223 Crs
+4601 3497 Crs
+5046 3706 Crs
+4886 3537 Crs
+5699 4039 Crs
+3362 2683 Crs
+3957 2956 Crs
+2153 1846 Crs
+4557 3338 Crs
+4722 3397 Crs
+5597 3917 Crs
+5070 3596 Crs
+4509 3186 Crs
+4867 3591 Crs
+6260 4271 Crs
+4494 3364 Crs
+4944 3659 Crs
+3720 2814 Crs
+4644 3379 Crs
+4683 3287 Crs
+5317 3877 Crs
+1539 1258 Crs
+3740 2793 Crs
+3213 2325 Crs
+3740 2741 Crs
+5017 3607 Crs
+4054 3023 Crs
+3498 2671 Crs
+5331 3948 Crs
+5839 4118 Crs
+4475 3246 Crs
+2526 1940 Crs
+4107 3012 Crs
+4504 3312 Crs
+4572 3271 Crs
+2598 1995 Crs
+4364 3260 Crs
+3817 2805 Crs
+3435 2503 Crs
+4644 3343 Crs
+3827 2845 Crs
+1897 1580 Crs
+3377 2524 Crs
+3948 2891 Crs
+3817 2933 Crs
+3846 2817 Crs
+5215 3573 Crs
+3000 2251 Crs
+4470 3180 Crs
+4717 3358 Crs
+4069 2950 Crs
+6255 4441 Crs
+5225 3697 Crs
+4044 2996 Crs
+3643 2727 Crs
+5781 3952 Crs
+5612 3926 Crs
+4978 3646 Crs
+5379 3800 Crs
+3208 2385 Crs
+2187 1879 Crs
+4999 3619 Crs
+4552 3383 Crs
+1621 1381 Crs
+3745 2736 Crs
+4195 3040 Crs
+2980 2233 Crs
+4304 3138 Crs
+4838 3488 Crs
+3575 2690 Crs
+4968 3528 Crs
+4451 3291 Crs
+4567 3265 Crs
+3254 2510 Crs
+4146 3078 Crs
+3203 2451 Crs
+4973 3489 Crs
+4257 2954 Crs
+5331 3773 Crs
+4431 3285 Crs
+3880 2923 Crs
+4204 3018 Crs
+5152 3748 Crs
+4083 2859 Crs
+3082 2255 Crs
+2874 2296 Crs
+4436 3340 Crs
+3774 2774 Crs
+5326 3735 Crs
+3643 2802 Crs
+4446 3146 Crs
+5196 3714 Crs
+4606 3304 Crs
+4765 3513 Crs
+5162 3728 Crs
+3968 2973 Crs
+1766 1535 Crs
+3828 2691 Crs
+3391 2680 Crs
+5897 4244 Crs
+4697 3292 Crs
+6086 4345 Crs
+3643 2879 Crs
+4763 3517 Crs
+6272 4297 Crs
+3580 2796 Crs
+3354 2604 Crs
+4620 3397 Crs
+5379 3830 Crs
+5462 3893 Crs
+5655 3862 Crs
+4538 3337 Crs
+4451 3265 Crs
+4780 3460 Crs
+4030 2985 Crs
+4151 2971 Crs
+4547 3345 Crs
+1955 1560 Crs
+5302 3695 Crs
+3890 2888 Crs
+5558 3941 Crs
+1773 1523 Crs
+3982 2915 Crs
+4954 3637 Crs
+4814 3425 Crs
+2758 2181 Crs
+4537 3292 Crs
+5336 3821 Crs
+4494 3252 Crs
+3856 2894 Crs
+5921 4152 Crs
+3425 2672 Crs
+4635 3411 Crs
+5379 3818 Crs
+4601 3238 Crs
+3469 2667 Crs
+2867 2262 Crs
+3720 2765 Crs
+5979 4112 Crs
+3687 2719 Crs
+3483 2670 Crs
+3885 3006 Crs
+4954 3618 Crs
+4199 3111 Crs
+3614 2829 Crs
+3653 2560 Crs
+3716 2784 Crs
+3087 2447 Crs
+3053 2409 Crs
+3594 2653 Crs
+4775 3528 Crs
+5341 3808 Crs
+3517 2676 Crs
+3232 2176 Crs
+4562 3396 Crs
+5191 3690 Crs
+4543 3429 Crs
+4233 3188 Crs
+4165 3119 Crs
+5055 3644 Crs
+2739 2180 Crs
+4214 3161 Crs
+3648 2755 Crs
+3745 2751 Crs
+2884 2504 Crs
+4025 3250 Crs
+4615 3251 Crs
+3488 2836 Crs
+3914 2784 Crs
+3125 2298 Crs
+3290 2651 Crs
+5529 3963 Crs
+2740 2115 Crs
+4668 3230 Crs
+4572 3284 Crs
+2318 1846 Crs
+4064 3058 Crs
+3991 2854 Crs
+4456 3248 Crs
+5142 3757 Crs
+4954 3564 Crs
+2946 2236 Crs
+3585 2709 Crs
+5762 4006 Crs
+4185 3056 Crs
+4567 3370 Crs
+3406 2679 Crs
+5655 3862 Crs
+4586 3319 Crs
+5936 4237 Crs
+5196 3797 Crs
+3082 2389 Crs
+3991 2938 Crs
+3740 2886 Crs
+5026 3645 Crs
+3798 2631 Crs
+4304 3205 Crs
+6134 4173 Crs
+3435 2700 Crs
+5534 3970 Crs
+4424 3202 Crs
+5215 3746 Crs
+4475 3328 Crs
+5191 3763 Crs
+4344 3185 Crs
+4872 3503 Crs
+4959 3400 Crs
+4219 3170 Crs
+5336 3833 Crs
+3948 3003 Crs
+4431 3209 Crs
+4635 3284 Crs
+3812 3043 Crs
+2961 2258 Crs
+4098 3146 Crs
+4644 3371 Crs
+2826 2142 Crs
+3745 2676 Crs
+4780 3690 Crs
+4731 3369 Crs
+4272 3123 Crs
+3585 2660 Crs
+5142 3728 Crs
+4262 3155 Crs
+4236 3184 Crs
+4983 3616 Crs
+4214 3146 Crs
+2318 1897 Crs
+4683 3464 Crs
+4552 3289 Crs
+3517 2681 Crs
+3309 2532 Crs
+1897 1600 Crs
+5089 3718 Crs
+4044 3012 Crs
+5747 4164 Crs
+4422 3240 Crs
+1520 1319 Crs
+5273 3667 Crs
+4576 3326 Crs
+5041 3611 Crs
+4262 3051 Crs
+2867 2035 Crs
+4552 3274 Crs
+4625 3368 Crs
+3275 2426 Crs
+4243 3180 Crs
+4514 3355 Crs
+4915 3638 Crs
+4954 3509 Crs
+3517 2544 Crs
+5670 3930 Crs
+4431 3119 Crs
+4044 2880 Crs
+4069 3050 Crs
+3914 2905 Crs
+2705 2176 Crs
+5370 3677 Crs
+4088 3044 Crs
+4038 3047 Crs
+4388 3186 Crs
+4069 3029 Crs
+4978 3596 Crs
+4844 3445 Crs
+4040 2935 Crs
+3498 2763 Crs
+5732 4127 Crs
+4431 3293 Crs
+2153 1730 Crs
+5070 3514 Crs
+4992 3666 Crs
+2332 1849 Crs
+5297 3724 Crs
+3634 2732 Crs
+3667 2955 Crs
+5244 3757 Crs
+4688 3345 Crs
+4668 3302 Crs
+2410 1963 Crs
+3493 2732 Crs
+3570 2666 Crs
+3382 2559 Crs
+4001 2960 Crs
+1747 1532 Crs
+4644 3468 Crs
+3367 2498 Crs
+3938 2828 Crs
+3087 2553 Crs
+5060 3689 Crs
+3348 2640 Crs
+5762 4033 Crs
+5128 3819 Crs
+3774 2730 Crs
+3619 2843 Crs
+3532 2635 Crs
+4934 3482 Crs
+3672 2730 Crs
+4422 3274 Crs
+5263 3782 Crs
+3179 2388 Crs
+5979 4132 Crs
+4528 3307 Crs
+4543 3409 Crs
+2134 1784 Crs
+3570 2665 Crs
+4992 3664 Crs
+4011 3089 Crs
+6095 4228 Crs
+3830 2996 Crs
+3203 2376 Crs
+2550 2030 Crs
+4238 3283 Crs
+3720 2908 Crs
+3895 2907 Crs
+3371 2520 Crs
+4620 3380 Crs
+5181 3714 Crs
+4344 3253 Crs
+5636 3872 Crs
+3275 2535 Crs
+3217 2381 Crs
+4335 3238 Crs
+4814 3447 Crs
+4456 3244 Crs
+3711 2695 Crs
+2153 1758 Crs
+5462 3861 Crs
+4252 3155 Crs
+5529 3849 Crs
+3208 2456 Crs
+4630 3311 Crs
+5017 3596 Crs
+3391 2585 Crs
+3566 2745 Crs
+4934 3545 Crs
+5317 3700 Crs
+4872 3510 Crs
+4422 3183 Crs
+2598 2113 Crs
+5142 3647 Crs
+5268 3841 Crs
+4228 3201 Crs
+5900 4150 Crs
+4697 3384 Crs
+5022 3580 Crs
+5505 3893 Crs
+5196 3710 Crs
+6028 4157 Crs
+3198 2554 Crs
+5578 3915 Crs
+4973 3462 Crs
+4731 3387 Crs
+4141 3005 Crs
+4857 3498 Crs
+4717 3533 Crs
+4755 3301 Crs
+5181 3693 Crs
+4460 3239 Crs
+5239 3773 Crs
+2206 1872 Crs
+4170 3021 Crs
+4373 3206 Crs
+4726 3457 Crs
+3841 2758 Crs
+4765 3372 Crs
+2342 1946 Crs
+5017 3604 Crs
+2207 1840 Crs
+4780 3497 Crs
+5292 3783 Crs
+6211 4325 Crs
+4939 3604 Crs
+4402 3203 Crs
+3701 2808 Crs
+3624 2770 Crs
+2240 1889 Crs
+4320 3217 Crs
+4722 3480 Crs
+4219 3063 Crs
+4233 3130 Crs
+2153 1905 Crs
+3991 2920 Crs
+4507 3258 Crs
+5215 3713 Crs
+4784 3536 Crs
+3740 2753 Crs
+4760 3533 Crs
+5288 3782 Crs
+3870 2757 Crs
+4103 3069 Crs
+4412 3139 Crs
+4472 3185 Crs
+4572 3306 Crs
+4460 3148 Crs
+4992 3547 Crs
+4460 3200 Crs
+3624 2691 Crs
+4098 3003 Crs
+1839 1594 Crs
+4146 3263 Crs
+3493 2643 Crs
+4180 3133 Crs
+3866 2765 Crs
+4901 3409 Crs
+4668 3325 Crs
+2685 2120 Crs
+3890 2921 Crs
+4170 3011 Crs
+6265 4371 Crs
+3609 2715 Crs
+4953 3559 Crs
+3493 2771 Crs
+5263 3770 Crs
+3696 2773 Crs
+5370 3824 Crs
+5428 3916 Crs
+6013 4151 Crs
+6139 4228 Crs
+4552 3355 Crs
+3798 2887 Crs
+5341 3772 Crs
+4132 3011 Crs
+4252 3129 Crs
+2661 2146 Crs
+3740 2924 Crs
+4127 3089 Crs
+4534 3255 Crs
+5055 3569 Crs
+3938 2855 Crs
+4336 3260 Crs
+3885 2863 Crs
+4547 3340 Crs
+3599 2855 Crs
+6192 4215 Crs
+4814 3450 Crs
+4422 3123 Crs
+4843 3419 Crs
+2139 1742 Crs
+2913 2335 Crs
+3817 2896 Crs
+4577 3399 Crs
+1297 1230 Crs
+3367 2506 Crs
+2685 2182 Crs
+5350 3794 Crs
+4901 3421 Crs
+5099 3589 Crs
+4688 3338 Crs
+3716 2682 Crs
+2221 1738 Crs
+3285 2526 Crs
+5965 4160 Crs
+4731 3501 Crs
+3880 2888 Crs
+4992 3600 Crs
+4963 3562 Crs
+4630 3294 Crs
+5583 3922 Crs
+4557 3451 Crs
+5288 4017 Crs
+4185 3063 Crs
+4422 3309 Crs
+3465 2604 Crs
+5263 3772 Crs
+4654 3397 Crs
+4185 3010 Crs
+4285 3086 Crs
+6211 4321 Crs
+3962 2952 Crs
+4625 3258 Crs
+4407 3133 Crs
+4562 3380 Crs
+1568 1356 Crs
+3904 2924 Crs
+4857 3574 Crs
+4857 3424 Crs
+4857 3440 Crs
+4973 3493 Crs
+4044 2947 Crs
+4591 3312 Crs
+5254 3799 Crs
+4146 2974 Crs
+3662 2851 Crs
+6250 4378 Crs
+3000 2442 Crs
+4992 3494 Crs
+4857 3468 Crs
+5597 3989 Crs
+4992 3574 Crs
+4390 3168 Crs
+3619 2643 Crs
+4480 3226 Crs
+1897 1539 Crs
+4617 3291 Crs
+3498 2694 Crs
+4199 3017 Crs
+5162 3685 Crs
+5283 3838 Crs
+4784 3383 Crs
+6182 4423 Crs
+3619 2742 Crs
+5636 3948 Crs
+3561 2804 Crs
+5747 4157 Crs
+2881 2251 Crs
+2555 2270 Crs
+4799 3471 Crs
+5254 3641 Crs
+4465 3141 Crs
+4901 3611 Crs
+3116 2575 Crs
+3658 2753 Crs
+4291 3048 Crs
+2671 2081 Crs
+5080 3748 Crs
+4867 3450 Crs
+4015 2985 Crs
+5552 3838 Crs
+3087 2418 Crs
+3566 2640 Crs
+4765 3435 Crs
+5084 3627 Crs
+4804 3438 Crs
+3203 2349 Crs
+6119 4269 Crs
+5070 3548 Crs
+4876 3568 Crs
+1297 1187 Crs
+1747 1494 Crs
+1945 1556 Crs
+4601 3408 Crs
+5104 3664 Crs
+4978 3682 Crs
+4597 3365 Crs
+4954 3584 Crs
+2821 2171 Crs
+3691 2804 Crs
+4959 3535 Crs
+5205 3605 Crs
+4098 3032 Crs
+4146 3128 Crs
+3759 2825 Crs
+4098 3040 Crs
+3880 2812 Crs
+4015 3059 Crs
+3578 2694 Crs
+5051 3611 Crs
+2980 2161 Crs
+4388 3181 Crs
+4717 3391 Crs
+3701 2644 Crs
+3701 2825 Crs
+4659 3376 Crs
+3653 2812 Crs
+4427 3280 Crs
+3764 2766 Crs
+4760 3418 Crs
+5375 3797 Crs
+4659 3417 Crs
+5002 3616 Crs
+3948 2936 Crs
+3184 2375 Crs
+4238 3131 Crs
+5167 3631 Crs
+4185 3120 Crs
+3754 2886 Crs
+5167 3739 Crs
+5389 3836 Crs
+4388 3217 Crs
+2685 2071 Crs
+3343 2451 Crs
+4814 3464 Crs
+4814 3443 Crs
+4480 3250 Crs
+4098 2817 Crs
+4257 3065 Crs
+5578 3937 Crs
+6028 4167 Crs
+3174 2346 Crs
+4920 3591 Crs
+3333 2535 Crs
+4238 3303 Crs
+3841 2840 Crs
+2589 2202 Crs
+2913 2349 Crs
+4422 3007 Crs
+4581 3206 Crs
+3366 2482 Crs
+4117 3053 Crs
+5525 3901 Crs
+3421 2751 Crs
+2361 1853 Crs
+5075 3638 Crs
+5133 3577 Crs
+3556 2579 Crs
+5268 3797 Crs
+5142 3638 Crs
+4552 3246 Crs
+3653 2639 Crs
+2821 2213 Crs
+4876 3519 Crs
+4083 3004 Crs
+4266 3103 Crs
+4035 2974 Crs
+3401 2604 Crs
+4364 3124 Crs
+3072 2373 Crs
+4780 3483 Crs
+4219 3135 Crs
+4753 3324 Crs
+4344 3098 Crs
+2685 2172 Crs
+3643 2715 Crs
+3082 2242 Crs
+3479 2658 Crs
+4934 3330 Crs
+4934 3500 Crs
+3720 2788 Crs
+3764 2834 Crs
+5191 3592 Crs
+4843 3463 Crs
+3957 3019 Crs
+1515 1386 Crs
+5007 3713 Crs
+2814 2242 Crs
+4383 3386 Crs
+4431 3237 Crs
+6250 4359 Crs
+5026 3587 Crs
+4136 3014 Crs
+3958 2944 Crs
+4731 3399 Crs
+4315 3155 Crs
+5878 4087 Crs
+4591 3366 Crs
+4833 3496 Crs
+4364 3243 Crs
+4799 3413 Crs
+4257 3267 Crs
+4582 3265 Crs
+6192 4396 Crs
+2240 1813 Crs
+1302 1195 Crs
+4127 3106 Crs
+6023 4263 Crs
+4407 3304 Crs
+3880 2929 Crs
+3740 2789 Crs
+2990 2367 Crs
+4383 3256 Crs
+4789 3633 Crs
+4786 3555 Crs
+5312 3750 Crs
+4364 3110 Crs
+3213 2445 Crs
+4156 3123 Crs
+5292 3725 Crs
+5288 3725 Crs
+3977 2747 Crs
+4804 3419 Crs
+1897 1416 Crs
+4424 3216 Crs
+4083 2981 Crs
+6066 4305 Crs
+4146 3012 Crs
+5621 3934 Crs
+5051 3575 Crs
+4335 3338 Crs
+5239 3712 Crs
+4731 3407 Crs
+4058 2968 Crs
+4885 3529 Crs
+3793 2754 Crs
+4876 3620 Crs
+5554 3918 Crs
+3488 2645 Crs
+4462 3303 Crs
+1858 1409 Crs
+3783 2878 Crs
+4731 3437 Crs
+3053 2287 Crs
+4388 3341 Crs
+3948 2990 Crs
+3812 2781 Crs
+5713 4019 Crs
+4678 3374 Crs
+4586 3325 Crs
+1471 1315 Crs
+4161 3066 Crs
+4170 2969 Crs
+3827 2946 Crs
+6086 4315 Crs
+3193 2630 Crs
+2410 2063 Crs
+5341 3766 Crs
+2134 1649 Crs
+4107 2945 Crs
+5621 3935 Crs
+5800 3945 Crs
+4523 3213 Crs
+4649 3324 Crs
+2269 1779 Crs
+3943 2855 Crs
+2497 1913 Crs
+5317 3802 Crs
+5670 4074 Crs
+4538 3344 Crs
+4088 3091 Crs
+5317 3771 Crs
+3890 2859 Crs
+4828 3469 Crs
+5423 3797 Crs
+5215 3792 Crs
+4992 3687 Crs
+5167 3826 Crs
+3798 2763 Crs
+2711 2131 Crs
+4891 3455 Crs
+4161 3092 Crs
+4577 3307 Crs
+5694 4139 Crs
+5186 3749 Crs
+4572 3426 Crs
+5737 4092 Crs
+6245 4303 Crs
+4857 3369 Crs
+4175 3045 Crs
+5249 3827 Crs
+2823 2126 Crs
+4591 3313 Crs
+5055 3602 Crs
+6013 4219 Crs
+4649 3347 Crs
+4190 3014 Crs
+5133 3645 Crs
+4412 3322 Crs
+2013 1744 Crs
+3909 3126 Crs
+4462 3276 Crs
+4712 3430 Crs
+2240 1916 Crs
+4814 3479 Crs
+2881 2131 Crs
+6197 4381 Crs
+4591 3256 Crs
+5283 3758 Crs
+4330 3264 Crs
+6240 4307 Crs
+3411 2563 Crs
+5979 4115 Crs
+2474 1865 Crs
+3914 2953 Crs
+4504 3212 Crs
+4296 3206 Crs
+3540 2671 Crs
+5109 3639 Crs
+5902 4118 Crs
+1713 1479 Crs
+4688 3407 Crs
+4770 3360 Crs
+3716 2793 Crs
+4315 3185 Crs
+4267 3131 Crs
+4364 3274 Crs
+4343 3313 Crs
+4586 3286 Crs
+4688 3366 Crs
+3599 2677 Crs
+6492 4339 Crs
+4780 3524 Crs
+4456 3186 Crs
+4475 3314 Crs
+2879 2115 Crs
+5109 3612 Crs
+3445 2680 Crs
+3817 2846 Crs
+4030 2975 Crs
+4939 3620 Crs
+4978 3518 Crs
+4349 3159 Crs
+4277 3175 Crs
+2995 2558 Crs
+4373 3328 Crs
+5167 3652 Crs
+3063 2570 Crs
+5007 3561 Crs
+1766 1455 Crs
+5239 3833 Crs
+3746 2713 Crs
+4799 3433 Crs
+5341 3749 Crs
+4736 3409 Crs
+2517 2035 Crs
+4161 3022 Crs
+4673 3403 Crs
+4847 3425 Crs
+5171 3755 Crs
+5631 4070 Crs
+5781 3900 Crs
+4349 3201 Crs
+5128 3703 Crs
+4872 3507 Crs
+2922 2345 Crs
+3130 2380 Crs
+4596 3260 Crs
+4388 3196 Crs
+4673 3289 Crs
+5370 3838 Crs
+5142 3573 Crs
+4122 3067 Crs
+4373 3264 Crs
+5442 3800 Crs
+4209 3095 Crs
+4248 3076 Crs
+4340 3085 Crs
+2206 1838 Crs
+4132 3125 Crs
+4460 3237 Crs
+3235 2500 Crs
+4267 3162 Crs
+2023 1658 Crs
+3435 2639 Crs
+4170 3115 Crs
+3537 2656 Crs
+3434 2596 Crs
+3807 2699 Crs
+3172 2354 Crs
+5674 4130 Crs
+4702 3316 Crs
+3551 2615 Crs
+3991 2898 Crs
+4315 3212 Crs
+5355 3816 Crs
+2922 2142 Crs
+3933 2829 Crs
+4310 3248 Crs
+4313 3140 Crs
+3991 2876 Crs
+4315 3112 Crs
+4509 3203 Crs
+4949 3522 Crs
+5670 3977 Crs
+4194 3079 Crs
+4038 2966 Crs
+5747 3969 Crs
+3691 2721 Crs
+5539 3896 Crs
+3188 2302 Crs
+5007 3599 Crs
+4915 3529 Crs
+5123 3571 Crs
+4538 3288 Crs
+5737 3965 Crs
+4814 3414 Crs
+4547 3290 Crs
+5389 3803 Crs
+3125 2325 Crs
+4954 3521 Crs
+2318 1862 Crs
+4494 3347 Crs
+6086 4183 Crs
+3711 2836 Crs
+2206 1677 Crs
+3914 2927 Crs
+5147 3787 Crs
+4427 3289 Crs
+4712 3404 Crs
+3514 2581 Crs
+3793 2885 Crs
+4755 3400 Crs
+4190 3088 Crs
+4499 3397 Crs
+4194 3208 Crs
+5776 4027 Crs
+3333 2498 Crs
+4949 3511 Crs
+5375 3756 Crs
+2395 1974 Crs
+4146 3157 Crs
+5965 3923 Crs
+4456 3386 Crs
+4538 3264 Crs
+4219 3121 Crs
+5684 4135 Crs
+5297 3780 Crs
+3154 2453 Crs
+6023 4187 Crs
+4968 3613 Crs
+4693 3466 Crs
+4963 3541 Crs
+4847 3442 Crs
+5273 3670 Crs
+5839 4069 Crs
+4470 3225 Crs
+2487 1948 Crs
+4364 3146 Crs
+3135 2470 Crs
+1858 1465 Crs
+3693 2776 Crs
+5152 3691 Crs
+2637 2140 Crs
+5525 3972 Crs
+4020 2958 Crs
+3948 2829 Crs
+4494 3361 Crs
+5384 3767 Crs
+3991 2814 Crs
+3624 2833 Crs
+3440 2496 Crs
+5979 4070 Crs
+3193 2460 Crs
+4161 3043 Crs
+5229 3704 Crs
+5902 4177 Crs
+3280 2390 Crs
+3503 2569 Crs
+4011 3014 Crs
+2980 2227 Crs
+5882 4215 Crs
+3841 2819 Crs
+4475 3313 Crs
+5737 4054 Crs
+4228 3259 Crs
+5495 3978 Crs
+4494 3382 Crs
+1839 1638 Crs
+4688 3490 Crs
+5012 3612 Crs
+5104 3654 Crs
+4011 2978 Crs
+5002 3517 Crs
+3725 2824 Crs
+4083 2948 Crs
+2990 2186 Crs
+4765 3393 Crs
+3633 2806 Crs
+5133 3585 Crs
+2756 2071 Crs
+4431 3308 Crs
+3937 2911 Crs
+3140 2421 Crs
+2903 2411 Crs
+4615 3352 Crs
+4717 3381 Crs
+5592 3848 Crs
+5191 3729 Crs
+2816 2054 Crs
+5679 3932 Crs
+5534 3992 Crs
+4533 3340 Crs
+4596 3567 Crs
+3235 2466 Crs
+4388 3120 Crs
+5902 4162 Crs
+4214 3204 Crs
+4431 3178 Crs
+3738 2744 Crs
+2579 2036 Crs
+3904 2893 Crs
+4736 3403 Crs
+3551 2693 Crs
+4422 3157 Crs
+4760 3403 Crs
+3986 2855 Crs
+3000 2223 Crs
+3948 2938 Crs
+2139 1581 Crs
+4915 3422 Crs
+1587 1399 Crs
+4373 3197 Crs
+4219 3200 Crs
+4262 3242 Crs
+5123 3669 Crs
+5515 3916 Crs
+5369 3850 Crs
+4659 3361 Crs
+4954 3536 Crs
+4509 3260 Crs
+3116 2336 Crs
+5060 3630 Crs
+5031 3548 Crs
+3594 2646 Crs
+3614 2662 Crs
+4949 3563 Crs
+5041 3552 Crs
+3527 2663 Crs
+4485 3379 Crs
+4422 3241 Crs
+3653 2708 Crs
+3812 2958 Crs
+3945 2903 Crs
+3793 2640 Crs
+4277 3242 Crs
+3421 2730 Crs
+2651 2049 Crs
+4485 3223 Crs
+4117 2967 Crs
+5099 3526 Crs
+5936 4155 Crs
+2352 1799 Crs
+4925 3621 Crs
+4968 3769 Crs
+4586 3375 Crs
+4654 3416 Crs
+4127 3060 Crs
+5834 4098 Crs
+5317 3860 Crs
+4605 3376 Crs
+2739 2173 Crs
+5379 3809 Crs
+4238 3025 Crs
+6211 4343 Crs
+5544 3964 Crs
+1404 1284 Crs
+3895 2772 Crs
+5041 3587 Crs
+4475 3266 Crs
+3938 2916 Crs
+4132 3133 Crs
+4499 3328 Crs
+4185 3064 Crs
+2187 1674 Crs
+5317 3692 Crs
+4223 3130 Crs
+4577 3361 Crs
+4717 3409 Crs
+4934 3639 Crs
+3116 2461 Crs
+4596 3364 Crs
+6240 4297 Crs
+3609 2662 Crs
+6211 4250 Crs
+3222 2572 Crs
+5728 3994 Crs
+3435 2662 Crs
+3406 2767 Crs
+5466 3786 Crs
+4659 3351 Crs
+5911 4096 Crs
+4765 3449 Crs
+5408 3904 Crs
+5321 3798 Crs
+2187 1905 Crs
+4717 3561 Crs
+3667 2738 Crs
+3904 3115 Crs
+3584 2794 Crs
+3986 2960 Crs
+5945 4068 Crs
+3701 2742 Crs
+4262 3057 Crs
+5495 3885 Crs
+4209 3054 Crs
+4780 3436 Crs
+3793 2888 Crs
+3904 2965 Crs
+1214 1085 Crs
+4442 3317 Crs
+4016 2904 Crs
+2685 2126 Crs
+4083 2968 Crs
+4228 3138 Crs
+5694 4061 Crs
+4054 2831 Crs
+4722 3465 Crs
+5341 3874 Crs
+2448 2039 Crs
+4296 3206 Crs
+3648 2581 Crs
+2661 2206 Crs
+4620 3351 Crs
+2487 1897 Crs
+4277 3033 Crs
+5297 3830 Crs
+3716 2724 Crs
+4311 3250 Crs
+4939 3503 Crs
+3701 2791 Crs
+5055 3437 Crs
+4760 3396 Crs
+4707 3333 Crs
+5341 3861 Crs
+4838 3535 Crs
+4237 3085 Crs
+4799 3364 Crs
+4107 2989 Crs
+4161 3028 Crs
+3991 2992 Crs
+4364 3135 Crs
+1897 1600 Crs
+4132 3054 Crs
+3474 2630 Crs
+4625 3392 Crs
+4373 3257 Crs
+4262 3072 Crs
+1469 1285 Crs
+4093 3010 Crs
+4630 3349 Crs
+3687 2707 Crs
+2816 2290 Crs
+5916 4236 Crs
+3304 2566 Crs
+5399 3825 Crs
+5486 3868 Crs
+3687 2831 Crs
+6236 4346 Crs
+6008 4196 Crs
+4460 3268 Crs
+4451 3231 Crs
+5350 3763 Crs
+4876 3621 Crs
+4480 3299 Crs
+3290 2536 Crs
+3367 2484 Crs
+4639 3389 Crs
+5636 3861 Crs
+3164 2346 Crs
+4635 3411 Crs
+3319 2562 Crs
+5331 3749 Crs
+4257 3193 Crs
+3735 2716 Crs
+5505 3880 Crs
+6003 4136 Crs
+5167 3666 Crs
+3706 2821 Crs
+3087 2260 Crs
+3503 2514 Crs
+4552 3330 Crs
+4407 3239 Crs
+4843 3531 Crs
+4823 3517 Crs
+4610 3310 Crs
+3396 2491 Crs
+4549 3447 Crs
+4098 2983 Crs
+4765 3473 Crs
+4939 3590 Crs
+3982 3025 Crs
+5023 3540 Crs
+3454 2688 Crs
+4485 3350 Crs
+5138 3706 Crs
+5515 3887 Crs
+4572 3365 Crs
+5428 3807 Crs
+5268 3767 Crs
+4093 3047 Crs
+3503 2601 Crs
+3764 2807 Crs
+4780 3517 Crs
+4233 3111 Crs
+4180 2923 Crs
+3353 2602 Crs
+5423 3820 Crs
+3208 2450 Crs
+3682 2791 Crs
+4572 3438 Crs
+4175 3085 Crs
+3551 2608 Crs
+4688 3385 Crs
+3619 2706 Crs
+4451 3235 Crs
+4054 3073 Crs
+1955 1580 Crs
+3483 2629 Crs
+5370 3819 Crs
+4398 3391 Crs
+3653 2757 Crs
+3333 2513 Crs
+5428 3884 Crs
+4557 3309 Crs
+4644 3339 Crs
+3406 2591 Crs
+4073 3138 Crs
+4567 3395 Crs
+3319 2610 Crs
+5645 4055 Crs
+4731 3363 Crs
+3217 2489 Crs
+5326 3713 Crs
+5084 3714 Crs
+4514 3367 Crs
+1850 1343 Crs
+4180 3078 Crs
+4310 3037 Crs
+4494 3361 Crs
+4098 2997 Crs
+4141 3055 Crs
+5853 4083 Crs
+2985 2294 Crs
+5713 4124 Crs
+4881 3747 Crs
+3087 2407 Crs
+4151 3096 Crs
+4562 3184 Crs
+4731 3399 Crs
+1568 1368 Crs
+5167 3750 Crs
+3648 2837 Crs
+5017 3560 Crs
+4383 3141 Crs
+4577 3395 Crs
+6245 4361 Crs
+4402 3111 Crs
+4581 3399 Crs
+3000 2356 Crs
+3890 2774 Crs
+4098 2926 Crs
+5041 3649 Crs
+3599 2605 Crs
+4905 3594 Crs
+5341 3769 Crs
+3968 2968 Crs
+2468 1949 Crs
+2879 2135 Crs
+3827 2804 Crs
+4141 3050 Crs
+5916 4206 Crs
+4204 3043 Crs
+5099 3788 Crs
+5210 3628 Crs
+3184 2567 Crs
+4315 3184 Crs
+4504 3371 Crs
+4586 3298 Crs
+4978 3540 Crs
+5288 3680 Crs
+3870 2866 Crs
+4944 3618 Crs
+3948 3000 Crs
+4596 3281 Crs
+3948 2916 Crs
+5534 3955 Crs
+4223 3083 Crs
+4422 3248 Crs
+4886 3589 Crs
+5534 3929 Crs
+4678 3459 Crs
+5196 3758 Crs
+3450 2693 Crs
+2913 2290 Crs
+2497 1888 Crs
+4044 3050 Crs
+2903 2274 Crs
+4978 3674 Crs
+2555 2052 Crs
+5979 4222 Crs
+4833 3446 Crs
+3437 2592 Crs
+5002 3525 Crs
+6255 4357 Crs
+6023 4077 Crs
+4838 3456 Crs
+3546 2704 Crs
+4306 3042 Crs
+6245 4127 Crs
+5863 4150 Crs
+3938 2897 Crs
+4760 3504 Crs
+1850 1382 Crs
+4562 3258 Crs
+5341 3788 Crs
+2816 2323 Crs
+5732 4000 Crs
+4886 3547 Crs
+4398 3174 Crs
+4407 3258 Crs
+4146 3147 Crs
+4107 3037 Crs
+4190 3197 Crs
+4272 3283 Crs
+4398 3157 Crs
+4915 3532 Crs
+5587 3969 Crs
+4833 3491 Crs
+1568 1436 Crs
+4678 3359 Crs
+3611 2585 Crs
+5128 3643 Crs
+4349 3180 Crs
+4828 3600 Crs
+3827 2835 Crs
+4204 3080 Crs
+5084 3593 Crs
+3807 2697 Crs
+3890 2929 Crs
+3512 2806 Crs
+3486 2683 Crs
+4470 3335 Crs
+5244 3727 Crs
+3953 3022 Crs
+5225 3610 Crs
+3498 2673 Crs
+4577 3434 Crs
+5169 3606 Crs
+4649 3296 Crs
+3150 2354 Crs
+3967 2880 Crs
+4978 3577 Crs
+4262 3007 Crs
+4538 3499 Crs
+5321 3812 Crs
+4997 3530 Crs
+3101 2289 Crs
+3125 2235 Crs
+5065 3585 Crs
+3580 2871 Crs
+2332 1956 Crs
+4252 3216 Crs
+4262 3204 Crs
+3087 2290 Crs
+5491 3863 Crs
+4843 3529 Crs
+4136 3055 Crs
+5495 3849 Crs
+5408 3837 Crs
+3845 2783 Crs
+2823 2139 Crs
+4615 3416 Crs
+3358 2537 Crs
+5196 3745 Crs
+4920 3491 Crs
+3493 2736 Crs
+4794 3534 Crs
+3716 2789 Crs
+3991 2942 Crs
+3972 3020 Crs
+5304 3693 Crs
+5491 3799 Crs
+3217 2528 Crs
+4707 3415 Crs
+3367 2566 Crs
+5500 4030 Crs
+4256 3026 Crs
+3957 2955 Crs
+5370 3989 Crs
+1544 1339 Crs
+5471 3746 Crs
+4697 3294 Crs
+3909 2969 Crs
+6260 4346 Crs
+5070 3649 Crs
+5244 3721 Crs
+2439 1919 Crs
+4862 3596 Crs
+4248 3109 Crs
+4638 3355 Crs
+5708 3993 Crs
+4823 3509 Crs
+5708 4063 Crs
+2661 2002 Crs
+4132 3108 Crs
+5341 3770 Crs
+2677 2128 Crs
+5268 3693 Crs
+2685 2081 Crs
+5399 3874 Crs
+4088 2997 Crs
+6139 4269 Crs
+5341 3754 Crs
+5331 3809 Crs
+5128 3705 Crs
+4272 3190 Crs
+5718 4183 Crs
+4470 3189 Crs
+3396 2498 Crs
+5225 3826 Crs
+4364 3234 Crs
+5023 3376 Crs
+4799 3280 Crs
+5800 4070 Crs
+3643 2749 Crs
+6139 4300 Crs
+4533 3275 Crs
+5911 4175 Crs
+4833 3146 Crs
+4079 2985 Crs
+3222 2531 Crs
+3711 2785 Crs
+5336 3680 Crs
+2695 2099 Crs
+3904 2822 Crs
+4954 3516 Crs
+4460 3233 Crs
+4601 3471 Crs
+3735 2843 Crs
+3179 2411 Crs
+2434 2075 Crs
+5902 4159 Crs
+3914 2898 Crs
+4683 3465 Crs
+3953 2992 Crs
+4044 3010 Crs
+5196 3676 Crs
+5873 4138 Crs
+3711 2792 Crs
+2729 2110 Crs
+5645 3981 Crs
+5355 3753 Crs
+3532 2765 Crs
+4523 3263 Crs
+4161 3212 Crs
+4766 3495 Crs
+4151 3003 Crs
+4170 3085 Crs
+3348 2433 Crs
+3396 2777 Crs
+5737 4088 Crs
+3866 2897 Crs
+5215 3809 Crs
+4417 3191 Crs
+5583 3934 Crs
+3953 3047 Crs
+4543 3331 Crs
+5215 3774 Crs
+4156 3278 Crs
+5317 3865 Crs
+5732 4053 Crs
+4035 2736 Crs
+3828 2899 Crs
+3220 2366 Crs
+5167 3679 Crs
+4920 3359 Crs
+4383 3141 Crs
+4364 3153 Crs
+5974 4207 Crs
+5544 3837 Crs
+5505 3836 Crs
+4088 2990 Crs
+5109 3639 Crs
+6221 4317 Crs
+5950 4196 Crs
+4281 3089 Crs
+4373 3228 Crs
+3585 2778 Crs
+5278 3718 Crs
+6192 4313 Crs
+1931 1655 Crs
+4431 3156 Crs
+5337 3745 Crs
+4992 3665 Crs
+4262 3077 Crs
+3943 2888 Crs
+6192 4356 Crs
+4272 3097 Crs
+2826 2179 Crs
+5491 3922 Crs
+1897 1550 Crs
+4456 3273 Crs
+4315 3129 Crs
+6318 4354 Crs
+4485 3301 Crs
+4088 3043 Crs
+3425 2521 Crs
+4107 3001 Crs
+4296 3073 Crs
+4954 3571 Crs
+4856 3414 Crs
+4586 3352 Crs
+5936 4094 Crs
+5500 3900 Crs
+1568 1233 Crs
+5341 3771 Crs
+5660 3922 Crs
+3746 2800 Crs
+4847 3494 Crs
+4915 3390 Crs
+4891 3485 Crs
+3179 2439 Crs
+6274 4397 Crs
+4485 3217 Crs
+5341 3789 Crs
+5041 3595 Crs
+6550 4569 Crs
+3687 2663 Crs
+3493 2810 Crs
+3184 2390 Crs
+5529 3909 Crs
+5621 3998 Crs
+5863 4188 Crs
+3948 2879 Crs
+4815 3595 Crs
+4659 3336 Crs
+5341 3820 Crs
+3525 2722 Crs
+5471 3868 Crs
+3578 2577 Crs
+5645 3987 Crs
+5283 3758 Crs
+5113 3691 Crs
+3866 3072 Crs
+4485 3282 Crs
+3774 2786 Crs
+5060 3521 Crs
+5878 4123 Crs
+3474 2469 Crs
+4315 3242 Crs
+3754 2905 Crs
+4630 3331 Crs
+4896 3542 Crs
+1360 1168 Crs
+4780 3496 Crs
+4847 3411 Crs
+5631 3993 Crs
+3048 2357 Crs
+3184 2536 Crs
+1655 1378 Crs
+4973 3602 Crs
+4552 3287 Crs
+5597 3981 Crs
+4925 3615 Crs
+2182 1917 Crs
+3517 2640 Crs
+5046 3672 Crs
+3479 2593 Crs
+4562 3391 Crs
+4693 3446 Crs
+4789 3436 Crs
+5757 4099 Crs
+5249 3792 Crs
+4731 3409 Crs
+5080 3727 Crs
+3648 2651 Crs
+5331 3782 Crs
+4760 3490 Crs
+3174 2413 Crs
+4373 3074 Crs
+5868 4085 Crs
+5171 3822 Crs
+3759 2927 Crs
+4507 3262 Crs
+4707 3468 Crs
+4615 3293 Crs
+3701 2785 Crs
+2953 2262 Crs
+4944 3515 Crs
+5051 3654 Crs
+3459 2553 Crs
+5244 3714 Crs
+3937 2847 Crs
+3991 3012 Crs
+4175 2984 Crs
+4168 3026 Crs
+3716 2812 Crs
+3087 2282 Crs
+4364 3200 Crs
+5428 3873 Crs
+4025 2933 Crs
+3566 2712 Crs
+4843 3431 Crs
+5118 3607 Crs
+3677 2627 Crs
+4867 3477 Crs
+3599 2759 Crs
+3406 2513 Crs
+3948 2845 Crs
+4499 3308 Crs
+4523 3306 Crs
+5462 3848 Crs
+4451 3082 Crs
+4456 3300 Crs
+5525 3893 Crs
+4369 3157 Crs
+4615 3219 Crs
+5031 3706 Crs
+4992 3556 Crs
+5326 3810 Crs
+3193 2459 Crs
+4780 3559 Crs
+3948 2891 Crs
+1568 1465 Crs
+5120 3575 Crs
+4736 3451 Crs
+4562 3346 Crs
+5389 3856 Crs
+6492 4416 Crs
+3038 2513 Crs
+4402 3267 Crs
+5428 3850 Crs
+3377 2596 Crs
+5960 4048 Crs
+4489 3354 Crs
+5258 3751 Crs
+4436 3189 Crs
+4992 3622 Crs
+3532 2778 Crs
+4422 3346 Crs
+3990 3014 Crs
+3570 2641 Crs
+4349 3242 Crs
+3578 2691 Crs
+4562 3344 Crs
+3173 2384 Crs
+4151 2919 Crs
+3227 2242 Crs
+3503 2675 Crs
+4470 3367 Crs
+4731 3445 Crs
+3514 2620 Crs
+4475 3393 Crs
+4591 3398 Crs
+5099 3630 Crs
+3116 2368 Crs
+4693 3440 Crs
+4794 3369 Crs
+3866 2913 Crs
+4431 3115 Crs
+4978 3568 Crs
+5239 3740 Crs
+3643 2784 Crs
+5980 4170 Crs
+4431 3236 Crs
+5389 3785 Crs
+5341 3757 Crs
+3953 2743 Crs
+3203 2452 Crs
+5239 3747 Crs
+4726 3462 Crs
+4654 3421 Crs
+3952 3014 Crs
+4407 3241 Crs
+3885 2904 Crs
+3909 3093 Crs
+3798 2902 Crs
+5297 3715 Crs
+5525 3690 Crs
+4843 3423 Crs
+5200 3683 Crs
+4025 2980 Crs
+5554 3904 Crs
+3948 2908 Crs
+4639 3335 Crs
+4885 3481 Crs
+3967 2939 Crs
+3585 2719 Crs
+4615 3273 Crs
+3220 2415 Crs
+5437 3764 Crs
+4451 3187 Crs
+5283 3727 Crs
+5897 4185 Crs
+6110 4415 Crs
+3682 2787 Crs
+4054 3009 Crs
+4510 3335 Crs
+5118 3598 Crs
+4364 3252 Crs
+2816 2133 Crs
+4330 3202 Crs
+5051 3767 Crs
+5341 3746 Crs
+5055 3677 Crs
+5142 3723 Crs
+5326 3840 Crs
+4494 3356 Crs
+4688 3225 Crs
+2550 2059 Crs
+4886 3529 Crs
+4132 3172 Crs
+1366 1307 Crs
+2729 2105 Crs
+4992 3535 Crs
+4035 3024 Crs
+3885 2928 Crs
+4252 3200 Crs
+4673 3498 Crs
+5384 3764 Crs
+4896 3547 Crs
+4775 3339 Crs
+4219 3129 Crs
+3367 2595 Crs
+5423 3766 Crs
+4736 3445 Crs
+4310 3035 Crs
+3798 2881 Crs
+5379 3839 Crs
+3957 2937 Crs
+4654 3314 Crs
+4905 3534 Crs
+4470 3337 Crs
+5737 4072 Crs
+2656 2060 Crs
+3242 2372 Crs
+4572 3299 Crs
+1587 1501 Crs
+4436 3389 Crs
+2724 2206 Crs
+3172 2432 Crs
+3451 2722 Crs
+4127 2923 Crs
+4857 3447 Crs
+4427 3234 Crs
+5051 3678 Crs
+4581 3322 Crs
+3967 2942 Crs
+4407 3211 Crs
+4799 3491 Crs
+4475 3259 Crs
+5766 4056 Crs
+2187 1710 Crs
+3570 2678 Crs
+5147 3782 Crs
+5873 4239 Crs
+4441 3230 Crs
+2182 1877 Crs
+5331 3854 Crs
+4073 2933 Crs
+3590 2715 Crs
+4310 3071 Crs
+3493 2682 Crs
+5981 4248 Crs
+3957 3004 Crs
+4833 3482 Crs
+5486 3827 Crs
+3585 2590 Crs
+4944 3534 Crs
+4364 3227 Crs
+4702 3393 Crs
+4233 2959 Crs
+4624 3359 Crs
+3677 2651 Crs
+3899 2818 Crs
+3609 2674 Crs
+2332 1928 Crs
+4557 3363 Crs
+2705 2247 Crs
+5389 3794 Crs
+5302 3704 Crs
+5974 4174 Crs
+3667 2911 Crs
+4262 3112 Crs
+4344 3218 Crs
+4083 3053 Crs
+5239 3646 Crs
+4214 3047 Crs
+5176 3754 Crs
+1878 1656 Crs
+4035 2941 Crs
+5205 3866 Crs
+2550 1977 Crs
+4349 3167 Crs
+4949 3558 Crs
+2579 2092 Crs
+4814 3474 Crs
+4204 3161 Crs
+4654 3338 Crs
+5302 3624 Crs
+4630 3334 Crs
+4683 3470 Crs
+3111 2249 Crs
+3982 2982 Crs
+4693 3481 Crs
+4814 3351 Crs
+3709 2777 Crs
+4983 3577 Crs
+3203 2400 Crs
+4707 3496 Crs
+3561 2721 Crs
+3367 2622 Crs
+3624 2580 Crs
+4199 3083 Crs
+2139 1742 Crs
+4606 3359 Crs
+4678 3288 Crs
+4731 3512 Crs
+3851 2695 Crs
+4814 3429 Crs
+2976 2355 Crs
+5331 3734 Crs
+5699 4055 Crs
+4044 2942 Crs
+5442 3793 Crs
+3517 2781 Crs
+5800 4107 Crs
+4088 3054 Crs
+4238 3091 Crs
+5911 4270 Crs
+5379 3780 Crs
+4673 3289 Crs
+5002 3652 Crs
+5065 3743 Crs
+4784 3396 Crs
+5263 4000 Crs
+4422 3037 Crs
+3716 2715 Crs
+4344 3179 Crs
+4905 3497 Crs
+3527 2641 Crs
+1858 1552 Crs
+3991 2983 Crs
+2187 1802 Crs
+4281 3075 Crs
+5621 3875 Crs
+4828 3453 Crs
+4383 3310 Crs
+2463 2015 Crs
+2589 2021 Crs
+4054 2976 Crs
+5283 3871 Crs
+4983 3561 Crs
+4567 3271 Crs
+2337 1871 Crs
+3943 2900 Crs
+4683 3486 Crs
+4030 3013 Crs
+4731 3322 Crs
+6192 4318 Crs
+5587 3975 Crs
+4760 3486 Crs
+5317 3795 Crs
+3371 2614 Crs
+4726 3304 Crs
+3488 2792 Crs
+6110 4287 Crs
+3933 2845 Crs
+4417 3128 Crs
+4872 3479 Crs
+2821 2151 Crs
+3991 2925 Crs
+4954 3613 Crs
+4431 3227 Crs
+2766 2208 Crs
+4267 3085 Crs
+3440 2489 Crs
+4668 3264 Crs
+3525 2543 Crs
+4978 3633 Crs
+4161 3094 Crs
+3957 2856 Crs
+5587 3940 Crs
+4552 3294 Crs
+2265 1830 Crs
+5379 3867 Crs
+2206 1757 Crs
+6487 4311 Crs
+4649 3344 Crs
+3957 2967 Crs
+4799 3423 Crs
+5462 3926 Crs
+4804 3468 Crs
+5911 4183 Crs
+4315 3142 Crs
+3561 2817 Crs
+3895 2900 Crs
+5017 3625 Crs
+4659 3367 Crs
+3706 2780 Crs
+2361 1786 Crs
+1775 1403 Crs
+3140 2392 Crs
+3053 2319 Crs
+5873 4043 Crs
+4838 3450 Crs
+4731 3414 Crs
+4654 3475 Crs
+2637 2053 Crs
+4252 3076 Crs
+4726 3394 Crs
+4103 3144 Crs
+5041 3605 Crs
+3532 2682 Crs
+5307 3791 Crs
+5104 3687 Crs
+1302 1199 Crs
+2826 2091 Crs
+3866 3056 Crs
+5134 3545 Crs
+3609 2668 Crs
+5544 3952 Crs
+2700 2167 Crs
+4954 3648 Crs
+5670 3982 Crs
+6182 4334 Crs
+3770 2785 Crs
+1921 1573 Crs
+4638 3460 Crs
+5457 3901 Crs
+4190 3141 Crs
+3643 2701 Crs
+5026 3703 Crs
+5109 3718 Crs
+3957 2937 Crs
+4978 3513 Crs
+3428 2502 Crs
+3179 2427 Crs
+5002 3592 Crs
+4422 3299 Crs
+3503 2609 Crs
+4577 3260 Crs
+4364 3368 Crs
+4934 3700 Crs
+4054 2968 Crs
+4156 3008 Crs
+4625 3370 Crs
+3991 2857 Crs
+5118 3595 Crs
+4794 3479 Crs
+4780 3461 Crs
+3764 2808 Crs
+2395 2042 Crs
+4765 3443 Crs
+3846 2689 Crs
+5070 3627 Crs
+5732 4087 Crs
+3890 2777 Crs
+4959 3516 Crs
+3770 2871 Crs
+4127 3188 Crs
+1587 1293 Crs
+4814 3464 Crs
+4098 3036 Crs
+4992 3587 Crs
+2153 1655 Crs
+4093 3018 Crs
+4760 3445 Crs
+5007 3509 Crs
+4209 3228 Crs
+3643 2779 Crs
+4088 2984 Crs
+6265 4330 Crs
+3793 2772 Crs
+5921 4134 Crs
+4838 3484 Crs
+5142 3637 Crs
+5708 3857 Crs
+4296 3110 Crs
+4786 3522 Crs
+4799 3409 Crs
+3624 2839 Crs
+4823 3453 Crs
+4606 3445 Crs
+4528 3290 Crs
+3280 2575 Crs
+3938 3017 Crs
+4223 3074 Crs
+4122 2956 Crs
+3343 2589 Crs
+3372 2588 Crs
+4141 3031 Crs
+4330 3034 Crs
+3116 2467 Crs
+3827 2912 Crs
+4528 3213 Crs
+4190 3102 Crs
+4127 3047 Crs
+4852 3534 Crs
+5389 3839 Crs
+5423 3898 Crs
+5060 3744 Crs
+3087 2346 Crs
+5699 4002 Crs
+4857 3523 Crs
+3957 3118 Crs
+5041 3655 Crs
+4959 3562 Crs
+5834 4098 Crs
+3614 2659 Crs
+3551 2691 Crs
+5645 4010 Crs
+4214 3131 Crs
+4615 3374 Crs
+4043 3065 Crs
+5210 3709 Crs
+5965 4212 Crs
+5191 3624 Crs
+5191 3783 Crs
+3972 2931 Crs
+3793 3066 Crs
+3977 2865 Crs
+4460 3179 Crs
+4615 3283 Crs
+3193 2428 Crs
+5070 3574 Crs
+4093 3106 Crs
+3866 2920 Crs
+4992 3490 Crs
+5728 3893 Crs
+2685 2094 Crs
+4659 3410 Crs
+4760 3538 Crs
+4973 3525 Crs
+1664 1379 Crs
+3474 2468 Crs
+2269 1923 Crs
+3672 2915 Crs
+3179 2337 Crs
+4997 3592 Crs
+3125 2268 Crs
+5911 4159 Crs
+4789 3500 Crs
+3319 2590 Crs
+5099 3656 Crs
+4180 3168 Crs
+6376 4135 Crs
+4601 3299 Crs
+5012 3587 Crs
+3870 3099 Crs
+4828 3507 Crs
+4736 3366 Crs
+5196 3701 Crs
+4204 3026 Crs
+3000 2331 Crs
+4431 3199 Crs
+4334 3117 Crs
+3716 2720 Crs
+4364 3174 Crs
+3488 2524 Crs
+3082 2491 Crs
+5186 3714 Crs
+2221 1872 Crs
+3866 2820 Crs
+4291 3120 Crs
+4886 3396 Crs
+5317 3783 Crs
+4161 3057 Crs
+5167 3697 Crs
+5587 4043 Crs
+3716 2699 Crs
+2782 2130 Crs
+4431 3143 Crs
+4954 3546 Crs
+4959 3448 Crs
+1665 1546 Crs
+2766 2130 Crs
+4552 3332 Crs
+4973 3604 Crs
+1921 1501 Crs
+5302 3731 Crs
+4286 3047 Crs
+4127 3195 Crs
+4978 3457 Crs
+5094 3584 Crs
+3517 2688 Crs
+5196 3720 Crs
+3912 2821 Crs
+3812 2856 Crs
+4765 3431 Crs
+4833 3406 Crs
+3590 2558 Crs
+5670 4087 Crs
+4514 3305 Crs
+3517 2655 Crs
+5960 3953 Crs
+4649 3384 Crs
+4814 3435 Crs
+5128 3639 Crs
+2734 2145 Crs
+5017 3624 Crs
+5084 3601 Crs
+4219 3077 Crs
+4562 3253 Crs
+4161 3039 Crs
+6260 4359 Crs
+3435 2641 Crs
+4707 3489 Crs
+3048 2310 Crs
+5138 3675 Crs
+4712 3458 Crs
+5109 3693 Crs
+5297 3862 Crs
+5331 3816 Crs
+4054 2922 Crs
+6073 4340 Crs
+5495 3828 Crs
+4838 3471 Crs
+3793 2936 Crs
+2245 1795 Crs
+2439 1994 Crs
+6269 4339 Crs
+1703 1637 Crs
+3130 2348 Crs
+3348 2586 Crs
+5215 3723 Crs
+4441 3153 Crs
+4610 3477 Crs
+4433 3218 Crs
+5297 3823 Crs
+6284 4183 Crs
+5355 3821 Crs
+3725 2851 Crs
+4422 3159 Crs
+4673 3294 Crs
+3991 2948 Crs
+1544 1381 Crs
+4393 3172 Crs
+4433 3284 Crs
+5510 3966 Crs
+3488 2618 Crs
+4576 3300 Crs
+4101 2975 Crs
+1703 1536 Crs
+4243 3003 Crs
+4456 3279 Crs
+4315 3235 Crs
+4954 3632 Crs
+2134 1708 Crs
+5665 3883 Crs
+5317 3821 Crs
+4794 3432 Crs
+4668 3380 Crs
+3367 2512 Crs
+4572 3276 Crs
+5065 3564 Crs
+3793 2738 Crs
+4320 3147 Crs
+3957 2865 Crs
+5911 4250 Crs
+4146 3165 Crs
+4799 3433 Crs
+3362 2634 Crs
+3333 2423 Crs
+4751 3424 Crs
+5142 3655 Crs
+3953 3035 Crs
+4417 3127 Crs
+4364 3176 Crs
+5118 3766 Crs
+3754 2712 Crs
+4146 3076 Crs
+4446 3129 Crs
+3376 2508 Crs
+3101 2481 Crs
+4934 3444 Crs
+4591 3365 Crs
+4388 3154 Crs
+4132 3032 Crs
+3745 2911 Crs
+4954 3580 Crs
+3711 2730 Crs
+3048 2342 Crs
+4789 3436 Crs
+4044 2993 Crs
+5331 3773 Crs
+5317 3801 Crs
+5529 3994 Crs
+5060 3597 Crs
+2468 1903 Crs
+5902 4116 Crs
+3140 2395 Crs
+4659 3312 Crs
+4451 3214 Crs
+4654 3450 Crs
+4722 3322 Crs
+2240 1762 Crs
+5341 3877 Crs
+4978 3614 Crs
+3938 2951 Crs
+3556 2658 Crs
+1404 1269 Crs
+5612 3887 Crs
+5587 3951 Crs
+5684 3981 Crs
+2434 1969 Crs
+4905 3563 Crs
+5408 3859 Crs
+4814 3397 Crs
+2517 2161 Crs
+3295 2485 Crs
+3953 3041 Crs
+4857 3422 Crs
+5263 3756 Crs
+4252 3139 Crs
+4093 3157 Crs
+3919 2811 Crs
+4364 3211 Crs
+4780 3522 Crs
+4136 3116 Crs
+5945 4135 Crs
+4456 3289 Crs
+3164 2442 Crs
+5133 3663 Crs
+1857 1527 Crs
+3870 2758 Crs
+4668 3372 Crs
+5046 3541 Crs
+4702 3416 Crs
+2685 2036 Crs
+3687 2749 Crs
+3793 2784 Crs
+3048 2420 Crs
+3691 2742 Crs
+3435 2523 Crs
+3116 2413 Crs
+4954 3672 Crs
+3967 2897 Crs
+5911 4133 Crs
+4093 2955 Crs
+5312 3776 Crs
+2139 1671 Crs
+4910 3581 Crs
+3614 2874 Crs
+4127 3059 Crs
+4161 3174 Crs
+3387 2505 Crs
+4122 3040 Crs
+5191 3680 Crs
+5317 3796 Crs
+3551 2708 Crs
+3740 2763 Crs
+3479 2586 Crs
+2821 2291 Crs
+4789 3546 Crs
+5529 3923 Crs
+4301 3076 Crs
+4581 3323 Crs
+4141 3027 Crs
+4686 3354 Crs
+3353 2574 Crs
+4146 2958 Crs
+5699 4005 Crs
+4992 3606 Crs
+3691 2844 Crs
+4591 3322 Crs
+5051 3629 Crs
+5152 3806 Crs
+2973 2262 Crs
+3677 2826 Crs
+3991 2873 Crs
+4876 3481 Crs
+2555 2102 Crs
+2739 2049 Crs
+6192 4288 Crs
+3488 2694 Crs
+4968 3510 Crs
+1747 1469 Crs
+5244 3737 Crs
+3140 2437 Crs
+5133 3588 Crs
+5263 3661 Crs
+4422 3210 Crs
+3508 2793 Crs
+5317 3869 Crs
+1404 1371 Crs
+2023 1608 Crs
+4620 3322 Crs
+3174 2367 Crs
+4947 3539 Crs
+2526 1999 Crs
+4073 2958 Crs
+4601 3341 Crs
+3740 2789 Crs
+4016 2947 Crs
+4170 3039 Crs
+4601 3271 Crs
+4753 3343 Crs
+3208 2526 Crs
+4473 3231 Crs
+3677 2745 Crs
+5989 4228 Crs
+5375 3834 Crs
+3856 2820 Crs
+4499 3376 Crs
+5621 4023 Crs
+5389 3827 Crs
+3537 2900 Crs
+5428 3756 Crs
+4103 2957 Crs
+4219 2993 Crs
+5520 3832 Crs
+4025 2986 Crs
+4180 3050 Crs
+3599 2668 Crs
+3658 2731 Crs
+4799 3534 Crs
+4820 3494 Crs
+3798 2859 Crs
+3237 2471 Crs
+2845 2311 Crs
+4949 3539 Crs
+2463 1998 Crs
+5853 4133 Crs
+5331 3766 Crs
+5017 3594 Crs
+5002 3539 Crs
+4954 3569 Crs
+5022 3615 Crs
+3217 2461 Crs
+% End plot #2
+2.000 UL
+LTb
+LCb setrgbcolor
+1.000 UL
+LTB
+LCb setrgbcolor
+1036 4759 N
+0 -3863 V
+5659 0 V
+0 3863 V
+-5659 0 V
+Z stroke
+1.000 UP
+1.000 UL
+LTb
+LCb setrgbcolor
+stroke
+grestore
+end
+showpage
+%%Trailer
+%%DocumentFonts: Helvetica

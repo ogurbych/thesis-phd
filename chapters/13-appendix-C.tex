@@ -1,0 +1,51 @@
+\section{Додаток В. ПРОГРАМНИЙ КОД ТЕХНОЛОГІЇ ГЕНЕРУВАННЯ МОЛЕКУЛ-КАНДИДАТІВ У ЛІКАРСЬКІ РЕЧОВИНИ}
+\label{append:generator}
+
+\subsection{Підготовка даних}
+\lstinputlisting[language=Python]{source_code/generator/data_prep/embeddings.py}
+\lstinputlisting[language=Python]{source_code/generator/data_prep/smiles.py}
+
+\subsection{Архітектура автоенкодеру}
+\lstinputlisting[language=Python]{source_code/generator/ae/autoencoder.py}
+
+\subsection{Конфігурація гіперпараметрів автоенкодеру}
+\lstinputlisting[language={}]{source_code/generator/ae/train_config.yaml}
+
+\subsection{Алгоритм для тренування автоенкодеру}
+\lstinputlisting[language=Python]{source_code/generator/ae/training.py}
+
+\subsection{Архітектура класифікатору}
+\lstinputlisting[language=Python]{source_code/generator/c2f/classifier.py}
+
+\subsection{Конфігурація гіперпараметрів класифікатору}
+\lstinputlisting[language={}]{source_code/generator/c2f/train_config.yaml}
+
+\subsection{Алгоритм для тренування класифікатору}
+\lstinputlisting[language=Python]{source_code/generator/c2f/training.py}
+
+\subsection{Архітектура регресійної моделі}
+\lstinputlisting[language=Python]{source_code/generator/e2f/regressor.py}
+
+\subsection{Конфігурація гіперпараметрів регресійної моделі}
+\lstinputlisting[language={}]{source_code/generator/e2f/train_config.yaml}
+
+\subsection{Алгоритм для тренування регресійних моделей}
+\lstinputlisting[language=Python]{source_code/generator/e2f/training.py}
+
+\subsection{Архітектура моделі для виправлення помилок}
+\lstinputlisting[language=Python]{source_code/generator/seq-to-seq/seqtoseq.py}
+
+\subsection{Конфігурація гіперпараметрів моделі для виправлення помилок}
+\lstinputlisting[language={}]{source_code/generator/seq-to-seq/train_config.yaml}
+
+\subsection{Тренування моделі для виправлення помилок структур}
+\lstinputlisting[language=Python]{source_code/generator/seq-to-seq/training.py}
+
+\subsection{Клас у якому зібрані усі елементи каскаду моделей}
+\lstinputlisting[language=Python]{source_code/generator/pipeline/pipeline.py}
+
+\subsection{Генерування нових молекул-кандидатів у лікарські речовини}
+\lstinputlisting[language=Python]{source_code/generator/generate_new_structures.py}
+
+\subsection{Передбачення властивостей нових молекул-кандидатів у лікарські речовини}
+\lstinputlisting[language=Python]{source_code/generator/predict_properties.py}

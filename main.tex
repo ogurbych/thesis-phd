@@ -1,0 +1,75 @@
+\documentclass[a4paper,14pt]{extarticle}
+
+\usepackage{setup}
+
+\begin{document}
+
+% Титульна сторінка
+\input{chapters/1-title-page}
+\clearpage
+
+% Анотація
+\input{chapters/2-annotation}
+\clearpage
+
+% Зміст
+\renewcommand{\contentsname}{\centering ЗМІСТ}
+\tableofcontents
+\thispagestyle{empty}
+\clearpage
+
+% Перелік умовних позначень
+\input{chapters/3-abbreviations.tex}
+\clearpage
+
+% Вступ
+\input{chapters/4-introduction.tex}
+\clearpage
+
+% Розділ 1 - Огляд літератури
+\input{chapters/5-ch1-lit-review.tex}
+\clearpage
+
+% Розділ 2 - Афінність
+\input{chapters/6-ch2-affinity.tex}
+\clearpage
+
+% Розділ 3 - Вихід хімічної реакції
+\input{chapters/7-ch3-yield.tex}
+\clearpage
+
+% Розділ 4 - Генерація
+%\input{chapters/8-ch4-generation.tex}
+%\clearpage
+
+% Розділ 5 - Drug Discovery data platform
+%\input{chapters/9-ch5-drug-discovery-data-platform.tex}
+%\clearpage
+
+% Висновки
+%\input{chapters/10-conclusions.tex}
+%\clearpage
+
+
+
+\printbibliography[heading=bibintoc, title={СПИСОК ВИКОРИСТАНИХ ДЖЕРЕЛ}]
+
+
+% Усе що далі - Додатки
+%\appendix
+%\renewcommand{\thesection}{\Roman{section}}
+%\renewcommand{\thesubsection}{\roman{subsection}}
+
+% Додаток А - affinity
+%\input{chapters/11-appendix-A}
+%\clearpage
+
+% Додаток Б - yield
+%\input{chapters/12-appendix-B}
+%\clearpage
+
+% Додаток В - generator
+%\input{chapters/13-appendix-C}
+%\clearpage
+
+\end{document}

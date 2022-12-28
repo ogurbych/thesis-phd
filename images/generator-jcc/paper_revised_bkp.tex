@@ -1,0 +1,974 @@
+\documentclass[12pt]{article}
+
+\setlength{\oddsidemargin}{0in}
+\setlength{\textwidth}{6.5in}
+\setlength{\topmargin}{-0.5in}
+\setlength{\textheight}{9in}
+
+\newenvironment{wileykeywords}{\textsf{Keywords:}\hspace{\stretch{1}}}{\hspace{\stretch{1}}\rule{1ex}{1ex}}
+
+\usepackage{amsmath,amssymb}
+\usepackage{graphicx}
+\usepackage{color}
+\usepackage{dcolumn}
+\usepackage{bm}
+\usepackage[numbers,super,comma,sort&compress]{natbib}
+\usepackage{hyperref}
+
+\definecolor{background-color}{gray}{0.98}
+
+\title{Towards efficient generation, correction, and properties control of unique drug-like structures}
+\author{Maksym Druchok\footnote{SoftServe, Inc., 2d Sadova Str., 79021 Lviv, Ukraine}~\footnote{Institute for Condensed Matter Physics, 1 Svientsitskii Str., 79011 Lviv, Ukraine}, Dzvenymyra Yarish\footnotemark[1] \\ Oleksandr Gurbych\footnotemark[1], Mykola Maksymenko\footnotemark[1]}
+
+\begin{document}
+
+\maketitle
+
+\begin{abstract}
+Efficient design and screening of the novel molecules is a major challenge in drug and material design. This paper focuses on a multi-stage pipeline in which several deep neural network models are combined to map discrete molecular representations into continuous vector space to later generate from it new molecular structures with desired properties. Here, the Attention-based Sequence-to-Sequence model is added to ``spellcheck'' and correct generated structures while the oversampling in the continuous space allows generating candidate structures with desired distribution for properties and molecular descriptors even for a small reference datasets. We further use computer simulation to validate the desired properties in the numerical experiment. With the focus on the drug design such a pipeline allows generating novel structures with a control of Synthetic Accessibility Score and a series of 
+%%% !!! REVISED
+%ADME 
+%%% !!! REVISED
+metrics that assess the drug-likeliness.
+%%% !!! REVISED
+Our code is available at
+\href{https://github.com/SoftServeInc/novel-molecule-generation}{https://github.com/SoftServeInc/novel-molecule-generation}.
+%%% !!! REVISED
+\end{abstract}
+
+\begin{wileykeywords}
+molecular design, machine learning, deep neural networks, autoencoder.
+\end{wileykeywords}
+
+\clearpage
+
+\begin{figure}[h]
+\centering
+\colorbox{background-color}{
+\fbox{
+\begin{minipage}{1.0\textwidth}
+%\includegraphics[width=50mm,height=50mm]{cc.eps} % Pick only one of the two styles by uncommenting the corresponding \includegraphics
+%\includegraphics[width=110mm,height=20mm]{cc.eps}
+\includegraphics[width=110mm]{Pipeline-gen_TOC.eps}
+\\
+We suggest a pipeline consisting of several artificial neural networks for mapping a space of chemical compounds. Having the space mapped, one can generate chemical structures and predict their physical-chemical profile to select the compounds with desired properties. The pipeline also allows assessing the drug-likeness and synthetic accessibility score.
+\end{minipage}
+}}
+
+\end{figure}
+
+% makes references listed with 1., 2., etc.  
+  \makeatletter
+  \renewcommand\@biblabel[1]{#1.}
+  \makeatother
+
+\bibliographystyle{apsrev}
+
+\renewcommand{\baselinestretch}{1.5}
+\normalsize
+
+\clearpage
+
+\section*{\sffamily \Large INTRODUCTION}
+
+Designing new materials is often a challenging, resourceful, and time-consuming endeavor~\cite{Dickson2004,Jahan2010,Schuhmacher2016}. 
+In particular, drug development is a step-wise, iterative process involving certain necessary stages: discovery and research, development, regulatory approval, only then followed by production and marketing.
+Typically, it takes from 10 to 15 years from initial idea to a final approval and commercial distribution~\cite{Babiarz2008,Petrova2014}.
+Such a timeline is mostly defined by difficulties with finding and evaluating appropriate drug candidates that will successfully pass clinical studies.
+The material science explored just a tiny piece of a space of potential compounds: it is estimated that only about 10$^8$ of small drug-like molecules~\cite{Kim2016} have been synthesized so far out of more than 10$^{60}$ possible ones~\cite{Kirkpatrick2004}.
+Today, synthesis of new candidates requires increased investments in R\&D studies~\cite{Webb2017}, mainly due to increased complexity of the search in this exponential space. 
+
+Lately, we witnessed the number of successful applications of machine learning (ML) in many domains~\cite{LeCunn2015}. While most of the interest comes from advances in Deep Neural Networks (DNNs) for speech recognition and computer vision, the universality of these methods in learning the representations of data allows sufficient widening of the areas of potential impact, including applications to scientific problems~\cite{Goh2017,Miotto2018}. 
+
+In this respect, chemical and pharmaceutical industries reveal a substantial interest in machine learning approaches aiding on the increase in efficiency of novel materials design~\cite{Schneider2018,Bostrom2018,Butler2018}. As a new milestone reached, it is worth mentioning a recent study by Zhavoronkov~\textit{et al.}~\cite{Zhavoronkov2019} reporting an ML-driven development of inhibitor candidates in just \textbf{21} days, which unprecedentedly shortens the pre-clinical phase.
+
+\subsection*{\sffamily \large Machine learning for material design}
+
+The material science operates on different levels of abstraction, from the atomic scale to more coarse-grained ones, such as classical molecular or thermodynamic scales~\cite{Steinhauser2009}. This implies a different set of computational and theoretical tools being used at each of them. Here, recent advances in ML allow tackling multiple problems from the approximation of complex functions or quantum wave-functions to the prediction of properties, phase transitions, and temporal dynamics~\cite{Behler2010,Ghasemi2015,Schutt2017,Carrasquilla2017,Xie2018,Ryan2018,Amabilino2019,Bock2019}.
+
+At the atomic level, DNNs are used to approximate quantum mechanical computations, such as atomic/molecular parameters in all-particle microscopic simulations~\cite{Behler2010,Haghighatlari2019},  decomposing cluster energies or predict next simulation step instead of CPU-costly traditional routines, hence, speeding up the sampling~\cite{Chiriki2016,Shen2018,Jindal2018,Kondor2018,Schutt2018,Perez2018}. Recently, a few simulation packages already incorporated these approaches into their computational tools~\cite{Herr2018,Yao2018,Wang2018,Zhang2017-1,Zhang2018-1,Zhang2018-2}.
+
+At the physical chemistry level, DNNs deal with the generalization of more coarse-grained features~\cite{Goh2017}. Quantitative Structure-Activity/Property Relationship~(QSAR) models relate structure descriptors of compounds with their physical/chemical properties, such as solubility in water or organic solvents, melting point, solvation energies, etc.~\cite{Lusci2013,Dahl2014,Pyzer-Knapp2015}.
+The latter ability to use machine learning for linking structure with a property is interesting from biophysics and physiology perspectives to address drug-likeliness and ADME (Absorption, Distribution, Metabolism, Excretion) or ADMET (if Toxicity is also considered) scores of a particular compound. In this case, the focus is on a set of properties predicting binding affinity, biodegradability, and toxicity of compounds~\cite{Alipanahi2015,Wallach2015,Mayr2016,Bjerrum2017,Sharma2017,Kearnes2017,Jimenez2018,Goh2018-4,Goh2018-2,Stahl2018}.
+A kind of ``golden standard'' in 
+%%% !!! REVISED
+%%% !!! Before
+%ADME 
+%%% !!! After
+drug-likeness
+%%% !!! REVISED
+screening is a so-called \textit{the rule of five}, suggested by a study of Lipinski~\textit{et al.}~\cite{Lipinski2001}, or its close variations~\cite{Ghose1999,Egan2000,Muegge2001,Veber2002}, allowing pharma-industry considerably shrink a screening pool of drug-candidates at the discovery stage.
+
+In ML methods dealing with molecular structures, the crucial step is the efficient representation of the structural data. The above-mentioned approaches use different variations of input data: graphs, fingerprints, descriptors, mixed fingerprint-descriptor models (see, for example, Ref.~\cite{Sharma2017}), one-line notations (such as SMILES -- Simplified Molecular Input Line Entry Specification). Treating the latter string representations of molecules as a stand-alone language can unlock a substantial number of possible applications of natural language processing methods to chemistry-related problems, including the generation of new compounds~\cite{Segler2018, Lobato2017}. 
+In Refs.~\cite{Goh2018-1,Goh2018-3} SMILES strings are converted into 2D structure images, and then fed into DNNs. 
+A similar approach to use 2D structure images as inputs is also exploited in Ref.~\cite{Kuzminykh2018}. 
+
+Methods based on graph neural networks (see, for example, recent reviews~\cite{Wu2019,Zhou2019} and the references therein) can directly exploit the graph representation of molecules. Such representation is a natural choice for studies of molecular structures, interactions, and synthesis~\cite{Kearnes2016}. In particular, graph convolution networks are under consideration in Refs.~\cite{Kearnes2016,Duvenaud2015}, where molecular graphs are used to predict solubility, toxicity, and other properties of compounds.
+Ref.~\cite{You2019} unites graph representations with adversarial training and reinforcement learning to guide the process of molecular design towards the outputs with desired properties. 
+Ref.~\cite{Fout2017} uses graph neural networks for protein interface predictions.
+The study by Zitnik~\textit{et al.}~\cite{Zitnik2018} engages graph convolutional networks to model polypharmacy side effects by examining multirelational drug-drug links.
+A generative network MolGAN for molecular graphs is suggested in Ref.~\cite{Cao2018}.
+
+Recent advances of Deep Learning to a large extent concern various applications of Generative Adversarial Networks~(GANs) and other examples of deep generative models able to generate or reconstruct data from a given distribution~\cite{Goodfellow2014,Creswell2018}. In the context of molecular data, this opens a route for the synthesis of novel structures with given properties (see, for example, a review by J{\o}rgensen~\textit{et al.}~\cite{Jorgensen2018}). In Refs.~\cite{Kuzminykh2018,Gomez-Bombarelli2017}, the Autoencoder (AE) or Variational Autoencoder (VAE) architectures are used to map discrete SMILES strings into a continuous space. A scan in such space allows generating unseen structures that can be decoded back to SMILES strings. In recent studies, a number of other deep generative models were explored to improve the quality of continuous representations, reduce reconstruction errors, and assess the performance of different models~\cite{Jorgensen2018, Kadurin2017,Putin2018}. 
+A study introducing generative adversarial autoencoder is reported in Ref.~\cite{Blaschke2018} -- the authors tested different architectures for structure generation and inverse QSAR mapping (sampling new structures with applied activity constraints).
+The detailed discussion on the problem of ``chemical space'' and reconstruction from embeddings is presented in a recent study of Bjerrum and Sattarov~\cite{Bjerrum2018}. 
+A GAN-based model by Guimaraes~\textit{et al.}~\cite{Guimaraes2018} adversarially learns to output SMILES strings, optimizing them towards chemical metrics. 
+
+Note that despite the continuous nature of the autoencoder latent space and infinite possibilities of choosing arbitrary latent vectors, not all vectors correspond to proper SMILES strings. Some of these vectors might decode to chemically incorrect SMILES strings, while others (even ``grammatically'' correct)  may correspond to unstable compounds.
+%Hence, an additional post-processing and analysis over the decoded strings are needed~\cite{Gomez-Bombarelli2017}.
+%%% !!! REVISED
+%%% !!! Moved from Methodology
+A successful attempt to tackle this issue was made in Ref.~\cite{Lobato2017}, where the plain VAE is replaced with the Grammar VAE. The main idea is to convert SMILES strings into parse trees from the predefined context-free grammar and train the model on them. While this setting substantially increases the number of valid SMILES strings in the output, it does not spot the errors, which could not be identified without context (i.e., when a ringbond is not opened and closed by the same digit, starting with ‘1’ -- like in benzene ‘c1ccccc1’~\cite{Lobato2017}). Ref.~\cite{Dai2018} extended the idea of SMILES grammar by enriching it with attributes which add some context awareness to the model.
+%%% !!! REVISED
+
+\subsection*{\sffamily \large Focus of this study}
+
+In the above subsection, we reviewed a current state of ML-assisted approaches in cheminformatics, making an accent on the importance of latent space representation, the issues with incorrect structures, and property control of synthesized compounds, which are decoded from the points in the latent space. These issues may become particularly crucial when the reference datasets are small and the end-to-end learning of the full pipeline is not possible.
+
+This paper presents a practical multi-stage pipeline in which several models are trained on specific tasks and large open datasets. We introduce a number of pre- and postprocessing steps to enhance the quality and success rate of generated molecules. Importantly, for the generation task, this pipeline allows working with comparably smaller reference datasets. To this end, such a pipeline covers substantial part of the early-stage drug discovery, from proposing a new structure to 
+%%% !!! REVISED
+%%% !!! Before
+%ADMET filtering
+%%% !!! After
+predicting physical-chemical properties
+%%% !!! REVISED
+and confirming them in numerical simulation (see Fig.~\ref{fig:pipe-gen}). 
+
+First, we use a common Autoencoder architecture allowing to map discrete SMILES strings into continuous latent space~\cite{Hinton1993,Kingma2014}. We show that the size of the dataset plays a crucial role in achieving higher generalization and reconstruction quality.
+As datasets with the labeled properties may often be of limited size, instead of end-to-end learning, we train separate models on a number of tasks: reconstruction of structures, error correction, and prediction of properties.   
+
+To increase the number of valid generated structures, we introduce an oversampling step allowing to generate new points in the latent space based on the limited number of the reference ones. An additional step includes the Attention-based Sequence-to-Sequence model to correct errors in generated notations.
+
+To assess the quality of resulting structures, we introduce a post-processing step allowing to compute properties of the generated molecules directly from the structure. These extra steps provide a comparative analysis over scaffolds, fingerprints, descriptors, and functional groups to assess the quality of the generated molecules. We confirm that generated unique SMILES have a similar distribution of structural features and molecular descriptors.
+
+%
+\begin{figure}
+\begin{center}
+\includegraphics[clip=true,width=0.98\textwidth]{Pipeline-gen.eps}
+\caption{The proposed system covers multiple steps of the early-stage drug discovery. Datapoints are generated directly in continuous space with regards to the reference dataset with immediate assessment of properties. The SMILES is decoded, corrected, and 
+%%% !!! REVISED
+%%% !!! Before
+% passes ADMET filter and finally basis property is confirmed in molecular dynamics simulation.
+%%% !!! After
+screened by a drug-likeness filter and molecular dynamics simulation.
+%%% !!! REVISED
+}
+\label{fig:pipe-gen}
+\end{center}
+\end{figure}
+%
+We also went further with such an assessment by performing a computer simulation at all-atom level. This simulation modelled a set of aqueous solutions of one of newly generated compounds at different concentrations. This part of the study is intended to be a computer experiment instead of the real one and serves as a sanity check of the aqueous solubility prediction. The general pipeline is shown in Fig.~\ref{fig:pipe-gen}. Below, we discuss the pipeline in more detail.
+
+
+\section*{\sffamily \Large METHODOLOGY}
+\label{sec:architecture}
+
+In the core of our architecture is the idea of having a continuous space to represent small organic molecules. To create such mapping, we use the Autoencoder (AE) network, consisting of two subnets – Encoder and Decoder, as shown in Fig.~\ref{fig:architecture}.
+%
+\begin{figure}
+\begin{center}
+\includegraphics[clip=true,width=0.8\textwidth]{Architecture.eps}
+\caption{The system architecture consists of the generative part (encoder and decoder), the error correction model (Seq-to-Seq), a set of properties predictors, and the sampler of new datapoints in the embedding space.}
+\label{fig:architecture}
+\end{center}
+\end{figure}
+%
+The mapped embedding space allows one to continuously change representation vector in order to sample new candidate molecular structures. 
+
+The predictors models take embedding vector as input to predict a set of metrics (further we discuss a prediction of aqueous solubility). 
+Finally, we add an Attention-based Sequence-to-Sequence model with Long Short-Term Memory cells to ``spell-check'' possible errors in the generated notations. 
+ 
+\subsection*{\sffamily \large Molecular representations}
+\label{subsec:mrepr}
+
+There exist various chemical representations helping encode spatial molecular structures by compact one-line notations; the most popular among them are SMILES.
+The SMILES form carries all the necessary information to calculate most of the 
+%%% !!! REVISED
+%%% !!! Before
+%ADME 
+%%% !!! After
+drug-likeness
+%%% !!! REVISED
+metrics (H-bond donors, acceptors, molecular weight, etc.), except lipophilicity logP and aqueous solubililty logS.
+%
+\begin{figure}
+\begin{center}
+\includegraphics[clip=true,width=0.22\textwidth]{vitaminC_3a.eps}
+\includegraphics[clip=true,width=0.75\textwidth]{vitaminC_3b.eps}
+\caption{Ascorbic acid as molecular formula, SMILES string, one-hot matrix, and a spatial structure of a molecule represented by sticks. Carbons in the 3D representation are shown in gray, oxygens -- in red, hydrogens -- in white.}
+\label{fig:vitC}
+\end{center}
+\end{figure}
+%
+A SMILES string itself cannot be fed into neural network and needs to be expressed in a numerical form.
+It is convenient to represent categorical data (like SMILES elements) via so-called one-hot encoding which in the case of SMILES is a matrix (\textit{N} by \textit{M}) of 0’s and 1’s. \textit{N} is a size of dictionary of valid SMILES elements (like C, c, @, O, brackets, etc.), while \textit{M} runs over the characters of the SMILES string.
+One such example is illustrated in Fig.~\ref{fig:vitC}, where a spatial representation of ascorbic acid (also well known as vitamin C) along with its molecular formula, SMILES string, and one-hot matrix are shown.
+We consider the SMILES strings not longer than 60 elements applying zero-padding for the shorter ones. We also limited the dictionary size to only the elements encountered within the train and evaluation datasets (found 58 unique elements).
+
+\subsection*{\sffamily \large What datasets are available}
+
+In this research, we use the eMolecules database~\cite{eMolecules} -- a set of commercially distributed chemicals -- as a large list of valid SMILES strings to train Autoencoder. 
+
+For the property prediction, we focus on the aqueous solubility and compiled our dataset from a series of open sets published by Huuskonen~\cite{Huuskonen2000}, Hou \textit{et~al.}~\cite{Hou2004}, Delaney~\cite{Delaney2004}, and Mitchell~\cite{Mitchell}. Additionally, the overall solubility dataset was extended by transforming SMILES strings to a canonical form, which in total yielded $\approx$4300 solubility labels for SMILES strings not longer than 60 elements. All solubilities are presented in the form of the so-called log solubility -- logS, which is the decimal logarithm of a maximal soluble concentration of solute in water, expressed in mol/L. 
+
+Public datasets often combine the data obtained in different laboratories by different techniques. This might sufficiently limit the quality of the data as a good training set. Regarding the solubility  prediction case, it is instructive to review a solubility challenge and discussion of its results in Refs.~\cite{Llinas2008,Hopfinger2009}.
+
+
+\subsection*{\sffamily \large Model design}
+
+We decided to use a fully deterministic Autoencoder. 
+%%% !!! REVISED
+The design of the Autoencoder was shaped during a series of grid-search experiments.
+The Autoencoder architecture was tuned by changing the number of layers (from 4 to 12) and their types (fully connected and convolutional).
+The number of neurons in each fully connected~(FC) layer varied from 2 (at the bottleneck layer uniting Encoder and Decoder parts) to 3500 at the Encoder/Decoder hidden layers.
+The number of convolutional layers varied from 2 to 10 with different number and shapes of filters as well.
+The addition of convolutional layers improved the performance of the Autoencoder in comparison to the one based on purely fully connected layers.
+The experiments with activation functions (sigmoid, ReLU, PReLU) favored ReLU, except the sigmoid activation at the output layer.
+We also tested the application of dropout, however, the optimal performance was achieved without it.
+Further, we discuss the final architecture of the Autoencoder (see APPENDIX and Fig.~\ref{fig:autoencoder} therein for the detailed architecture).
+%%% !!! REVISED
+The Encoder, first part of the Autoencoder, consists of four convolution layers, followed by a fully connected layer. The output of the Encoder is considered as a latent SMILES representation. The Decoder, second part of the Autoencoder, is aimed to decode latent representations back to original SMILES strings. It, symmetrically, consists of an FC layer and four convolutional ones. 
+
+The Predictor takes the latent representation as an input and is trained to match it against the aqueous solubility dataset. The Predictor consists of four residual blocks and four FC layers as shown in Fig.~\ref{fig:predictor} in APPENDIX.
+The Predictor's layers gradually decrease their size and the last one outputs a single number, which is considered as a solubility prediction. 
+
+We used the ADAM optimizer for training both the Autoencoder and Predictor, adjusting only the learning rate within the range of $10^{-3} \div 10^{-5}$.
+In the case of the Autoencoder, optimization was aimed to minimize the loss function in the binary cross entropy form. The Predictor's loss function is formulated as a mean square error.
+The Autoencoder is considered to be properly designed and trained if its inputs and outputs mutually coincide on a high rate, while the Predictor's aim is to reproduce solubility.
+Notably, the above scheme allowed us to build other predictors on top of the existing latent space and predict other properties in parallel to the aqueous solubility. 
+
+
+\subsection*{\sffamily \large Oversampling in the continuous space for the new structures}
+\label{subsec:newmol}
+
+The particular aim of this study is in the generation of new compounds. The above architecture allows operating with discrete SMILES notations in a continuous latent space giving infinite possibilities of choosing arbitrary vectors in this space. This may lead to either correct chemical structures, or structures that are chemically incorrect or difficult to synthesize. Keeping this in mind, we approach the problem not by a simple random selection of latent vectors, but by using ``smarter'' linear combinations of vectors belonging to existing (correct) structures.
+
+Indeed, the random selection of vectors yields almost 100\% faulty result.
+Therefore, we used the SMOTE (Synthetic Minority Oversampling Technique) approach~\cite{Chawla2002} adopting its implementation from the Imblearn library~\cite{Lemaitre2017}.
+%%% !!! REVISED
+%%% !!! Before
+%In particular, new samples are generated with the algorithm, which selects similar instances (using a distance measure) and perturbs instance's attributes one at a time by a random delta within the difference to the neighboring instances.
+%%% !!! After
+SMOTE generates new synthetic data by selecting pairs of original samples close in the feature space and picking random points along the lines between these paired samples.
+%%% !!! REVISED
+
+%%% !!! REVISED
+%%% !!! Moved to Results
+%For the generation purposes we randomly selected a subset of $\approx$190.000 SMILES entities from the eMolecules set~\cite{eMolecules}, converted them into corresponding latent vectors and ran the SMOTE algorithm to produce extra $\approx$95.000 latent vectors. Such a strategy had shown a good outcome and below we discuss these results in detail.
+%%% !!! REVISED
+
+After the latent vectors for new structures are sampled from the continuous space, they need to be decoded to SMILES strings. The Decoder outputs are in the one-hot encoding form and are converted to SMILES strings, however, an additional post-processing is needed over the newly generated strings: many of them might not be chemically correct.
+As a harsh recipe one can test SMILES strings against the RDKit library~\cite{RDKit} and drop the incorrect ones.
+However, to increase the sampling rate, we introduced an error correction scheme, which is discussed next.
+%%% !!! REVISED
+%%% !!! Moved to Results
+%Further, the correct and corrected samples are additionally filtered to avoid overlaps with datasets of known compounds.
+%%% !!! REVISED
+
+
+\subsection*{\sffamily \large Error correction for generated SMILES strings}
+\label{sec:errcorr}
+
+In the experiments by G{\'o}mez-Bombarelli~\textit{et al.}~\cite{Gomez-Bombarelli2017}, from 70\% to less than 1\% of the generated SMILES strings correspond to valid molecules. Therefore, one would have to overgenerate, to obtain a certain number of valid new molecules. 
+This becomes crucial when a limited number of molecules with desired properties are at one's disposal to use as the base for SMOTE. Thus, to efficiently exploit the earlier described pipeline, we need to find a way to increase the number of valid SMILES strings in the Autoencoder output.
+
+
+%%% !!! REVISED
+%%% !!! Moved to Intro
+%A successful attempt to tackle this issue was made in Ref.~\cite{Lobato2017}, where the plain VAE is replaced with the Grammar VAE. The main idea is to convert SMILES strings into parse trees from the predefined context-free grammar and train the model on them. While this setting substantially increases the number of valid SMILES strings in the output, it does not spot the errors, which could not be identified without context (i.e when a ringbond is not opened and closed by the same digit, starting with ‘1’ -- like in benzene ‘c1ccccc1’~\cite{Lobato2017}). Ref.~\cite{Dai2018} extended the idea of SMILES grammar by enriching it with attributes which add some context awareness to the model.
+%%% !!! REVISED
+
+The problem of incorrect Autoencoder outputs can be decomposed into two subproblems. First, the latent space learned by the Autoencoder  is too sparse and heterogeneous, so that the latent vector chosen for direct decoding most likely represents an invalid SMILES string. It could be solved by enforcing certain restrictions on the latent space, for example, by training an additional neural network to classify latent vectors into those which would decode into valid molecules and those which would not. Second subproblem roots in the brittle nature of string representations -- one incorrect symbol could lead to a completely different molecule, while one misplaced probability in the output from the final layer of the Decoder would not affect the loss function considerably. 
+We chose to focus on the latter part which by its essence resembles a spell-checking task in natural language processing. The conventional spelling correction algorithm is not applicable in the case of newly generated SMILES strings -- there is neither a full vocabulary of all correct strings nor a table with the most common errors in generated SMILES strings along with probabilities, which are required for the conventional spell checking algorithm. Thus, we decided to turn to ML and train a neural network which would be capable of syntactic error corrections in SMILES strings and could be used as a post-processing to the Autoencoder outputs.
+
+
+\subsection*{\sffamily \large Error correction model}
+Error correction in SMILES strings can be framed as a standard sequence-to-sequence learning problem, which is traditionally solved with attention-based encoder-decoder models~\cite{Sutskever2014,Bahdanau2014}. 
+To exploit the sequential nature of strings, both the Encoder and Decoder are built of LSTM (Long Short-Term Memory)~\cite{Hochreiter1997} cells with the hidden state of size 512. The Encoder transforms the input SMILES string $X$ into a sequence of hidden states ($h_1,h_2,...,h_{|X|}$), while the Decoder generates one symbol from SMILES characters dictionary at a time in the output SMILES string $\hat{Y}$. Formally, the model learns transitions 
+%
+\begin{center}
+$a:X \Rightarrow F^{512}, b:F^{512} \Rightarrow \hat{Y}$
+\end{center} 
+%
+such that $a, b = arg min (Y - b(a(X))^2$, where $Y$ is a target SMILES string. The choice of $\hat{y}_{t}$ is conditioned on the previous symbol $\hat{y}_{t-1}$ and on the compressed $X$ in the form of dynamically created context vector $c_t$. It is computed as a weighted sum of the Encoder's hidden states $h_i$:
+%
+\begin{center}
+$c_t = \sum \limits_{i=1}^{|X|}a_{ti}h_i$
+\end{center}
+%
+whose weights $a_t$ are found by an attention mechanism:
+%
+\begin{center}
+$a_{ti} = softmax(e_{ti}), e_t = A(\hat{y}_{t-1}, s_{t-1}),$
+\end{center}
+%
+where $A$ is an alignment model, implemented as feed-forward neural network of one fully-connected layer, and $s_{t-1}$ is the previous hidden state of the Decoder. $A$ is jointly trained with the rest of the model.
+
+Following the best natural language processing practices, symbols from SMILES strings are converted into embeddings~\cite{Mikolov2013}, learned by the trainable embedding layer in the model.
+The model is trained by minimizing the negative log-likelihood  between the predicted SMILES string $\hat{Y}$ and the (correct) target SMILES string $Y$. The training process runs for 70 epochs, making use of teacher forcing~\cite{Lamb2016}, which suggests using the real target outputs as each next input during training. The alternative is using the Decoder's own guess as the next input. Those two approaches are alternated during the training. Fig.~\ref{fig:architecture_err} shows the schematic architecture and training procedure of the error correction model.
+%
+\begin{figure}
+\begin{center}
+\includegraphics[clip=true,width=0.95\textwidth]{seq2seq.eps}
+\caption{The architecture of the Attention-based Sequence-to-Sequence error correction model. The unrolled Encoder is pictured with black rectangles, the unrolled Decoder -- with blue.}
+\label{fig:architecture_err}
+\end{center}
+\end{figure}
+
+%%% !!! REVISED - commented
+%It may seem unnecessary to train a separate network for correcting the AE output. However, not only the model actually increases the number of valid SMILES strings, but also provides noteworthy insights into working with SMILES as with the specific language and offers some interpretability in the form of attention maps. Besides, comparing the performance of hidden vectors learned by the AE and by the error correction model on different tasks could grant us deeper understanding of strengths and weaknesses of each type of models.
+%%% !!! REVISED
+
+%%% !!! REVISED - alternative - ADD IF ATTENTION MAP SUCCESSFUL
+%Model increases the number of valid SMILES strings and provides noteworthy insights into working with SMILES as with the specific language. 
+
+% ======= ADD ATTENTION MAP HERE =======
+
+%%% !!! REVISED
+
+\subsection*{\sffamily \large Error correction data}
+\label{errorcorrection}
+Since the initial intention was to correct errors made at the decoding stage, we collected all SMILES strings produced by the Autoencoder and tagged by the RDKit library as invalid, and the corresponding original valid strings. This gave us the dataset for the AE error correction, consisting of $\approx$300000 SMILES pairs. Obviously, the dataset formed in the way described above is biased and incomplete, and the model trained on it would make little use for other SMILES-related tasks.
+Inspired by the successful application of denoising autoencoder~\cite{Vincent2008} to feature extraction, we also experimented with SMILES strings with added random noise. By random noise we mean operations of replacement, deletion and insertion of random symbols from the dictionary in the input SMILES string following a predefined distribution. In that case, the model's input is a SMILES string corrupted with random noise and the model has to learn how to convert them to the original valid string. That approach encouraged the model to construct more robust hidden representations of molecules and learn a SMILES language model, which would be closer to the real one. Thus, filling the gaps in the AE knowledge of the SMILES language model and correcting errors, caused by them. 
+
+%%% !!! REVISED
+%%% !!! Before
+%To sum up, we developed two models, identical in every aspect except for the nature of errors in SMILES, on which they were trained. For the sake of brevity, further on we will refer to those two models as AE noise model and random noise model.
+%%% !!! After
+We prepared two datasets with different nature of errors in SMILES strings: first, with random noise, the second one with AE generated errors. Two attention LSTM models were trained on these datasets correspondingly. Further on, for the sake of brevity, we will refer to those two models as random noise model and AE noise model.
+
+%%% !!! REVISED
+\subsection*{\sffamily \large Molecular dynamics details}
+
+Besides the quality assessment of the Predictor on the solubility task, we performed a series of molecular dynamics simulations for one of newly generated compounds -- COCC(O)C(CC)CO.
+This part of the study is intended to test its predicted logS value via the computer experiment.
+The choice of the test compound is motivated by two arguments. First, its chemical structure is relatively simple, thus, one can expect that typical interaction forcefields describe it appropriately.
+Second, a moderate solubility of this compound allows us to simulate both concentration ranges (below and above the solubility limit) without extensive CPU-loads.
+
+%%% !!! Moved from Results
+We prepared five mixtures of water molecules and molecules of the chosen compound at different concentrations.
+The water was represented within the SPC/E model~\cite{SPC}, while the solute molecules were constructed within the OPLS-AA forcefield~\cite{jorgensen1996}. The Lennard-Jones parameters for unlike sites were calculated by using the Lorentz-Berthelot mixing rules.
+All particles were allowed to move freely across the cubic unit cell with the periodic boundary conditions applied. The cell sizes $L_x = L_y = L_z$ varied within the range of 67--93~{\AA}, depending on the solution composition.
+
+The molecular dynamics simulations were performed with the use of the DL\_POLY package~\cite{dlpoly}. In all simulations, we used the NPT ensemble with the pressure of 1~bar and temperature of 298~K controlled by the Nose-Hoover barostat and thermostat in the Melchionna's implementation~\cite{Melchionna1993}. 
+The long-range Coulomb interactions were treated within the smooth particle mesh Ewald technique, while for the short-range interactions, the cut-off distance of 9~{\AA} was introduced.
+The equations of motion were integrated within the standard leapfrog scheme with a time step of 0.002~ps.
+%%% !!! REVISED
+
+
+\section*{\sffamily \Large RESULTS}
+\label{sec:results}
+
+\subsection*{\sffamily \large Autoencoder loss convergence}
+
+First, we ran a few tests to study how the AE convergence depends on the size of the train dataset. For this purpose, we prepared train datasets consisting of $\approx$10000, 50000, 100000, 200000, 500000, and 1000000 SMILES strings. The size of the test dataset of 20000 entities remained unchanged over this benchmark.
+The summary plot with the dependence of the losses on the train dataset size is shown in Fig.~\ref{fig:losses}.
+%
+\begin{figure}
+\begin{center}
+\includegraphics[clip=true,width=0.50\textwidth]{losses2.eps}
+\caption{The Autoencoder loss dependence on the train dataset size.}
+\label{fig:losses}
+\end{center}
+\end{figure}
+%
+The values for 500k and 1M cases show a relatively small difference in the train-test gap. Hence, we further decided to use a train dataset with 500k entities. After the Autoencoder is trained, it constitutes the latent space and we can proceed with the generation and error-correction of new SMILES strings. 
+
+
+\subsection*{\sffamily \large Error correction evaluation}
+
+The error correction models were evaluated on three types of input data (all taken from the previously unseen by models test sets with the size of $\approx$15000 SMILES pairs): valid SMILES strings -- to check how accurate the model reconstructs the input strings; SMILES strings with AE noise and SMILES strings with random noise -- to test the model's ability to correct errors. The results are expressed by two numbers:
+\newline
+1. How many output SMILES strings coincide with inputs in case of the reconstruction task or with original uncorrupted strings in case of error correction task.
+\newline
+2. How many strings outputted by the model are valid as verified by the RDKit library.
+\newline
+The performance of models is summarized in Table~\ref{tab:err}. 
+%
+\begin{table}
+\caption{Performance comparison of error correction models.}
+\centering
+\begin{tabular}{ccccc}
+\hline
+\multicolumn{1}{c}{} & \multicolumn{2}{c}{Random noise model} & \multicolumn{2}{c}{AE noise model} \\
+\hline       & same as& valid & same as& valid \\
+          Task  &target&       &target&       \\
+\multicolumn{1}{c}{} &\multicolumn{4}{c}{[\% of SMILES strings in the model output]} \\
+\hline
+reconstruction & 87 & 93 & 37& 58  \\
+random errors & 66 & 83 & 16& 36  \\
+AE errors & 14 & 44 & 43& 68  \\
+ \hline
+\end{tabular}
+\label{tab:err}
+\end{table}
+%
+
+The model trained on AE noise seemingly learned the types of AE errors and the easiest way to correct them -- by building direct mappings, not determining the underlying rules which tell how to construct valid strings. AE errors are deeply incorporated into the SMILES' structure itself and in dependencies between the symbols, therefore, the underlying language model is much skewed. The model trained on AE errors only is not capable of grasping the real language model from the valid SMILES strings, because the two language models are too different. 
+%As a result, the model outputs are hanging somewhere in between. 
+
+\subsection*{\sffamily \large Statistics on generated SMILES strings}
+\label{subsec:numbvalunq}
+
+%%% !!! REVISED
+%%% !!! Moved from Methodology
+For the generation purposes, we randomly selected a subset of $\approx$190000 SMILES entities from the eMolecules set~\cite{eMolecules}, converted them into the corresponding latent vectors, and ran the SMOTE algorithm to produce 95446 new latent vectors.
+%Such a strategy had shown a good outcome and below we discuss these results in detail.
+%Further, the correct and corrected samples are additionally filtered to avoid overlaps with datasets of known compounds.
+%%% !!! REVISED
+Not all of the generated vectors corresponded to grammatically correct SMILES strings. 39.7\% (37890) of them were discarded by chemical parsing with RDKit due to unrealistic aromatic systems or incorrect atomic valences. 60.3\% (57556) of the generated strings led to correct molecules. 
+
+Chemically incorrect generated SMILES strings were then revised and fixed by the error correction models. Out of 37890 discarded strings, 12040 (31.8\%) were corrected successfully.
+
+One of the important questions here was related to the novelty of the generated and corrected molecules. Almost all corrected SMILES strings were unique (99,8\% or 12024 out of 12040). Out of 57556 valid molecules generated by the AE, 89.8\% (51720) were identical to molecules in the source dataset. They were excluded from the target data analysis as we are interested only in a novel chemical matter from the same distribution. As a result, there were 17860 unique novel molecules in total -- 5836 from the AE (\textit{generated} dataset) and 12024 from the error correction models (\textit{corrected} dataset).
+
+Unique generated and corrected compounds were searched within the ChEMBL~\cite{ChEMBL} and PubChem~\cite{PubChem} databases to verify their novelty. 
+About 95\% of generated and 98\% of corrected structures were not found in ChEMBL.
+The search in PubChem yielded a lower but still solid fraction of novel structures: 72\% of generated and 81\% of corrected SMILES strings were not encountered in this database.
+These numbers demonstrate a high level of uniqueness of the compounds obtained.
+
+Overall, based on the above numbers, the application of two error correction models (trained on AE noise and on random noise) increased by \textbf{20\%} the number of valid SMILES strings initially generated with the SMOTE technique. Taking into consideration the fact that out of all correctly generated SMILES strings 10.2\%(5836) were unique, 12040 unique corrected strings accounted for \textbf{67\%} for all newly generated samples. So error-correction models do not simply transform all invalid SMILES strings to the closest valid ones, which were seen by them during training. 
+
+Worth mentioning that two models do not always correct the same SMILES strings. Therefore, we can justify the use of two models for error correction, where the first knows how to fix very specific types of errors while the second is capable of more substantial and ``creative'' changes in invalid strings.
+
+
+\subsection*{\sffamily \large Structural similarity and synthetic accessibility}
+
+\textit{Scaffold analysis}. The set of 5836 newly generated structures contained 3945 unique scaffolds (a scaffold is a part of a molecule after removal of non-ring substituent, it is the largest chain for molecules without rings). For comparison, the source dataset of 189936 molecules used for the SMOTE sampling procedure contained 58229 scaffolds. The overlap between the generated and the source datasets was 2558 scaffolds (64.8\% of generated scaffolds); the overlap between generated and corrected sets was 742 scaffolds (8.8\% of corrected or 18.8\% of generated scaffolds); the overlap between corrected and source datasets was 2594 scaffolds (30.8\% of corrected scaffolds). These numbers illustrate that the protocol generates novel molecules and corrects erroneous ones within a similar distribution and does not mirror the sampling set too closely.
+
+\textit{Substructure features comparison}. We calculated the following substructural features for the three datasets: number of rings in a molecule, presence of spiro rings, heterocycles, some biogenic elements, and halogens. The strings generated by the AE have the features distribution similar to those of the source class, although not exactly the same. Also, the strings, corrected by the Sequence-to-Sequence model, show the distribution close to the ones of the source and generated datasets, although having some specific differences, such as higher amount of structures with one and two rings and lower amount of structures with multiple rings and heterocycles. Substructure features in dataset percentages are compared in Table~\ref{tab:substr_features}.
+
+\begin{table}
+  \begin{center}
+    \caption{Comparison of substructure features between source, generated, and corrected class molecules.}
+    \label{tab:table1}
+    \begin{tabular}{lrrr}
+      \hline
+      Feature & Source,\% & Generated,\% & Corrected,\%\\
+      \hline
+      no rings & 1.66 & 2.65 & 2.06\\
+      1 ring & 7.74 & 7.88 & 9.04\\
+      2 rings & 22.35 & 19.93 & 24.56\\
+      3 rings & 32.33 & 31.6 & 31.75\\
+      4 rings & 28.08 & 29.49 & 26.27\\
+      $>$ 4 rings & 7.84 & 8.45 & 6.31\\
+      spiro rings & 2.01 & 1.99 & 1.94\\
+      heterocycles & 80.4 & 77.9 & 73.62\\
+      no N,O,S & 0.48 & 0.98 & 1.0\\
+      has N & 94.06 & 92.37 & 91.74\\
+      has O & 93.25 & 92.3 & 91.51\\
+      has S & 39.25 & 37.56 & 35.95\\
+      halogen & 38.57 & 37.32 & 39.26\\
+      \hline
+    \end{tabular}
+    \label{tab:substr_features}
+  \end{center}
+\end{table}
+
+\textit{Common functional groups}. An algorithm to identify functional groups in organic molecules~\cite{Ertl2017} was used for comparison of the most common functional groups in datasets. Functional groups were ranged from the most to least frequent ones and represented as the SMILES Arbitrary Target Specification~(SMARTS). SMARTS is a language for specifying substructural patterns in molecules~\cite{SMARTS}.
+In particular, Fig.~\ref{fig:func_groups} shows the most common substructures in the three datasets: the source, the novel generated, and the corrected SMILES dataset. Substructures are highlighted in red and presented as parts of novel generated SMILES strings. These examples are arranged by descending percentages within the dataset of novel generated molecules.
+These results indicate that initial strings of the source dataset, generated by the AE and the ones after the error-correction, have similar distributions of functional groups, again confirming that both novel and corrected datasets propagate over the same chemical space.
+
+\begin{figure}
+\begin{center}
+\begin{tabular}{ccc}
+\includegraphics[clip=true,width=0.28\textwidth]{1_cnc_no_legend.eps} &
+\includegraphics[clip=true,width=0.28\textwidth]{2_cOC_no_legend.eps} &
+\includegraphics[clip=true,width=0.24\textwidth]{3_cCl_no_legend.eps} \\
+cnc 13.2\% 12.9\% 11.9\% & cOC 9.4\% 7.0\% 8.1\% & cCl 5.4\% 5.4\% 5.7\% \\
+\includegraphics[clip=true,width=0.25\textwidth]{4_CF_no_legend.eps} &
+\includegraphics[clip=true,width=0.33\textwidth]{5_cO_no_legend.eps} &
+\includegraphics[clip=true,width=0.29\textwidth]{6_cNCCO_no_legend.eps}\\
+CF 3.6\% 3.9\% 3.5\% & cO 1.5\% 3.3\% 2.0\% & cNC(C)=O 3.3\% 3.3\% 3.0\% \\
+\includegraphics[clip=true,width=0.22\textwidth]{7_CNCC_no_legend.eps} &
+\includegraphics[clip=true,width=0.29\textwidth]{8_csc_no_legend.eps} &
+\includegraphics[clip=true,width=0.31\textwidth]{9_cF_no_legend.eps} \\
+CN(C)C 2.9\% 2.8\% 2.8\% & csc 3.2\% 2.7\% 2.8\% & cF 2.7\% 2.5\% 2.6\% \\
+\end{tabular}
+\caption{The most common substructures in datasets. The legend format: the substructure SMARTS code, percentage of occurrences in the source SMILES dataset, percentage of occurrences in the novel generated SMILES dataset, percentage of occurrences in the corrected SMILES dataset. Substructures are highlighted in red and presented as parts of novel generated SMILES strings.}
+\label{fig:func_groups}
+\end{center}
+\end{figure}
+
+\begin{figure}[!htb]
+\begin{center}
+\includegraphics[clip=true,width=0.48\textwidth]{mol_weight.eps}
+\includegraphics[clip=true,width=0.47\textwidth]{logp.eps}\\
+\includegraphics[clip=true,width=0.49\textwidth]{tpsa.eps}
+\includegraphics[clip=true,width=0.46\textwidth]{sas.eps}
+\caption{Comparison of probability density functions of molecular descriptors (molecular weight, logP, TPSA) and synthetic accessibility score for the source dataset, novel generated and corrected molecules.}
+\label{fig:common_mol_descr}
+\end{center}
+\end{figure}
+
+\textit{Common molecular descriptors comparison}. Properties of generated, corrected, and source data molecules were compared, using common molecular descriptors (molecular weight, atom-based logP~\cite{Wildman1999}, and topological surface area). Topological polar surface area (TPSA) of a molecule is defined as the surface sum over all polar atoms including their attached hydrogen atoms. logP is the most commonly used measure of lipophilicity. This is the partition coefficient of solute between an aqueous and lipophilic phases, usually octanol and water. Results are shown in Fig.~\ref{fig:common_mol_descr}. One can see that the three compared datasets demonstrate similar distributions.
+
+\textit{Synthetic accessibility score} (SAS) as a number between 1 (easy to make) and 10 (very difficult to make) was calculated according to Ref.~\cite{Ertl2009}. This method uses historical synthetic knowledge obtained by analyzing information from millions of already synthesized chemicals and considers chemical structure complexity. The score may be used to rank molecules generated by theoretical approaches for an organic synthesis. Resulting distributions are presented in Fig.~\ref{fig:common_mol_descr}, bottom right plot. Mean values of SAS of source, novel generated, and corrected molecules are 2.5, 2.6, and 2.5 respectively, indicating that all they are relatively easy to synthesize on average.
+
+
+\subsection*{\sffamily \large Solubility prediction}
+
+%%% !!! REVISED
+During the training of the Predictor, we used an early stopping procedure to prevent overfitting.
+%%% !!! REVISED
+The quality of Predictor's solubility reconstruction is visualized in Fig.~\ref{fig:logS}, reflecting how good the experimental values from train and test datasets are reproduced. Obviously, the perfect reconstruction is achieved if the predicted logS values fit the function $y=x$ (shown by the red lines).
+%%% !!! REVISED 
+%%% !!! Before
+%The solubility reconstruction within the train dataset is close to ideal, as shown on the left plot of the Fig.~\ref{fig:logS}, and the corresponding coefficient of determination $R^2$ (in this case it coincides with the square of the Pearson correlation coefficient) for logS is equal to 0.99. 
+%The reconstruction within the test dataset (right plot) shows a certain degree of scatter around the ideal case with the coefficient of determination $R^2 = 0.86$. The thickness of the data cloud around $y=x$ roughly estimates the quality of prediction.
+%%% !!! After
+The solubility reconstruction within the train dataset is shown on the left plot of the Fig.~\ref{fig:logS}, and the corresponding coefficient of determination $R^2$ for logS is equal to 0.97. 
+The reconstruction within the test dataset (right plot) shows a certain degree of scatter around the ideal case with the coefficient of determination $R^2 = 0.84$.
+%Thus the thickness of the data cloud around $y=x$ roughly estimates the quality of prediction.
+%%% !!! REVISED
+
+\begin{figure}
+\begin{center}
+\includegraphics[clip=true,width=0.49\textwidth]{e2f-train.eps}
+\includegraphics[clip=true,width=0.49\textwidth]{e2f-test.eps}
+\caption{logS as reproduced on the train (left) and test (right) solubility datasets. The line $y=x$ marking the ``ideal reconstruction'' is plotted to guide the eye.
+%%% !!! REVISED
+%The train dataset is reproduced perfectly, while the test one shows a certain degree of scatter.
+%%% !!! REVISED
+}
+\label{fig:logS}
+\end{center}
+\end{figure}
+
+The difference between predicted and experimental logS values usually does not exceed unity (see the bottom plot in Fig.~\ref{fig:logS}), which in plain concentration units corresponds to an error of one order.  Partly, this is due to a relatively small solubility dataset of only 4300 values. 
+%On the other hand, t-sne and pca analysis have shown that close SMILES representations might demonstrate a highly scattered solubilities. 
+Nevertheless, even a rough estimate can be often helpful to categorize a compound with respect to a degree of its solubility.
+
+Similar plots comparing experimental vs. predicted logS are also reported in Refs.~\cite{Sharma2017,Hopfinger2009}. In particular, Ref.~\cite{Sharma2017} provides a set of coefficients of determination for different regression approaches. Our estimation of $R^2 = 0.84$ is slightly higher than the numbers provided in Ref.~\cite{Sharma2017}, however, we want to stress here that the direct comparison is appropriate only when the datasets are the same in both cases.
+
+
+\subsection*{\sffamily \large Molecular dynamics simulation as a solubility test}
+
+We also performed a short series of all-atom computer simulations as an additional test.
+The solubility in computer simulations is usually measured via free energies calculations either by the thermodynamic integration or averaging over the path between thermodynamic states (see, for example, Refs.~\cite{Li2017,Gillet2018,Matos2019}).
+However, these approaches require intense simulations for numerous intermediate states and, therefore, are CPU-consuming. So, we focused on a more qualitative task aiming to check whether a particular solvent-solute composition reveals any separation trends with respect to a predicted solubility limit.
+Therefore, this part is rather intended to illustrate the change in the solute aggregation trend, not to find the exact solubility limit.
+
+As a test case, we picked one of newly generated compounds, namely COCC(O)C(CC)CO (shown in Fig.~\ref{fig:compX}). 
+According to the Predictor, its log-solubility logS is -0.26, which corresponds to the concentration of $\approx 0.55$~mol/L.
+
+\begin{figure}
+\begin{center}
+\includegraphics[clip=true,width=0.4\textwidth]{compX.eps}
+\caption{Spatial structure of a molecule COCC(O)C(CC)CO represented by sticks. Carbons are shown in gray, oxygens -- in red, hydrogens -- in white.}
+\label{fig:compX}
+\end{center}
+\end{figure}
+
+\begin{table}
+\caption{The compositions and corresponding concentrations of the simulated systems.}
+\centering
+\begin{tabular}{ccc}
+\hline
+\multicolumn{2}{c}{number of molecules} & solute concentration \\
+ H$_2$O                 & C$_7$H$_{16}$O$_3$    & [mol/L] \\
+\hline
+20000 &    10 &    0.03 \\
+10000 &    20 &    0.11 \\
+10000 &    100 &   0.5 \\
+\hline
+\multicolumn{2}{l}{solubility limit} & 0.55 \\
+\hline
+10000 &    400 &   1.7 \\
+10000 &    2000 &  4.2 \\
+\hline
+\end{tabular}
+\label{tab:md}
+\end{table}
+
+For this purpose, we ``cooked'' five all-atom mixtures consisting of solvent molecules H$_2$O and molecules of the solute C$_7$H$_{16}$O$_3$. 
+%%% !!! REVISED
+%%% !!! Moved to Methodology
+%The water was represented within the SPC/E model~\cite{SPC}, while the solute molecules were constructed within the OPLS-AA forcefield~\cite{jorgensen1996}. The Lennard-Jones parameters for unlike sites were calculated using the Lorentz-Berthelot mixing rules.
+%All particles were allowed to move freely across the cubic unit cell with the periodic boundary conditions applied. The cell sizes $L_x = L_y = L_z$ varied within the range of 67--93~{\AA}, depending on the solution composition.
+%
+%The molecular dynamics simulations were performed with the use of DL\_POLY package~\cite{dlpoly}. In all the simulations we used the NPT ensemble with the pressure of 1~bar and temperature of 298~K controlled by the Nose-Hoover barostat and thermostat in the Melchionna's implementation~\cite{Melchionna1993}. 
+%The long-range Coulomb interactions were treated within the smooth particle mesh Ewald technique, while for the short-range interactions the cut-off distance of 9~{\AA} was introduced.
+%The equations of motion were integrated within the standard leapfrog scheme with a time step of 0.002~ps.
+%%% !!! REVISED
+The simulated mixtures differed by the solvent-solute compositions. Namely, the compositions and corresponding solute concentrations are collected in Table~\ref{tab:md}.
+One can see that the solute concentration gradually increases over the list of compositions.
+For the low-concentration compositions (below the solubility limit of 0.55~mol/L), we expect a ``no-separation'' regime, contrary to a ``separation'' regime for the cases with concentrations above the solubility limit.
+The compositions with moderate concentrations close to the threshold logS might show a regime transition.
+
+%
+\begin{figure}[!htb]
+\begin{center}
+\begin{tabular}{cccc}
+\includegraphics[clip=true,width=0.23\textwidth]{4_1.eps} &
+\includegraphics[clip=true,width=0.23\textwidth]{3_1.eps} &
+\includegraphics[clip=true,width=0.225\textwidth]{5_1.eps} &
+\includegraphics[clip=true,width=0.23\textwidth]{2_1.eps} \\
+\includegraphics[clip=true,width=0.23\textwidth]{4_2.eps} &
+\includegraphics[clip=true,width=0.23\textwidth]{3_2.eps} &
+\includegraphics[clip=true,width=0.225\textwidth]{5_2.eps} &
+\includegraphics[clip=true,width=0.23\textwidth]{2_2.eps} \\
+0.11~mol/L & 0.5~mol/L & 1.7~mol/L & 4.2~mol/L \\
+\end{tabular}
+\caption{The snapshots of the simulation box, showing water H$_2$O~(top row) and C$_7$H$_{16}$O$_3$~(bottom row) molecules as wireframes. Carbons are shown in gray, oxygens -- in red, hydrogens -- in white. The solute concentrations are denoted below each column.
+%One can see the aggregation of solute molecules at the solute concentration of 1.7~mol/L and the areas not occupied by solvent or solute start to appear. This agrees with our solute-solvent separation prediction.
+}
+\label{fig:snapshots}
+\end{center}
+\end{figure}
+%
+Below, we discuss the instantaneous configurations of the above-defined systems. Each of the results is presented as a pair of snapshots, solely showing the simulation unit cell with only H$_2$O or C$_7$H$_{16}$O$_3$ molecules. 
+The snapshots in the top row of Fig.~\ref{fig:snapshots} show H$_2$O molecules, bottom row -- C$_7$H$_{16}$O$_3$ molecules.
+
+In the case of 0.11~mol/L, the solvent (top left snapshot in Fig.~\ref{fig:snapshots}) and solute (bottom most left snapshot) molecules are fully distributed over the simulation box, revealing no aggregation of the solute. For the sake of conciseness, we did not show the snapshots for the lowest concentration of 0.03~mol/L, because they resemble the 0.11~mol/L case.
+
+In the second left column of Fig.~\ref{fig:snapshots}, we show the system with the solute concentration of 0.5~mol/L. This concentration is slightly below the predicted solubility limit of 0.55~mol/L. 
+Again, top figure shows H$_2$O, bottom figure -- C$_7$H$_{16}$O$_3$ molecules. 
+One can notice that the solute is well distributed over the box and only begins to aggregate.
+
+In the third column, we show the system with the solute concentration of 1.7~mol/L. This concentration is above the predicted solubility limit and clearly reveals a separation trend, which agrees with our solubility estimation.
+
+The case of the highest concentration of the solute (4.2~mol/L) is shown in the most right column of Fig.~\ref{fig:snapshots}. One can clearly see the areas not occupied by H2O, as well as the areas not occupied by C$_7$H$_{16}$O$_3$. 
+The actual composition is way above the solubility limit so the separation is well manifested.
+
+
+\subsection*{\sffamily \large Drug-likeliness}
+
+Let us now check the above compound COCC(O)C(CC)CO for the drug-likeness. 
+Drug-likeness 
+%%% !!! REVISED
+%%% !!! Before
+%reflects the ability of an organism to pass a particular compound along the ADME chain and 
+%%% !!! After
+is a qualitative concept used in drug design. It
+%%% !!! REVISED
+can be assessed for any molecule, but it does not evaluate its pharmacological effect.
+In the Introduction section, we have mentioned a number of
+%%% !!! REVISED
+%bioavailability 
+%%% !!! REVISED
+filters~\cite{Lipinski2001,Ghose1999,Egan2000,Muegge2001,Veber2002}.
+All of them are based on simple metrics: the numbers of H-bond donors and acceptors, molecular weight, polar surface area, molar refractivity, solubility in water logS and octanol logP, fraction of sp$^3$ hybridized carbons, and number of rotatable bonds.
+The polar surface area, molar refractivity, and logP can be calculated via the RDKit library, for logS, we can use our solubility Predictor, while the rest of metrics are directly defined from a molecular structure.
+We list these values in Table~\ref{tab:adme}.
+%
+\begin{table}
+\caption{
+%%% !!! REVISED
+%%% !!! Before
+%ADME 
+%%% !!! After
+Drug-likeness
+%%% !!! REVISED
+metrics for the compound COCC(O)C(CC)CO.}
+\centering
+\begin{tabular}{ll}
+\hline
+Molecular weight                    &   148.20 g/mol \\
+Number of H-bond acceptors          &   3 \\
+Number of H-bond donors             &   2 \\
+Number of heteroatoms               &   2 \\
+Fraction of sp3 hybridized carbons  &   1.00 \\
+Number of rotatable bonds           &   5 \\
+Number of rings                     &   0 \\
+Topological polar surface area      &   49.69 {\AA}$^2$ \\
+Molar refractivity                  &   38.75 \\
+logS                                &   -0.26 \\
+logP                                &   0.01 \\
+\hline
+\end{tabular}
+\label{tab:adme}
+\end{table}
+%
+The above-mentioned filter rules can be found in the original papers, therefore, we just briefly summarize the corresponding drug-likeness scores.
+So, the filters of Lipinski~\cite{Lipinski2001}, Egan~\cite{Egan2000}, and Veber~\cite{Veber2002} report no violations for the compound and claim it to be drug-like.
+The filter by Ghose~\cite{Ghose1999} does not approve the compound for two reasons: i) its molecular weight of 148.2~g/mol does not fit the range of [160:480] and ii) molar refractivity of 38.75 is beyond the range of [40:130].
+To sum up, three filters approved the compound, the Ghose filter flags two violations, but the failing values are just slightly below the qualifying limits.
+The properties predicted here resonate with the Bioavailability radar, proposed by Daina~\textit{et~al.}~\cite{Daina2017} in their SwissADME tool.
+
+
+\section*{\sffamily \Large CONCLUSIONS}
+\label{sec:discussion}
+
+The use of DNN-pipeline to map the discrete molecular representation (i.e., SMILES strings) into continuous vector space proved to be efficient step for predicting properties from compressed structure representation, generation of novel structures via varying the representation vector, or clustering of known ones directly in the vector space~\cite{Kuzminykh2018,Gomez-Bombarelli2017}. Trained end-to-end such models result in the efficient structure of the chemical space where molecules with different properties belong to different parts of it. 
+
+In practice, a known set of small molecules is just a sparse fraction of exponential space of possible ones~\cite{Kirkpatrick2004}. As a result, a random vector in a corresponding continuous space may not necessarily represent a valid chemical structure. This becomes even more severe in case of end-to-end training on limited training sets of structures along with given properties. Hence, efficient sampling in a continuous space and correction of resulting structures becomes as important as a search for an optimal mapping from discrete to continuous representation. 
+
+In this report, we focus on designing a multi-stage pipeline of several neural networks to generate novel molecular structures with desired properties and a testing pipeline to check the chemical validity of generated structures. Rather than refining a single end-to-end model, our pipeline works with a number of simple and readily available architectures that complement each other and could be trained separately on generation, prediction, and error correction tasks. Here, the generative block uses the Autoencoder network that is designed and trained to map generic discrete SMILES into a continuous vector space and reconstruct structures from the points in that space. Error correction block is built upon the Attention-based Sequence to Sequence model that is trained independently on a set of corrupted SMILES strings. Finally, properties prediction is done via models trained on continuous representations of a reference datasets. The generation of new structures is done via an oversampling in the embedding space of a reference dataset that contains molecules with particular properties of interest and may be limited in size.
+
+We test our pipeline in a number of experiments and show that it leads to good generation and prediction qualities for novel structures. We show that the error correction block allows increasing by 67\% the number of valid and unique molecular structures in the output of basic autoencoder model. The prediction model trained directly on the embeddings of the reference dataset results in the state of the art estimation of aqueous solubility.
+%, $R^{2}=0.84$ for a coefficient of determination. 
+
+In our analysis of structural similarity (i.e., distributions of scaffolds, substructure features, functional groups, and molecular descriptors) and synthetic accessibility of reference and generated structures, we showcase that unique structures span the same part of the chemical space. Finally, as a sanity check, we performed a molecular dynamics simulation to confirm our predictions for the aqueous solubility of generated molecules.
+
+To summarize, our pipeline allows generating new valid chemical structures in seconds, predict their properties without running laboratory tests, and examine these compounds with various 
+%%% !!! REVISED
+%%% !!! Before
+%ADMET filters to assess their drug-likeness.
+%%% !!! After
+drug-likeness filters.
+%%% !!! REVISED
+ 
+
+
+\bigskip
+
+\begin{thebibliography}{100}
+
+\bibitem{Dickson2004} Dickson,~M. and Gagnon,~J.P. \textit{Nat. Rev. Drug Discov.} \textbf{2004}, \textit{3}, 417-429. DOI: 10.1038/nrd1382
+
+\bibitem{Jahan2010} Jahan,~A., Ismail,~M.Y., Sapuan,~S.M. and Mustapha~F. \textit{Mater. Des.} \textbf{2010}, \textit{31}, 696-705. DOI: 10.1016/j.matdes.2009.08.013
+
+\bibitem{Schuhmacher2016} Schuhmacher,~A., Gassmann,~O. and Hinder,~M. \textit{J.~Transl. Med.}, \textit{14} \textbf{2016} 105. DOI: 10.1186/s12967-016-0838-4
+
+\bibitem{Babiarz2008} Babiarz,~J.C. In FDA Regulatory affairs. A guide for prescription drugs, medical devices, and biologics (2nd ed); Pisano,~D.J., Mantus,~D.S., Eds.; Informa Healthcare: New York, \textbf{2008}; Chapter 1, pp 34-45.
+
+\bibitem{Petrova2014} Petrova,~E. In Innovation and Marketing in the Pharmaceutical Industry; Ding,~M. \textit{et al.} Eds.; International Series in Quantitative Marketing 20; Springer-Verlag: New York, \textbf{2014}. DOI: 10.1007/978-1-4614-7801-0
+
+\bibitem{Kim2016} Kim,~S., Thiessen,~P.A., Bolton,~E.E, Chen,~J., Fu,~G., Gindulyte,~A., Han,~L., He,~J., He,~S., Shoemaker,~B.A., Wang,~J., Yu,~B., Zhang,~J. and Bryant,~S.H. \textit{Nucleic Acids Res.} \textbf{2016}, \textit{44(D1)}, D1202-13. DOI: 10.1093/nar/gkv951
+
+\bibitem{Kirkpatrick2004} Kirkpatrick,~P. and Ellis,~C. \textit{Nature} \textbf{2004}, \textit{432}, 823. DOI: 10.1038/432823a
+
+\bibitem{Webb2017} Bloom,~N., Jones,~C.I., Van~Reenen,~J. and Webb,~M. \textit{American Economic Review} \textbf{2020}, \textit{110(4)}, 1104-1144. DOI: 10.3386/w23782
+
+\bibitem{LeCunn2015} LeCunn,~Y., Bengio,~Y. and Hinton,~G. \textit{Nature} \textbf{2015}, \textit{521},  436-444. DOI: 10.1038/nature14539
+
+\bibitem{Goh2017} Goh,~G.B., Hodas,~N.O. and Vishnu,~A., \textit{J.~Comput. Chem.} \textbf{2017}, \textit{38}, 1291-1307. DOI: 10.1002/jcc.24764
+
+\bibitem{Miotto2018} Miotto,~R., Wang,~F., Wang,~S., Jiang,~X. and Dudley,~J.T. \textit{Brief. Bioinform.} \textbf{2018}, \textit{19(6)}, 1236-1246. DOI: 10.1093/bib/bbx044.
+
+\bibitem{Schneider2018} Schneider,~G. \textit{Nat. Rev. Drug Discov.} \textbf{2018}, \textit{17}, 97-113. DOI: 10.1038/nrd.2017.232
+
+\bibitem{Bostrom2018} Bostr{\"o}m,~J., Brown,~D.G., Young,~R.J. and Keser{\"u},~G.M. \textit{Nat. Rev. Drug Discov.} \textbf{2018}, \textit{17}, 709-727. DOI: 10.1038/nrd.2018.116
+
+\bibitem{Butler2018} Butler,~K.T., Davies,~D.W., Cartwright,~H., Isayev,~O. and A.~Walsh \textit{Nature} \textbf{2018}, \textit{559}, 547-555. DOI: 10.1038/s41586-018-0337-2
+
+\bibitem{Zhavoronkov2019} Zhavoronkov,~A., Ivanenkov,~Y.A., Aliper,~A., Veselov,~M.S., Aladinskiy,~V.A., Aladinskaya,~A.V., Terentiev,~V.A., Polykovskiy,~D.A., Kuznetsov,~M.D., Asadulaev,~A., Volkov,~Y., Zholus,~A., Shayakhmetov,~R.R., Zhebrak,~A., Minaeva,~L.I., Zagribelnyy,~B.A., Lee,~L.H., Soll,~R., Madge,~D., Xing,~L., Guo,~T. and Aspuru-Guzik,~A. \textit{Nat. Biotechnol.} \textbf{2019}, \textit{37}, 1038-1040. DOI: 10.1038/s41587-019-0224-x
+
+\bibitem{Steinhauser2009} Steinhauser,~M.O. and Hiermaier,~S. \textit{Int. J. Mol. Sci.} \textbf{2009}, \textit{10(12)}, 5135-5216. DOI: 10.3390/ijms10125135
+
+\bibitem{Behler2010} Behler,~J., In Chemical Modelling: Applications and Theory; Springborg,~M. Ed.; The Royal Society of Chemistry: New York, \textbf{2010}, Vol.~7, pp. 1–41. DOI: 10.1039/9781849730884-00001
+
+\bibitem{Ghasemi2015} Ghasemi,~S.A., Hofstetter,~A., Saha,~S. and Goedecker,~S. \textit{Phys. Rev.~B} \textbf{2015}, \textit{92}, 045131. DOI: 10.1103/PhysRevB.92.045131
+
+\bibitem{Schutt2017}  Sch{\" u}tt,~K.T., Arbabzadah,~F., Chmiela,~S., M{\" u}ller,~K.R. and Tkatchenko,~A. \textit{Nat. Comm.} \textbf{2017}, \textit{8}, 13890. DOI: 10.1038/ncomms13890
+
+\bibitem{Carrasquilla2017} Carrasquilla,~J. and Melko,~R.G. \textit{Nat. Phys.} \textbf{2017}, \textit{13}, 431-434. DOI: 10.1038/nphys4035
+
+\bibitem{Xie2018} Xie,~T. and Grossman,~J.C. \textit{Phys. Rev. Lett.} \textbf{2018}, \textit{120}, 145301. DOI: 10.1103/PhysRevLett.120.145301
+
+\bibitem{Ryan2018} Ryan,~K., Lengyel,~J. and Shatruk,~M. \textit{J.~Am. Chem. Soc.} \textbf{2018}, \textit{140(32)}, 10158-10168. DOI: 10.1021/jacs.8b03913
+
+\bibitem{Amabilino2019} Amabilino,~S., Bratholm,~L.A., Bennie,~S.J., Vaucher,~A.C., Reiher,~M. and Glowacki,~D.R. \textit{J.~Phys. Chem.~A} \textbf{2019}, \textit{123(20)}, 4486-4499. DOI: 10.1021/acs.jpca.9b01006
+
+\bibitem{Bock2019} Bock,~F.E., Aydin,~R.C., Cyron,~C.J., Huber,~N., Kalidindi,~S.R. and Klusemann,~B. \textit{Front. Mater.} \textbf{2019}, \textit{6:110}, DOI: 10.3389/fmats.2019.00110
+
+\bibitem{Haghighatlari2019} Haghighatlari,~M. and Hachmann,~J. \textit{Curr. Opin. Chem. Eng.} \textbf{2019}, \textit{23}, 51-57. DOI: 10.1016/j.coche.2019.02.009
+
+\bibitem{Chiriki2016} Chiriki,~S. and Bulusu,~S.S. \textit{Chem. Phys. Lett.} \textbf{2016}, \textit{652}, 130–135. DOI: 10.1016/j.cplett.2016.04.013
+
+\bibitem{Shen2018} Shen,~L. and Yang,~W. \textit{J.~Chem. Theory Comput.} \textbf{2018}, \textit{14}, 1442-1455. DOI: 10.1021/acs.jctc.7b01195
+
+\bibitem{Jindal2018} Jindal,~S. and Bulusu,~S.S. \textit{J.~Chem. Phys.} \textbf{2018}, \textit{149}, 194101. DOI: 10.1063/1.5043247
+
+\bibitem{Kondor2018} Kondor,~R. A transferable artificial neural network model for atomic forces in nanoparticles. \textbf{2018}, arXiv:1810.06204.
+
+\bibitem{Schutt2018} Sch{\"u}tt,~K.T., Sauceda,~H.E., Kindermans,~P.-J., Tkatchenko,~A. and M{\"u}ller,~K.-R., \textit{J.~Chem. Phys.} \textbf{2018}, \textit{148}, 241722. DOI: 10.1063/1.5019779
+
+\bibitem{Perez2018} P{\'e}rez,~A., Mart{\'i}nez-Rosell,~G. and De~Fabritiis,~G. \textit{Curr. Opin. Struct. Biol.} \textbf{2018}, \textit{49}, 139-144. DOI: 10.1016/j.sbi.2018.02.004
+
+\bibitem{Herr2018} Herr,~J., Yao,~K., McIntyre,~K., Toth,~D.W. and Parkhill,~J. \textit{J.~Chem. Phys.} \textbf{2018}, \textit{148}, 241710. DOI: 10.1063/1.5020067
+
+\bibitem{Yao2018} Yao,~K., Herr,~J.E., Toth,~D.W., MckIntyre,~R. and Parkhill,~J. \textit{Chem. Sci.} \textbf{2018}, \textit{9}, 2261-2269. DOI: 10.1039/C7SC04934J
+
+\bibitem{Wang2018} Wang,~H., Zhang,~L., Han,~J. and E,~W. \textit{Comput. Phys. Commun.} \textbf{2018}, \textit{228}, 178-184. DOI: 10.1016/j.cpc.2018.03.016
+
+\bibitem{Zhang2017-1} Zhang,~L., Wang,~H., Han,~J., Car,~R. and E,~W. \textit{Phys. Rev. Lett.}, \textbf{2018}, \textit{120}, 143001. DOI: 10.1103/PhysRevLett.120.143001
+
+\bibitem{Zhang2018-1} Zhang,~L., Wang,~H. and E,~W. \textit{J.~Chem. Phys.} \textbf{2018}, \textit{149},  154107. DOI: 10.1063/1.5042714
+
+\bibitem{Zhang2018-2} Zhang,~L., Han,~J., Wang,~H., Car,~R. and E,~W. \textit{J.~Chem. Phys.} \textbf{2018}, \textit{149},  034101. DOI: 10.1063/1.5027645
+
+\bibitem{Lusci2013} Lusci,~A., Pollastri,~G. and Baldi,~P. \textit{J.~Chem. Inf. Model.} \textbf{2013}, \textit{53}, 1563-1575. DOI: 10.1021/ci400187y
+
+\bibitem{Dahl2014} Dahl,~G.E. Jaitly,~N. and Salakhutdinov,~R. Multi-task Neural Networks for QSAR Predictions. \textbf{2014}, arXiv:1406.1231.
+
+\bibitem{Pyzer-Knapp2015} Pyzer-Knapp,~E.O., Li,~K. and Aspuru-Guzik,~A. \textit{Adv. Funct. Mater.} \textbf{2015}, \textit{25}, 6495-6502. DOI: 10.1002/adfm.201501919
+
+\bibitem{Alipanahi2015} Alipanahi,~B., Delong,~A., Weirauch,~M.T. and Frey,~B.J. \textit{Nature Biotechnol.} \textbf{2015}, \textit{33}, 831–838. DOI: 10.1038/nbt.3300
+
+\bibitem{Wallach2015} Wallach,~I., Dzamba,~M. and Heifets,~A. AtomNet: A Deep Convolutional Neural Network for Bioactivity Prediction in Structure-based Drug Discovery. \textbf{2015}, arXiv:1510.02855.
+
+\bibitem{Mayr2016} Mayr,~A., Klambauer,~G., Unterthiner,~T. and Hochreiter,~S. \textit{Front. Environ. Sci.} \textbf{2016}, \textit{3:80}. DOI: 10.3389/fenvs.2015.00080
+
+\bibitem{Bjerrum2017} Bjerrum,~E.J. SMILES Enumeration as Data Augmentation for Neural Network Modeling of Molecules. \textbf{2017}, arXiv:1703.07076.
+
+\bibitem{Sharma2017} Sharma,~A.K., Srivastava,~G.N., Roy,~A. and Sharma,~V.K. \textit{Front. Pharmacol.} \textbf{2017}, \textit{8:880}. DOI: 10.3389/fphar.2017.00880
+
+\bibitem{Kearnes2017} Kearnes,~S., Goldman,~B. and Pande,~V. Modeling Industrial ADMET Data with Multitask Networks. \textbf{2017}, arXiv:1606.08793.
+
+\bibitem{Jimenez2018} Jim{\'e}nez,~J., {\v S}kali{\v c},~M., Mart{\'i}nez-Rosell,~G. and De~Fabritiis,~G. \textit{J.~Chem. Inf. Model.} \textbf{2018}, \textit{58}, 287-296. DOI: 10.1021/acs.jcim.7b00650
+
+\bibitem{Goh2018-4} Goh,~G.B., Hodas,~N.O., Siegel,~C. and Vishnu,~A. SMILES2Vec: An Interpretable General-Purpose Deep Neural Network for Predicting Chemical Properties. \textbf{2018}, arXiv:1712.02034.
+
+\bibitem{Goh2018-2} Goh,~G.B., Siegel,~C., Vishnu,~A. and Hodas,~N.O. Using Rule-Based Labels for Weak Supervised Learning: A ChemNet for Transferable Chemical Property Prediction. \textbf{2018}, arXiv:1712.02734.
+
+\bibitem{Stahl2018} St{\aa}hl,~N., Falkman,~G., Karlsson,~A., Mathiason,G. and Bostr{\"o}m,J. \textit{J.~Integr. Bioinform.} \textbf{2018}, \textit{20180065}, 1613-4516. DOI: 10.1515/jib-2018-0065
+
+\bibitem{Lipinski2001} Lipinski,~C.A., Lombardo,~F., Dominy,~B.W. and Feeney,~P.J., \textit{Adv. Drug Deliv. Rev.} \textbf{2018}, \textit{46}, 3-26. DOI: 10.1016/S0169-409X(96)00423-1
+
+\bibitem{Ghose1999} Ghose,~A.K., Viswanadhan,~V.N. and Wendoloski,~J.J. \textit{J.~Comb. Chem.} \textbf{1999}, \textit{1}, 55-68. DOI: 10.1021/cc9800071
+
+\bibitem{Egan2000} Egan,~W.J., Merz,~K.M. and Baldwin,~J.J. \textit{J.~Med. Chem.} \textbf{2000}, \textit{43}, 3867-3877. DOI: 10.1021/jm000292e
+
+\bibitem{Muegge2001} Muegge,~I., Heald,~S.L. and Brittelli,~D. \textit{J.~Med. Chem.} \textbf{2001}, \textit{44}, 1841-1846. DOI: 10.1021/jm015507e
+
+\bibitem{Veber2002} Veber,~D.F., Johnson,~S.R., Cheng~H.Y., Smith,~B.R., Ward,~K.W. and Kopple,~K.D. \textit{J.~Med. Chem.} \textbf{2002}, \textit{45}, 2615-2623. DOI: 10.1021/jm020017n
+
+\bibitem{Segler2018} Segler,~M.H., Kogej,~T., Tyrchan,~C. and Waller,~M.P. \textit{ACS Cent. Sci.} \textbf{2018}, \textit{4(1)}, 120-131. DOI: 10.1021/acscentsci.7b00512
+
+\bibitem{Lobato2017} Kusner,~M.J., Paige,~B. and Hern{\'a}ndez-Lobato,~J.M. Grammar Variational Autoencoder. \textbf{2017}, arXiv:1703.01925v1.
+
+\bibitem{Goh2018-1} Goh,~G.B., Siegel,~C., Vishnu,~A., Hodas,~N.O. and Baker,~N. How Much Chemistry Does a Deep Neural Network Need to Know to Make Accurate Predictions? \textbf{2018}, arXiv:1710.02238.
+
+\bibitem{Goh2018-3} Goh,~G.B., Sakloth,~K., Siegel,~C., Vishnu,~A. and Pfaendtner,~J. Multimodal Deep Neural Networks using Both Engineered and Learned Representations for Biodegradability Prediction. \textbf{2018}, arXiv:1808.04456.
+
+\bibitem{Kuzminykh2018} Kuzminykh,~D., Polykovskiy,~D., Kadurin,~A., Zhebrak,~A., Baskov,~I., Nikolenko,~S., Shayakhmetov,~R. and Zhavoronkov,~A. \textit{Mol. Pharmaceutics} \textbf{2018}, \textit{15}, 4378-4385. DOI: 10.1021/acs.molpharmaceut.7b01134
+
+\bibitem{Wu2019} Wu,~Z., Pan,~S., Chen,~F., Long,~G., Zhang,~C. and Yu,~P.S. A Comprehensive Survey on Graph Neural Networks. \textbf{2019}, arXiv:1901.00596v2.
+
+\bibitem{Zhou2019} Zhou,~J., Cui,~G., Zhang,~Z., Yang,~C., Liu,~Z., Wang,~L., Li,~C. and Sun,~M. Graph Neural Networks: A Review of Methods and Applications. \textbf{2019}, arXiv:1812.08434v3.
+
+\bibitem{Kearnes2016} Kearnes,~S., McCloskey,~K., Berndl,~M., Pande,V. and Riley,~P., \textit{J.~Comput. Aided Mol. Des.}, \textbf{2016}, \textit{30(8)}, 595-608. DOI: 10.1007/s10822-016-9938-8
+
+\bibitem{Duvenaud2015} Duvenaud,~D., Maclaurin,~D., Aguilera-Iparraguirre,~J., G{\' o}mez-Bombarelli,~R., Hirzel,~T., Aspuru-Guzik,~A. and Adams,~R.P. In Advances in Neural Information Processing Systems 28 (NIPS 2015), Montreal, Canada, Dec 7-12, 2015; Cortes,~C. \textit{et al.} Eds.; Curran Associates, Inc.: Red Hook, NY, 2016, pp. 2224-2232.
+
+\bibitem{You2019} You,~J., Liu,~B., Ying,~R., Pande,~V. and Leskovec,~J. Graph Convolutional Policy Network for Goal-Directed Molecular Graph Generation. \textbf{2019}, arXiv:1806.02473v3.
+
+\bibitem{Fout2017} Fout,~A., Byrd,~J., Shariat,~B. and Ben-Hur,~A. In Advances in Neural Information Processing Systems 30 (NIPS 2017), Long Beach, CA, USA, Dec 4-9, 2017; Guyon,~I. \textit{et al.} Eds.; Curran Associates, Inc.: Red Hook, NY, 2018, pp. 6530-6539.
+
+%\bibitem{Rhee2018} Rhee,~S., Seo,~S. and Kim,~S. Hybrid Approach of Relation Network and Localized Graph Convolutional Filtering for Breast Cancer Subtype Classification. \textbf{2018}, arXiv:1711.05859v3.
+
+\bibitem{Zitnik2018} Zitnik,~M., Agrawal,~M. and Leskovec,~J. Modeling polypharmacy side effects with graph convolutional networks. \textbf{2018}, arXiv:1802.00543v2.
+
+\bibitem{Cao2018} De Cao,~N. and Kipf,~T. MolGAN: An implicit generative model for small molecular graphs. \textbf{2018}, arXiv:1805.11973v1.
+
+\bibitem{Goodfellow2014} Goodfellow,~I., Pouget-Abadie,~J., Mirza,~M., Xu,~B., Warde-Farley,~D., Ozair,~S., Courville,~A. and Bengio,~Y. In Advances in Neural Information Processing Systems 27 (NIPS 2014), Montreal, Canada, Dec 8-13, 2014; Ghahramani,~Z. \textit{et al.} Eds.; Curran Associates, Inc.: Red Hook, NY, 2015, pp. 2672-2680.
+
+\bibitem{Creswell2018} Creswell,~A., White,~T., Dumoulin,~V., Arulkumaran,~K., Sengupta,~B. and Bharath,~A.A. \textit{IEEE Signal Processing Magazine} \textbf{2018}, \textit{35(1)}, 53-65. DOI: 10.1109/MSP.2017.2765202
+
+\bibitem{Jorgensen2018} J{\o}rgensen,~P.B., Schmidt,~M.N. and Winther,~O. \textit{Mol. Inf.} \textbf{2018}, \textit{37}, 1700133. DOI: 10.1002/minf.201700133
+
+\bibitem{Gomez-Bombarelli2017} G{\'o}mez-Bombarelli,~R., Wei,~J.N., Duvenaud,~D., Hern{\'a}ndez-Lobato,~J.M., S{\'a}nchez-Lengeling,~B., Sheberla,~D., Aguilera-Iparraguirre,~J., Hirzel,~T.D., Adams,~R.P. and Aspuru-Guzik,~A. ACS Cent. Sci. \textbf{2018}, \textit{4(2)}, 268-276. DOI: 10.1021/acscentsci.7b00572
+
+\bibitem{Kadurin2017} Kadurin,~A., Nikolenko,~S., Khrabrov,~K., Aliper,~A. and Zhavoronkov,~A. \textit{Mol. Pharmaceutics} \textbf{2017}, \textit{14}, 3098-3104. DOI: 10.1021/acs.molpharmaceut.7b00346
+
+\bibitem{Putin2018} Putin,~E., Asadulaev,~A., Vanhaelen,~Q., Ivanenkov,~Y., Aladinskaya,~A.V., Aliper,~A. and Zhavoronkov,~A. \textit{Mol. Pharmaceutics} \textbf{2018}, \textit{15},  4386-4397. DOI: 10.1021/acs.molpharmaceut.7b01137
+
+\bibitem{Blaschke2018} Blaschke,~T., Olivecrona,~M., Engkvist,~O., Bajorath,~J. and Chen,~H. \textit{Mol. Inf.} \textbf{2018}, \textit{37}, 1700123. DOI: 10.1002/minf.201700123
+
+\bibitem{Bjerrum2018} Bjerrum,~E.J. and Sattarov,~B. \textit{Biomolecules}, \textbf{2018}, \textit{8}, 131. DOI:10.3390/biom8040131
+
+\bibitem{Guimaraes2018} Guimaraes,~G., Sanchez-Lengeling,~B., Outeiral,~C., Farias,~P.L.C. and Aspuru-Guzik,~A. Objective-Reinforced Generative Adversarial Networks (ORGAN) for Sequence Generation Models. \textbf{2018}, arXiv:1705.10843v3.
+
+\bibitem{Dai2018} Dai,~H., Tian,~Y., Dai,~B., Skiena,~S. and Song,~L. Syntax-Directed Variational Autoencoder for Structured Data. \textbf{2018}, arXiv:1802.08786v1.
+
+\bibitem{Hinton1993} Hinton,~G.E. and Zemel,~R.S. In Proceedings of the 6th International Conference on Neural Information Processing Systems (NIPS 1993), Denver, CO, USA,  Nov 30-Dec 2, 1993; Cowan,~J.D. \textit{et al.} Eds.; Morgan Kaufmann Publishers Inc.: San Francisco, CA, 1994, pp. 3-10.
+
+\bibitem{Kingma2014} Kingma,~D.P. and Welling,~M. Auto-Encoding Variational Bayes. \textbf{2014}, arXiv:1312.6114v10.
+
+\bibitem{eMolecules} https://www.emolecules.com/info/plus/download-database
+
+\bibitem{Huuskonen2000} Huuskonen,~J. \textit{J.~Chem. Inf. Comput. Sci.} \textbf{2000}, \textit{40}, 773-777. DOI: 10.1021/ci9901338
+
+\bibitem{Hou2004} Hou,~T., Xia,~K., Zhang,~W. and Xu,~X. \textit{J.~Chem. Inf. Comput. Sci.} \textbf{2004}, \textit{44}, 266-275. DOI: 10.1021/ci034184n
+
+\bibitem{Delaney2004} Delaney,~J.S. \textit{J.~Chem. Inf. Comput. Sci.} \textbf{2004}, \textit{44}, 1000-1005. DOI: 10.1021/ci034243x
+
+\bibitem{Mitchell} DLS-100 Solubility Dataset. DOI: 10.17630/3a3a5abc-8458-4924-8e6c-b804347605e8
+
+\bibitem{Llinas2008} Llin{\` a}s,~A., Glen,~R.C. and Goodman,~J.M. \textit{J.~Chem. Inf. Model.} \textbf{2008}, \textit{48}, 1289-1303. DOI: 10.1021/ci800058v
+
+\bibitem{Hopfinger2009} Hopfinger,~A.J., Esposito,~E.X., Llin{\` a}s,~A., Glen,~R.C. and Goodman,~J.M. \textit{J.~Chem. Inf. Model.} \textbf{2009}, \textit{49},  1-5. DOI: 10.1021/ci800436c
+
+\bibitem{Chawla2002} Chawla,~N.V., Bowyer,~K.W., Hall,~L.O. and Kegelmeyer,~W.P. \textit{J.~Artif. Int. Res.} \textbf{2002}, \textit{16}, 321-357. DOI: 10.1613/jair.953
+
+\bibitem{Lemaitre2017} Lema{\^ i}tre,~G., Nogueira,~F. and Aridas,~C.K. \textit{J.~Mach. Learn. Res.} \textbf{2017}, \textit{18}, 1-5.
+
+\bibitem{RDKit} RDKit: Open-source cheminformatics; http://www.rdkit.org
+
+%\bibitem{Dai2018} Dai,~H., Tian,~Y., Dai,~B., Skiena,~S. and Song,~L. Syntax-Directed Variational Autoencoder for Structured Data. \textbf{2018}, arXiv:1802.08786v1.
+
+\bibitem{Sutskever2014} Sutskever,~I., Vinyals,~O. and Le,~Q.V. In Advances in Neural Information Processing Systems 27 (NIPS 2014), Montreal, Canada, Dec 8-13, 2014; Ghahramani, Z.et  al.Eds.; Curran Associates, Inc.:  Red Hook, NY, 2015, pp.  3104-3112.
+
+\bibitem{Bahdanau2014} Bahdanau,~D., Cho,~K. and Bengio,~Y. Neural Machine Translation by Jointly Learning to Align and Translate. \textbf{2014}, arXiv:1409.0473.
+
+\bibitem{Hochreiter1997} Hochreiter,~S. and Schmidhuber,~J. \textit{Neural Comput.} \textbf{1997}, \textit{9(8)}, 1735-1780. DOI: 10.1162/neco.1997.9.8.1735
+
+\bibitem{Mikolov2013} Mikolov,~T., Sutskever,~I., Chen,~K., Corrado,~G.S. and Dean,~J. In Advances in Neural Information Processing Systems 26 (NIPS 2013), Lake Tahoe, NV, USA, Dec 5-10, 2013;  Burges,~C.J.C. \textit{et al.} Eds.; Curran Associates, Inc.: Red Hook, NY, 2014, pp. 3111-3119.
+
+\bibitem{Lamb2016} Lamb,~A., Goyal,~A., Zhang,~S., Courville,~A.C. and Bengio,~Y. In Advances in Neural Information Processing Systems 29 (NIPS 2016), Barcelona, Spain, Dec 5-10, 2016; Lee,~D.D. \textit{et al.} Eds.; Curran Associates, Inc.: Red Hook, NY, 2017, pp. 4601-4609.
+
+\bibitem{Vincent2008} Vincent,~P., Larochelle,~H. Bengio,~Y. and Manzagol,~P. In Proceedings of the 25th International Conference on Machine Learning, Helsinki, Finland, July 5-9, 2008; McCallum,~A. and Roweis,~S. Eds.; Omnipress: Madison, WI, USA, 2008, pp. 1096-1103. DOI: 10.1145/1390156.1390294
+
+\bibitem{SPC} Berendsen,~H.J.C., Grigera,~J.R. and Straatsma,~T.P. \textit{J.~Phys. Chem.} \textbf{1987}, \textit{91}, 6269-6271. DOI: 10.1021/j100308a038
+
+\bibitem{jorgensen1996} Jorgensen,~W.L.,  Maxwell,~D.S. and Tirado-Rives,~J. \textit{J.~Am. Chem. Soc.} \textbf{1996}, \textit{118}, 11225--11236. DOI: 10.1021/ja9621760
+
+\bibitem{dlpoly} Smith,~W.,  Forester,~T. and Todorov,~I. ``The DL POLY Classic User Manual'', STFC Daresbury Laboratory, 2010, available from http://www.ccp5.ac.uk/DL\_POLY\_C/
+
+\bibitem{Melchionna1993} Melchionna,~S., Ciccotti,~G. and Holian,~B.L. \textit{Molec. Phys.} \textbf{1993}, \textit{78}, 533--544. DOI: 10.1080/00268979300100371
+
+\bibitem{ChEMBL} https://www.ebi.ac.uk/chembl/
+
+\bibitem{PubChem} https://pubchem.ncbi.nlm.nih.gov/
+
+\bibitem{Ertl2017} Ertl,~P. \textit{J.~Cheminformatics} \textbf{2017}, \textit{9}, 36. DOI: 10.1186/s13321-017-0225-z
+
+\bibitem{SMARTS} SMARTS Theory Manual, Daylight Chemical Information Systems. https://www.daylight.com/dayhtml/doc/theory/theory.smarts.html
+
+\bibitem{Wildman1999} Wildman,~A. and Crippen,~G.M. \textit{J.~Chem. Inf. Comput. Sci.} \textbf{1999}, \textit{395}, 868-873. DOI: 10.1021/ci990307l
+
+\bibitem{Ertl2009} Ertl,~P. and Schuffenhauer,~A. \textit{J.~Cheminformatics} \textbf{2009}, \textit{1}, 8. DOI: 10.1186/1758-2946-1-8
+
+\bibitem{Li2017} Li,~L., Totton,~T. and Frenkel,~D. \textit{J.~Chem. Phys.} \textbf{2017}, \textit{146}, 214110. DOI: 10.1063/1.4983754
+
+\bibitem{Gillet2018} Gillet,~R., Fierro,~A., Valenzuela,~L.M. and P{\' e}rez-Correa,~J.R. \textit{Fluid Phase Equilib.} \textbf{2018}, \textit{472}, 85-93. DOI: 10.1016/j.fluid.2018.05.013
+
+\bibitem{Matos2019} Duarte Ramos Matos,~G. and Mobley,~D.L. \textit{F1000Research}, \textbf{2019}, \textit{7}, 686.  DOI: 10.12688/f1000research.14960.2
+
+\bibitem{Daina2017} Daina,~A., Michielin,~O. and Zoete,~V. \textit{Sci. Rep.} \textbf{2017}, \textit{7}, 42717. DOI: 10.1038/srep42717
+
+\end{thebibliography}
+
+\appendix
+\section*{APPENDIX: ARCHITECTURES OF THE AUTOENCODER AND SOLUBILITY PREDICTOR}
+
+The Autoencoder consists of two sub-networks -- Encoder and Decoder (Fig.~\ref{fig:autoencoder}). Both the Encoder and Decoder use convolution and fully-connected type layers. The dimensions of the layers are chosen to maintain a constant number of neurons per layer that allows applying a residual technique when a layer output is mixed with outputs of subsequent layers by skip connections and helps to improve the network convergence.  
+The solid arrows denote the regular weighted connections, the dotted ones show the skip connections.
+The outputs after each layer are passed through the ReLU activation functions. 
+The output of the Encoder is a vector that can be considered as a SMILES latent representation. This vector is further fed into the Decoder, which then outputs the SMILES string.
+%
+\begin{figure}
+\begin{center}
+\includegraphics[clip=true,width=0.6\textwidth]{AutoEncoder.eps}
+\caption{The architecture of the Autoencoder. The upper chart presents the Encoder: differentiable connections between layers are denoted by black solid arrows, while the dotted ones denote non-weighted addition with the appropriate reshape, followed by the activation function of the ReLU or sigmoid type. Each convolution layer is characterized by height~(h), width~(w), and number of channels. The bottom chart shows the Decoder scheme with the same notation and color conventions.}
+\label{fig:autoencoder}
+\end{center}
+\end{figure}
+%
+
+The latent vectors are also fed into the structure-to-property Predictor. In our case we trained the Predictor for an aqueous solubility.
+The Predictor's architecture consists of four residual blocks and four FC layers. As seen in Fig.~\ref{fig:predictor}, the residual blocks unite four FC layers each. The regular weighted connections are denoted by solid arrows. In contrast to the plain FC network, the intermediate vectors are added to subsequent FC outputs (denoted by dotted arrows). 
+The Predictor outputs a single value, being treated as a solubility prediction.
+%
+\begin{figure}
+\begin{center}
+\includegraphics[clip=true,width=0.6\textwidth]{Predictor.eps}
+\caption{The architecture of the Predictor. The upper chart shows a residual block: differentiable connections between FC layers are denoted by solid arrows, the dotted arrows denote non-weighted addition, then followed by activation function of the ReLU type. The bottom chart presents the general scheme of the Predictor: four residual blocks are followed by four fully connected layers.}
+\label{fig:predictor}
+\end{center}
+\end{figure}
+%
+
+\end{document}

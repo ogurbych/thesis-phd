@@ -1,26 +1,17 @@
-\section{Додаток Б. ПРОГРАМНИЙ КОД ТЕХНОЛОГІЇ ПЕРЕДБАЧЕННЯ ВІДСОТКУ ВИХОДУ ПРОДУКТУ ХІМІЧНОЇ РЕАКЦІЇ}
-\label{append:yield}
-
-\subsection{Архітектура графової нейронної мережі}
-\lstinputlisting[language=Python]{source_code/yield/chemprop/models/model.py}
-\lstinputlisting[language=Python]{source_code/yield/chemprop/models/mpn.py}
+\section{Додаток Б. ПРОГРАМНИЙ КОД ТЕХНОЛОГІЇ ПЕРЕДБАЧЕННЯ МОЛЕКУЛЯРНОЇ СПОРІДНЕНОСТІ}
+\label{append:affinity}
 
 \subsection{Підготовка даних}
-\lstinputlisting[language=Python]{source_code/yield/chemprop/data/data.py}
-\lstinputlisting[language=Python]{source_code/yield/chemprop/data/scaler.py}
+\lstinputlisting[language=Python]{source_code/affinity/dataset.py}
 
-\subsection{Інженерія ознак}
-\lstinputlisting[language=Python]{source_code/yield/chemprop/features/featurization.py}
-\lstinputlisting[language=Python]{source_code/yield/chemprop/features/features_generators.py}
+\subsection{Завантаження графів}
+\lstinputlisting[language=Python]{source_code/affinity/protein_graph_loaders.py}
+
+\subsection{Архітектура графової нейронної мережі для передбачення молекулярної спорідненості}
+\lstinputlisting[language=Python]{source_code/affinity/model.py}
+
+\subsection{Конфігурація гіперпараметрів графової нейронної мережі}
+\lstinputlisting[language=Python]{source_code/affinity/config.py} 
 
 \subsection{Алгоритм тренування графової нейронної мережі}
-\lstinputlisting[language=Python]{source_code/yield/chemprop/train/train.py}
-\lstinputlisting[language=Python]{source_code/yield/chemprop/train/run_training.py}
-
-\subsection{Алгоритм перехресної валідації графової нейронної мережі}
-\lstinputlisting[language=Python]{source_code/yield/chemprop/train/evaluate.py}
-\lstinputlisting[language=Python]{source_code/yield/chemprop/train/cross_validate.py}
-
-\subsection{Алгортим передбачення виходу продукту хімічної реакції}
-\lstinputlisting[language=Python]{source_code/yield/chemprop/train/predict.py}
-\lstinputlisting[language=Python]{source_code/yield/chemprop/train/make_predictions.py}
+\lstinputlisting[language=Python]{source_code/affinity/train.py}

@@ -1,51 +1,26 @@
-\section{Додаток В. ПРОГРАМНИЙ КОД ТЕХНОЛОГІЇ ГЕНЕРУВАННЯ МОЛЕКУЛ-КАНДИДАТІВ У ЛІКАРСЬКІ РЕЧОВИНИ}
-\label{append:generator}
+\section{Додаток В. ПРОГРАМНИЙ КОД ТЕХНОЛОГІЇ ПЕРЕДБАЧЕННЯ ВІДСОТКУ ВИХОДУ ПРОДУКТУ ХІМІЧНОЇ РЕАКЦІЇ}
+\label{append:yield}
+
+\subsection{Архітектура графової нейронної мережі}
+\lstinputlisting[language=Python]{source_code/yield/chemprop/models/model.py}
+\lstinputlisting[language=Python]{source_code/yield/chemprop/models/mpn.py}
 
 \subsection{Підготовка даних}
-\lstinputlisting[language=Python]{source_code/generator/data_prep/embeddings.py}
-\lstinputlisting[language=Python]{source_code/generator/data_prep/smiles.py}
+\lstinputlisting[language=Python]{source_code/yield/chemprop/data/data.py}
+\lstinputlisting[language=Python]{source_code/yield/chemprop/data/scaler.py}
 
-\subsection{Архітектура автокодувальника}
-\lstinputlisting[language=Python]{source_code/generator/ae/autoencoder.py}
+\subsection{Інженерія ознак}
+\lstinputlisting[language=Python]{source_code/yield/chemprop/features/featurization.py}
+\lstinputlisting[language=Python]{source_code/yield/chemprop/features/features_generators.py}
 
-\subsection{Конфігурація гіперпараметрів автокодувальника}
-\lstinputlisting[language={}]{source_code/generator/ae/train_config.yaml}
+\subsection{Алгоритм тренування графової нейронної мережі}
+\lstinputlisting[language=Python]{source_code/yield/chemprop/train/train.py}
+\lstinputlisting[language=Python]{source_code/yield/chemprop/train/run_training.py}
 
-\subsection{Алгоритм тренування автокодувальника}
-\lstinputlisting[language=Python]{source_code/generator/ae/training.py}
+\subsection{Алгоритм перехресної валідації графової нейронної мережі}
+\lstinputlisting[language=Python]{source_code/yield/chemprop/train/evaluate.py}
+\lstinputlisting[language=Python]{source_code/yield/chemprop/train/cross_validate.py}
 
-\subsection{Архітектура класифікаційної моделі}
-\lstinputlisting[language=Python]{source_code/generator/c2f/classifier.py}
-
-\subsection{Конфігурація гіперпараметрів класифікаційної моделі}
-\lstinputlisting[language={}]{source_code/generator/c2f/train_config.yaml}
-
-\subsection{Алгоритм тренування класифікаційної моделі}
-\lstinputlisting[language=Python]{source_code/generator/c2f/training.py}
-
-\subsection{Архітектура регресійної моделі}
-\lstinputlisting[language=Python]{source_code/generator/e2f/regressor.py}
-
-\subsection{Конфігурація гіперпараметрів регресійної моделі}
-\lstinputlisting[language={}]{source_code/generator/e2f/train_config.yaml}
-
-\subsection{Алгоритм тренування регресійних моделей}
-\lstinputlisting[language=Python]{source_code/generator/e2f/training.py}
-
-\subsection{Архітектура моделі виправлення помилок}
-\lstinputlisting[language=Python]{source_code/generator/seq-to-seq/seqtoseq.py}
-
-\subsection{Конфігурація гіперпараметрів моделі виправлення помилок}
-\lstinputlisting[language={}]{source_code/generator/seq-to-seq/train_config.yaml}
-
-\subsection{Тренування моделі виправлення помилок}
-\lstinputlisting[language=Python]{source_code/generator/seq-to-seq/training.py}
-
-\subsection{Клас, у якому зібрані усі елементи каскаду моделей}
-\lstinputlisting[language=Python]{source_code/generator/pipeline/pipeline.py}
-
-\subsection{Створення нових молекул-кандидатів у лікарські речовини}
-\lstinputlisting[language=Python]{source_code/generator/generate_new_structures.py}
-
-\subsection{Прогнозування властивостей молекул-кандидатів у лікарські речовини}
-\lstinputlisting[language=Python]{source_code/generator/predict_properties.py}
+\subsection{Алгортим передбачення виходу продукту хімічної реакції}
+\lstinputlisting[language=Python]{source_code/yield/chemprop/train/predict.py}
+\lstinputlisting[language=Python]{source_code/yield/chemprop/train/make_predictions.py}

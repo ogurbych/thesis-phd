@@ -1,4 +1,4 @@
-\section{Додаток Г. ПРОГРАМНИЙ КОД ТЕХНОЛОГІЇ ГЕНЕРУВАННЯ МОЛЕКУЛ-КАНДИДАТІВ У ЛІКАРСЬКІ РЕЧОВИНИ}
+\section{Додаток Г. ПРОГРАМНИЙ КОД МЕТОДУ РОЗРОБКИ МОЛЕКУЛ-КАНДИДАТІВ У ЛІКАРСЬКІ РЕЧОВИНИ}
 \label{append:generator}
 
 \subsection{Підготовка даних}
@@ -8,7 +8,7 @@
 \subsection{Архітектура автокодувальника}
 \lstinputlisting[language=Python]{source_code/generator/ae/autoencoder.py}
 
-\subsection{Конфігурація гіперпараметрів автокодувальника}
+\subsection{Налаштування автокодувальника}
 \lstinputlisting[language={}]{source_code/generator/ae/train_config.yaml}
 
 \subsection{Алгоритм тренування автокодувальника}
@@ -17,7 +17,7 @@
 \subsection{Архітектура класифікаційної моделі}
 \lstinputlisting[language=Python]{source_code/generator/c2f/classifier.py}
 
-\subsection{Конфігурація гіперпараметрів класифікаційної моделі}
+\subsection{Налаштування класифікаційної моделі}
 \lstinputlisting[language={}]{source_code/generator/c2f/train_config.yaml}
 
 \subsection{Алгоритм тренування класифікаційної моделі}
@@ -26,7 +26,7 @@
 \subsection{Архітектура регресійної моделі}
 \lstinputlisting[language=Python]{source_code/generator/e2f/regressor.py}
 
-\subsection{Конфігурація гіперпараметрів регресійної моделі}
+\subsection{Налаштування регресійної моделі}
 \lstinputlisting[language={}]{source_code/generator/e2f/train_config.yaml}
 
 \subsection{Алгоритм тренування регресійних моделей}
@@ -35,16 +35,16 @@
 \subsection{Архітектура моделі виправлення помилок}
 \lstinputlisting[language=Python]{source_code/generator/seq-to-seq/seqtoseq.py}
 
-\subsection{Конфігурація гіперпараметрів моделі виправлення помилок}
+\subsection{Налаштування моделі виправлення помилок}
 \lstinputlisting[language={}]{source_code/generator/seq-to-seq/train_config.yaml}
 
 \subsection{Тренування моделі виправлення помилок}
 \lstinputlisting[language=Python]{source_code/generator/seq-to-seq/training.py}
 
-\subsection{Клас, у якому зібрані усі елементи каскаду моделей}
+\subsection{Каскад моделей}
 \lstinputlisting[language=Python]{source_code/generator/pipeline/pipeline.py}
 
-\subsection{Створення нових молекул-кандидатів у лікарські речовини}
+\subsection{Розробка молекул-кандидатів у лікарські речовини}
 \lstinputlisting[language=Python]{source_code/generator/generate_new_structures.py}
 
 \subsection{Прогнозування властивостей молекул-кандидатів у лікарські речовини}
